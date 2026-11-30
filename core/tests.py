@@ -3518,3 +3518,75 @@ class CourseCompletionViewTests(TestCase):
         })
         fb.refresh_from_db()
         self.assertEqual(fb.reply_text, "")
+
+
+    def test_duplicate_feedback_prevented_at_model_level(self):
+        """Model clean() and database constraint prevent duplicate feedback for same student and course."""
+        from django.db import IntegrityError
+        from django.core.exceptions import ValidationError
+
+        # First feedback
+        Feedback.objects.create(
+            student=self.student,
+            course=self.course,
+            rating=5,
+            comment="First review"
+        )
+
+        # Attempting clean() on a new feedback for the same student and course raises ValidationError
+        dup_feedback = Feedback(
+            student=self.student,
+            course=self.course,
+            rating=4,
+            comment="Duplicate review"
+        )
+        with self.assertRaises(ValidationError):
+            dup_feedback.clean()
+
+        # Attempting direct database insert raises IntegrityError
+        with self.assertRaises(IntegrityError):
+            Feedback.objects.create(
+                student=self.student,
+                course=self.course,
+                rating=4,
+                comment="Duplicate review"
+            )
+
+    def test_feedback_form_duplicate_validation(self):
+        """FeedbackForm raises validation error when duplicate feedback is submitted."""
+        Feedback.objects.create(
+            student=self.student,
+            course=self.course,
+            rating=5,
+            comment="First review"
+        )
+        from core.forms import FeedbackForm
+        form = FeedbackForm(
+            data={"rating": "4", "comment": "Another review"},
+            student=self.student,
+            course=self.course
+        )
+        self.assertFalse(form.is_valid())
+        self.assertIn("already submitted feedback", str(form.errors))
+
+    def test_submit_feedback_view_prevents_duplicate_and_updates(self):
+        """submit_feedback updates the existing record, strictly maintaining 1 feedback per student per course."""
+        Enrollment.objects.create(student=self.student, course=self.course, status="completed")
+        self.client.login(username="harsh_student", password="harshpassword123")
+        url = reverse("submit_feedback", args=[self.course.course_id])
+
+        # 1. First submission
+        res1 = self.client.post(url, {"rating": "4", "comment": "Initial review"})
+        self.assertEqual(res1.status_code, 302)
+        self.assertEqual(Feedback.objects.filter(student=self.student, course=self.course).count(), 1)
+        fb = Feedback.objects.get(student=self.student, course=self.course)
+        self.assertEqual(fb.rating, 4)
+
+        # 2. Second submission for same course
+        res2 = self.client.post(url, {"rating": "5", "comment": "Updated review"})
+        self.assertEqual(res2.status_code, 302)
+        # Count MUST remain exactly 1 (no duplicates)
+        self.assertEqual(Feedback.objects.filter(student=self.student, course=self.course).count(), 1)
+        fb.refresh_from_db()
+        self.assertEqual(fb.rating, 5)
+        self.assertEqual(fb.comment, "Updated review")

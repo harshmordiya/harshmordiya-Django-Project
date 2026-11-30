@@ -886,6 +886,23 @@ class FeedbackForm(forms.ModelForm):
         model = Feedback
         fields = ["rating", "comment"]
 
+    def __init__(self, *args, student=None, course=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.student = student
+        self.course = course
+
+    def clean(self):
+        cleaned_data = super().clean()
+        student = getattr(self, 'student', None) or getattr(self.instance, 'student', None)
+        course = getattr(self, 'course', None) or getattr(self.instance, 'course', None)
+        if student and course:
+            duplicate_qs = Feedback.objects.filter(student=student, course=course)
+            if self.instance and self.instance.pk:
+                duplicate_qs = duplicate_qs.exclude(pk=self.instance.pk)
+            if duplicate_qs.exists():
+                raise forms.ValidationError("You have already submitted feedback for this course. Please update your existing feedback instead.")
+        return cleaned_data
+
     def clean_rating(self):
         rating = self.cleaned_data.get("rating")
         try:

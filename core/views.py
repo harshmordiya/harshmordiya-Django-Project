@@ -13,7 +13,7 @@ from django.core.mail import send_mail
 from django.utils import timezone
 from functools import wraps
 from django.db.models import Q, Count, Sum, Value, DecimalField, Max, Avg
-from django.db import models
+from django.db import models, IntegrityError
 from django.db.models.functions import Coalesce
 from django.core.paginator import Paginator
 from django.contrib import messages
@@ -645,14 +645,25 @@ def submit_feedback(request, course_id):
         messages.error(request, "Please select a valid rating between 1 and 5 stars.")
         return redirect(redirect_target)
 
-    feedback_obj, created = Feedback.objects.update_or_create(
-        student=student,
-        course=course,
-        defaults={
-            "rating": rating,
-            "comment": comment
-        }
-    )
+    try:
+        feedback_obj, created = Feedback.objects.update_or_create(
+            student=student,
+            course=course,
+            defaults={
+                "rating": rating,
+                "comment": comment
+            }
+        )
+    except IntegrityError:
+        feedback_obj = Feedback.objects.filter(student=student, course=course).first()
+        if feedback_obj:
+            feedback_obj.rating = rating
+            feedback_obj.comment = comment
+            feedback_obj.save(update_fields=["rating", "comment", "updated_at"])
+            created = False
+        else:
+            messages.error(request, "An error occurred while saving your feedback. Please try again.")
+            return redirect(redirect_target)
 
     action_text = "submitted" if created else "updated"
     messages.success(request, f"Your feedback has been {action_text} successfully!")
@@ -3269,11 +3280,19 @@ def course_completion_view(request, course_id):
                 r_int = int(rating_val)
                 if r_int < 1 or r_int > 5:
                     raise ValueError
-                fb_obj, crt = Feedback.objects.update_or_create(
-                    student=student,
-                    course=course,
-                    defaults={"rating": r_int, "comment": comment_val}
-                )
+                try:
+                    fb_obj, crt = Feedback.objects.update_or_create(
+                        student=student,
+                        course=course,
+                        defaults={"rating": r_int, "comment": comment_val}
+                    )
+                except IntegrityError:
+                    fb_obj = Feedback.objects.filter(student=student, course=course).first()
+                    if fb_obj:
+                        fb_obj.rating = r_int
+                        fb_obj.comment = comment_val
+                        fb_obj.save(update_fields=["rating", "comment", "updated_at"])
+                        crt = False
                 act_msg = "submitted" if crt else "updated"
                 messages.success(request, f"Thank you! Your feedback has been {act_msg} successfully.")
             except (TypeError, ValueError):

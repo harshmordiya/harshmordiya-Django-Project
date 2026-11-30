@@ -6,12 +6,11 @@
 {% block admin_content %}
 <div class="admin-page-container">
 
-    <!-- Header -->
     <div class="admin-header-row mb-4">
         <div>
             <span class="admin-pretitle">QUALITY & REPUTATION MANAGEMENT</span>
             <h1 class="admin-page-title d-flex align-items-center gap-2">
-                <span>⭐</span> Student Feedbacks & Ratings
+                Student Feedbacks & Ratings
             </h1>
             <p class="text-muted small mb-0">
                 View, filter, and monitor course reviews and ratings submitted by enrolled students across all curriculum offerings.
@@ -19,13 +18,11 @@
         </div>
     </div>
 
-    <!-- Metrics Cards -->
     <div class="row g-3 mb-4">
         <div class="col-sm-6 col-xl-3">
             <div class="admin-metric-card" style="background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem;">
                 <div class="d-flex align-items-center justify-content-between mb-2">
                     <span class="text-muted small fw-semibold text-uppercase">Total Reviews</span>
-                    <span style="font-size: 1.35rem;">💬</span>
                 </div>
                 <div class="fs-3 fw-bold text-dark">{{ total_feedbacks }}</div>
                 <div class="small text-muted mt-1">Submitted by learners</div>
@@ -36,7 +33,6 @@
             <div class="admin-metric-card" style="background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem;">
                 <div class="d-flex align-items-center justify-content-between mb-2">
                     <span class="text-muted small fw-semibold text-uppercase">Platform Avg Rating</span>
-                    <span style="font-size: 1.35rem;">⭐</span>
                 </div>
                 <div class="fs-3 fw-bold text-dark">{{ avg_rating_display }} <span class="fs-6 text-muted fw-normal">/ 5.0</span></div>
                 <div class="small text-muted mt-1">Across all courses</div>
@@ -47,7 +43,6 @@
             <div class="admin-metric-card" style="background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem;">
                 <div class="d-flex align-items-center justify-content-between mb-2">
                     <span class="text-muted small fw-semibold text-uppercase">5-Star Excellence</span>
-                    <span style="font-size: 1.35rem;">🏆</span>
                 </div>
                 <div class="fs-3 fw-bold text-success">{{ five_star_count }}</div>
                 <div class="small text-muted mt-1">Top satisfaction reviews</div>
@@ -58,7 +53,6 @@
             <div class="admin-metric-card" style="background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem;">
                 <div class="d-flex align-items-center justify-content-between mb-2">
                     <span class="text-muted small fw-semibold text-uppercase">4-Star Reviews</span>
-                    <span style="font-size: 1.35rem;">👍</span>
                 </div>
                 <div class="fs-3 fw-bold text-primary">{{ four_star_count }}</div>
                 <div class="small text-muted mt-1">Positive learner evaluations</div>
@@ -66,7 +60,6 @@
         </div>
     </div>
 
-    <!-- Filter & Search Toolbar -->
     <div class="admin-toolbar-box bg-white p-3 rounded-3 border mb-4">
         <form method="get" class="d-flex align-items-center justify-content-between flex-wrap gap-3">
             <div class="input-group" style="flex: 1 1 280px; max-width: 420px;">
@@ -93,7 +86,6 @@
         </form>
     </div>
 
-    <!-- Feedbacks Table -->
     <div class="card border rounded-3 overflow-hidden shadow-sm">
         <div class="card-header bg-white py-3 border-bottom d-flex align-items-center justify-content-between">
             <div class="fw-bold text-dark d-flex align-items-center gap-2">
@@ -195,7 +187,6 @@
                                         </button>
                                     </form>
 
-                                    <!-- Reply Modal for Feedback #{{ fb.feedback_id }} -->
                                     <div class="modal fade text-start" id="replyModal{{ fb.feedback_id }}" tabindex="-1" aria-labelledby="replyModalLabel{{ fb.feedback_id }}" aria-hidden="true">
                                         <div class="modal-dialog modal-dialog-centered">
                                             <div class="modal-content border-0 shadow">
@@ -247,7 +238,6 @@
             </div>
         {% else %}
             <div class="text-center py-5 text-muted">
-                <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">⭐</div>
                 <h5>No Feedbacks Found</h5>
                 <p class="small text-muted mb-0">No student reviews match the current filter criteria.</p>
             </div>

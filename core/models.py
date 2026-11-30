@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from decimal import Decimal
 from django.db import models
 from django.utils import timezone
@@ -162,6 +163,24 @@ class Feedback(models.Model):
     class Meta:
         ordering = ['-created_at']
         unique_together = ('student', 'course')
+        constraints = [
+            models.UniqueConstraint(
+                fields=['student', 'course'],
+                name='unique_feedback_per_student_course'
+            )
+        ]
+
+    def clean(self):
+        super().clean()
+        if self.rating is not None and (self.rating < 1 or self.rating > 5):
+            raise ValidationError({'rating': "Rating must be between 1 and 5 stars."})
+        # Prevent duplicate feedback from the same student for the same course
+        if self.student_id and self.course_id:
+            duplicate_qs = Feedback.objects.filter(student_id=self.student_id, course_id=self.course_id)
+            if self.pk:
+                duplicate_qs = duplicate_qs.exclude(pk=self.pk)
+            if duplicate_qs.exists():
+                raise ValidationError("You have already submitted feedback for this course. Duplicate feedback is not permitted.")
 
     def __str__(self):
         return f"{self.student} - {self.course} ({self.rating}/5)"

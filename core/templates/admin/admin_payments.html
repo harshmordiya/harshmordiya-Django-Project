@@ -15,26 +15,17 @@
                 Audit live Razorpay transaction orders, verify customer payment IDs, and track realized platform revenue.
             </p>
         </div>
-        <div class="d-flex align-items-center gap-2">
-            <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-2 fw-bold">
-                <i class="bi bi-shield-check me-1"></i> Razorpay Payment Gateway Synced
-            </span>
-        </div>
     </div>
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; margin-bottom: 1.75rem;">
         <div class="admin-stat-card">
             <div class="admin-stat-top">
                 <span class="admin-stat-label">Realized Revenue</span>
-                <div class="admin-stat-icon bg-success-subtle text-success">
-                    <i class="bi bi-currency-rupee"></i>
-                </div>
             </div>
             <div class="admin-stat-value text-success">
                 ₹{{ paid_volume|floatformat:2 }}
             </div>
             <div class="admin-stat-footer">
-                <span class="badge bg-success-subtle text-success rounded-pill px-2 py-0.5"><i class="bi bi-check-circle-fill me-1"></i>Verified</span>
                 <span class="text-muted small">Bank collections</span>
             </div>
         </div>
@@ -42,9 +33,7 @@
         <div class="admin-stat-card">
             <div class="admin-stat-top">
                 <span class="admin-stat-label">Gross Order Volume</span>
-                <div class="admin-stat-icon bg-primary-subtle text-primary">
-                    <i class="bi bi-bag-check-fill"></i>
-                </div>
+                
             </div>
             <div class="admin-stat-value text-dark">
                 ₹{{ total_volume|floatformat:2 }}
@@ -58,9 +47,6 @@
         <div class="admin-stat-card">
             <div class="admin-stat-top">
                 <span class="admin-stat-label">Successful Invoices</span>
-                <div class="admin-stat-icon bg-info-subtle text-info-emphasis">
-                    <i class="bi bi-receipt-cutoff"></i>
-                </div>
             </div>
             <div class="admin-stat-value text-primary">
                 {{ paid_tx }}
@@ -74,9 +60,6 @@
         <div class="admin-stat-card">
             <div class="admin-stat-top">
                 <span class="admin-stat-label">Total Transactions</span>
-                <div class="admin-stat-icon bg-secondary-subtle text-secondary">
-                    <i class="bi bi-credit-card-2-front"></i>
-                </div>
             </div>
             <div class="admin-stat-value text-secondary">
                 {{ total_tx }}
@@ -124,7 +107,6 @@
     <div class="admin-card">
         <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
             <div class="fw-bold text-dark d-flex align-items-center gap-2">
-                <i class="bi bi-credit-card-2-front-fill text-primary"></i>
                 <span>Transaction History</span>
                 <span class="badge bg-light text-muted border rounded-pill">{{ payments|length }} records</span>
             </div>
