@@ -365,6 +365,12 @@ def student_profile_view(request):
         if avg_val is not None:
             avg_score = round(Decimal(str(avg_val)), 1)
 
+    student_feedbacks = (
+        Feedback.objects.filter(student=student)
+        .select_related("course", "course__instructor")
+        .order_by("-created_at")
+    )
+
     context = {
         "student": student,
         "enrollments": enrollments,
@@ -830,6 +836,7 @@ def course_detail_view(request, course_id):
 
     is_course_manager = False
     is_enrolled = False
+    student = None
     if request.user.is_authenticated:
         if request.user.is_staff or request.user.is_superuser:
             is_course_manager = True
@@ -3171,6 +3178,49 @@ def admin_feedback_delete_view(request, feedback_id):
         feedback_obj.delete()
         messages.success(request, f"Feedback from {student_name} on '{course_title}' was successfully removed.")
     return redirect("admin_feedbacks")
+
+@login_required
+def feedback_reply_view(request, feedback_id):
+    if request.method != "POST":
+        return redirect("admin_feedbacks")
+
+    feedback_obj = get_object_or_404(Feedback, feedback_id=feedback_id)
+
+    user = request.user
+    is_admin = user.is_staff or user.is_superuser
+    profile = UserProfile.objects.filter(user=user).first()
+    if profile and profile.role == "admin":
+        is_admin = True
+
+    is_instructor = False
+    instructor = get_instructor_for_user(user)
+    if instructor and (feedback_obj.course.instructor == instructor or feedback_obj.course.instructor is None):
+        is_instructor = True
+
+    if not is_admin and not is_instructor:
+        messages.error(request, "You do not have permission to reply to this feedback.")
+        return redirect("course_detail", course_id=feedback_obj.course.course_id)
+
+    reply_text = request.POST.get("reply_text", "").strip()
+    action = request.POST.get("action", "save")
+
+    if action == "delete":
+        feedback_obj.reply_text = ""
+        feedback_obj.replied_at = None
+        feedback_obj.replied_by = None
+        feedback_obj.save(update_fields=["reply_text", "replied_at", "replied_by"])
+        messages.success(request, f"Reply to {feedback_obj.student.full_name}'s feedback was removed.")
+    elif not reply_text:
+        messages.error(request, "Reply text cannot be empty.")
+    else:
+        feedback_obj.reply_text = reply_text
+        feedback_obj.replied_at = timezone.now()
+        feedback_obj.replied_by = user
+        feedback_obj.save(update_fields=["reply_text", "replied_at", "replied_by"])
+        messages.success(request, f"Reply successfully posted to {feedback_obj.student.full_name}'s review!")
+
+    redirect_target = request.POST.get("next") or request.META.get("HTTP_REFERER") or "admin_feedbacks"
+    return redirect(redirect_target)
 
 
 @login_required

@@ -83,7 +83,7 @@
             </p>
         </div>
 
-        <form method="post" novalidate>
+        <form method="post" id="registrationForm">
             {% csrf_token %}
 
             {% if form.non_field_errors %}
@@ -92,7 +92,6 @@
                 </div>
             {% endif %}
 
-            <!-- Account Credentials -->
             <div style="margin-bottom: 1.5rem;">
                 <h3 style="
                     font-size: 1rem;
@@ -129,6 +128,10 @@
 
                         {{ form.email }}
 
+                        <div id="emailError"
+                            style="color: var(--danger); font-size: 0.82rem; margin-top: 0.35rem; display:none;">
+                        </div>
+
                         {% if form.email.errors %}
                             <div style="color: var(--danger); font-size: 0.82rem; margin-top: 0.35rem;">
                                 {{ form.email.errors.0 }}
@@ -139,8 +142,6 @@
                 </div>
 
                 <div class="form-row">
-
-                    <!-- Password -->
                     <div class="form-group">
                         <label for="{{ form.password.id_for_label }}">
                             Password
@@ -186,12 +187,11 @@
                             </div>
                         {% else %}
                             <div class="form-help">
-                                Must be at least 8 characters long.
+                                Password must be exactly 8 characters long.
                             </div>
                         {% endif %}
                     </div>
 
-                    <!-- Confirm Password -->
                     <div class="form-group">
                         <label for="{{ form.confirm_password.id_for_label }}">
                             Confirm Password
@@ -241,7 +241,6 @@
                 </div>
             </div>
 
-            <!-- Select Role -->
             <div style="margin-bottom: 1.5rem;">
                 <h3 style="
                     font-size: 1rem;
@@ -274,7 +273,6 @@
                 </div>
             </div>
 
-            <!-- Profile Details -->
             <div style="margin-bottom: 1.75rem;">
                 <h3 style="
                     font-size: 1rem;
@@ -432,5 +430,214 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 });
 </script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("registrationForm");
+    const username = document.getElementById("id_username");
+    const email = document.getElementById("id_email");
+    const emailError = document.getElementById("emailError");
+    const password = document.getElementById("id_password");
+    const confirmPassword = document.getElementById("id_confirm_password");
+    const role = document.getElementById("id_role");
+    const firstName = document.getElementById("id_first_name");
+    const lastName = document.getElementById("id_last_name");
+    const phone = document.getElementById("id_phone");
+    const address = document.getElementById("id_address");
+    const specialization = document.getElementById("id_specialization");
+
+    if (username) {
+        username.maxLength = 25;
+        username.minLength = 3;
+        username.required = true;
+
+        username.addEventListener("input", function () {
+            this.value = this.value
+                .replace(/[^a-zA-Z0-9_]/g, "")
+                .slice(0, 25);
+        });
+    }
+
+    if (email) {
+        email.required = true;
+        email.maxLength = 254;
+
+        function validateGmail() {
+            const value = email.value.trim();
+            const valid = /^[A-Za-z0-9._%+-]+@gmail\.com$/i.test(value);
+
+        if (value === "") {
+            emailError.textContent = "Email address is required.";
+            emailError.style.display = "block";
+            email.setCustomValidity("Email address is required.");
+            return false;
+        }
+
+        if (!valid) {
+            emailError.textContent =
+                "Invalid email format! Only @gmail.com addresses are allowed.";
+            emailError.style.display = "block";
+            email.setCustomValidity("Only valid @gmail.com addresses are allowed.");
+            return false;
+        }
+
+        emailError.style.display = "none";
+        email.setCustomValidity("");
+        return true;
+    }
+
+        email.addEventListener("input", function () {
+            this.value = this.value.replace(/\s/g, "");
+            const ending = this.value.toLowerCase().indexOf("@gmail.com");
+
+             if (ending !== -1) {
+            this.value = this.value.substring(0, ending + 10);
+        }
+           if (this.value.toLowerCase().endsWith("@gmail.com")) {
+            validateGmail();
+        } else {
+            emailError.style.display = "none";
+            email.setCustomValidity("");
+        }
+    });
+
+    email.addEventListener("blur", validateGmail);
+}
+
+    [password, confirmPassword].forEach(function (field) {
+        if (field) {
+            field.required = true;
+            field.minLength = 8;
+            field.maxLength = 15;
+        }
+
+        field.addEventListener("input", function () {
+            this.value = this.value.slice(0, 15);
+        });
+    }
+});
+
+function checkPasswordMatch() {
+    if (!password || !confirmPassword) return;
+
+    confirmPassword.setCustomValidity(
+        confirmPassword.value &&
+        confirmPassword.value !== password.value
+            ? "Passwords do not match."
+            : ""
+    );
+}
+
+if (password && confirmPassword) {
+    password.addEventListener("input", checkPasswordMatch);
+    confirmPassword.addEventListener("input", checkPasswordMatch);
+}
+
+    [firstName, lastName].forEach(function (field) {
+        if (field) {
+            field.maxLength = 50;
+
+            field.addEventListener("input", function () {
+                this.value = this.value.replace(/[^a-zA-Z ]/g, "");
+            });
+        }
+    });
+
+    if (firstName) {
+        firstName.required = true;
+    }
+
+    if (phone) {
+        phone.required = true;
+        phone.maxLength = 10;
+        phone.minLength = 10;
+        phone.inputMode = "numeric";
+
+        phone.addEventListener("input", function () {
+            this.value = this.value.replace(/\D/g, "").slice(0, 10);
+            this.setCustomValidity("");
+        });
+
+        phone.addEventListener("blur", function () {
+            const valid = /^[6-9][0-9]{9}$/.test(this.value);
+
+            this.setCustomValidity(
+                this.value && !valid
+                    ? "Enter a valid 10-digit mobile number starting with 6, 7, 8 or 9."
+                    : ""
+            );
+        });
+    }
+
+    if (address) {
+        address.maxLength = 250;
+    }
+    function checkPasswordMatch() {
+        if (!password || !confirmPassword) return;
+
+        confirmPassword.setCustomValidity(
+            confirmPassword.value &&
+            confirmPassword.value !== password.value
+                ? "Passwords do not match."
+                : ""
+        );
+    }
+
+    if (password && confirmPassword) {
+        password.addEventListener("input", checkPasswordMatch);
+        confirmPassword.addEventListener("input", checkPasswordMatch);
+    }
+
+    function checkSpecialization() {
+        if (!role || !specialization) return;
+        const selectedRole = role.value.toLowerCase();
+        const isInstructor = selectedRole.includes("instructor");
+        specialization.required = isInstructor;
+        const specializationGroup = specialization.closest(".form-group");
+        if (specializationGroup) {
+            specializationGroup.style.display =
+                isInstructor ? "" : "none";
+        }
+
+        if (!isInstructor) {
+            specialization.value = "";
+        }
+    }
+
+    if (role) {
+        role.addEventListener("change", checkSpecialization);
+        checkSpecialization();
+    }
+
+    if (form) {
+        form.addEventListener("submit", function (event) {
+            checkPasswordMatch();
+            if (phone) {
+                phone.setCustomValidity(
+                    phone.value && !/^[6-9][0-9]{9}$/.test(phone.value)
+                        ? "Enter a valid 10-digit mobile number."
+                        : ""
+                );
+            }
+            if (email) {
+                const validEmail =
+                    /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email.value);
+
+                email.setCustomValidity(
+                    email.value && !validEmail
+                        ? "Enter a valid email address."
+                        : ""
+                );
+            }
+            if (!form.checkValidity()) {
+                event.preventDefault();
+                form.reportValidity();
+            }
+        });
+    }
+});
+</script>
+
 
 {% endblock %}

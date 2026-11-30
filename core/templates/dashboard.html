@@ -893,6 +893,25 @@ document.addEventListener("DOMContentLoaded", function() {
                                                 <span style="font-size: 0.78rem; color: #16a34a; font-weight: 600; background: #dcfce7; padding: 0.2rem 0.55rem; border-radius: 6px;">Submitted</span>
                                             {% endif %}
                                         </div>
+
+                                        {% if enrollment.feedback and enrollment.feedback.reply_text %}
+                                            <div style="margin-bottom: 0.85rem; padding: 0.75rem 0.85rem; background: #f0fdf4; border-radius: 8px; border: 1px solid #dcfce7; border-left: 3.5px solid #10b981;">
+                                                <div style="font-weight: 700; font-size: 0.8rem; color: #065f46; margin-bottom: 0.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.35rem;">
+                                                    <span style="display: flex; align-items: center; gap: 0.35rem;">
+                                                        <span>💬</span> Faculty Response:
+                                                    </span>
+                                                    {% if enrollment.feedback.replied_at %}
+                                                        <span style="font-weight: 400; font-size: 0.72rem; color: #059669;">
+                                                            {{ enrollment.feedback.replied_at|date:"d M Y" }}
+                                                        </span>
+                                                    {% endif %}
+                                                </div>
+                                                <p style="margin: 0; font-size: 0.85rem; color: #064e3b; line-height: 1.45;">
+                                                    "{{ enrollment.feedback.reply_text }}"
+                                                </p>
+                                            </div>
+                                        {% endif %}
+
                                         <form method="POST" action="{% url 'submit_feedback' enrollment.course.course_id %}">
                                             {% csrf_token %}
                                             <label for="rating-{{ enrollment.course.course_id }}" style="display: block; margin-bottom: 0.4rem; font-size: 0.88rem; font-weight: 600;">Your Rating</label>

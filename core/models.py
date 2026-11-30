@@ -146,6 +146,15 @@ class Feedback(models.Model):
     )
 
     comment = models.TextField(blank=True, null=True)
+    reply_text = models.TextField(blank=True, default="", help_text="Admin or Instructor reply to feedback")
+    replied_at = models.DateTimeField(null=True, blank=True)
+    replied_by = models.ForeignKey(
+        'auth.User',
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="feedback_replies"
+    )
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -156,6 +165,10 @@ class Feedback(models.Model):
 
     def __str__(self):
         return f"{self.student} - {self.course} ({self.rating}/5)"
+
+    @property
+    def is_replied(self):
+        return bool(self.reply_text and self.reply_text.strip())
 
 class Instructor(models.Model):
     instructor_id = models.AutoField(primary_key=True)

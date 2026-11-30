@@ -1,3 +1,4 @@
+
 {% extends 'base.html' %}
 {% load static %}
 
@@ -68,6 +69,17 @@
     .password-toggle.is-visible .icon-eye-off {
         display: block;
     }
+
+    .login-error {
+        color: var(--danger);
+        font-size: 0.82rem;
+        margin-top: 0.35rem;
+        display: none;
+    }
+
+    .input-invalid {
+        border-color: var(--danger) !important;
+    }
 </style>
 
 <div class="auth-wrapper">
@@ -75,6 +87,7 @@
 
         <div class="auth-header">
             <h1 class="auth-title">Welcome Back</h1>
+
             <p class="auth-subtitle">
                 Sign in to resume your courses and track your learning progress.
             </p>
@@ -82,11 +95,11 @@
 
         {% if error and not messages %}
             <div class="alert alert-danger">
-                <span>⚠️ {{ error }}</span>
+                <span>{{ error }}</span>
             </div>
         {% endif %}
 
-        <form method="post" novalidate>
+        <form method="post" id="loginForm">
             {% csrf_token %}
 
             {% if request.GET.next %}
@@ -97,8 +110,12 @@
                 >
             {% endif %}
 
+            <!-- Username -->
             <div class="form-group">
-                <label for="username">Username or Email</label>
+
+                <label for="username">
+                    Username or Email
+                </label>
 
                 <input
                     type="text"
@@ -110,8 +127,14 @@
                     autocomplete="username"
                     autofocus
                 >
+
+                <div id="usernameError" class="login-error">
+                    Please enter your username or email.
+                </div>
+
             </div>
 
+            <!-- Password -->
             <div class="form-group">
 
                 <div style="
@@ -120,6 +143,7 @@
                     align-items: center;
                     margin-bottom: 0.45rem;
                 ">
+
                     <label for="password" style="margin-bottom: 0;">
                         Password
                     </label>
@@ -130,9 +154,11 @@
                     >
                         Forgot Password?
                     </a>
+
                 </div>
 
                 <div class="password-input-wrapper">
+
                     <input
                         type="password"
                         id="password"
@@ -140,6 +166,8 @@
                         class="form-input"
                         placeholder="Enter your password"
                         required
+                        minlength="8"
+                        maxlength="15"
                         autocomplete="current-password"
                     >
 
@@ -151,7 +179,7 @@
                         aria-pressed="false"
                         title="Show password"
                     >
-                        <!-- Normal eye icon -->
+
                         <svg
                             class="icon-eye"
                             viewBox="0 0 24 24"
@@ -161,7 +189,6 @@
                             <circle cx="12" cy="12" r="3"/>
                         </svg>
 
-                        <!-- Eye with slash icon -->
                         <svg
                             class="icon-eye-off"
                             viewBox="0 0 24 24"
@@ -172,16 +199,26 @@
                             <path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.9"/>
                             <path d="M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7c1.3 0 2.5-.3 3.6-.8"/>
                         </svg>
+
                     </button>
+
                 </div>
+
+                <div id="passwordError" class="login-error"></div>
+
+                <div class="form-help">
+                    Password must contain 8 to 15 characters.
+                </div>
+
             </div>
 
+            <!-- Submit -->
             <button
                 type="submit"
                 class="btn btn-primary btn-block btn-lg"
                 style="margin-top: 1.5rem;"
             >
-                Sign In to Account →
+                Sign In to Account
             </button>
 
         </form>
@@ -193,6 +230,7 @@
         <div class="auth-links">
             <p>
                 Don't have an account yet?
+
                 <a href="{% url 'register' %}">
                     Create an account for free
                 </a>
@@ -204,14 +242,22 @@
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
+
     const passwordInput = document.getElementById("password");
     const toggleButton = document.getElementById("togglePassword");
 
-    if (!passwordInput || !toggleButton) {
-        return;
-    }
+    const usernameInput = document.getElementById("username");
+    const loginForm = document.getElementById("loginForm");
 
+    const passwordError = document.getElementById("passwordError");
+    const usernameError = document.getElementById("usernameError");
+
+    // Password maximum 15 characters
+    passwordInput.maxLength = 15;
+
+    // Show / Hide Password
     toggleButton.addEventListener("click", function () {
+
         const isPasswordHidden = passwordInput.type === "password";
 
         passwordInput.type = isPasswordHidden ? "text" : "password";
@@ -232,7 +278,84 @@ document.addEventListener("DOMContentLoaded", function () {
             "aria-pressed",
             String(isPasswordHidden)
         );
+
     });
+
+    // Clear password error while typing
+    passwordInput.addEventListener("input", function () {
+
+        this.value = this.value.slice(0, 15);
+
+        passwordError.style.display = "none";
+        passwordInput.classList.remove("input-invalid");
+
+    });
+
+    // Clear username error while typing
+    usernameInput.addEventListener("input", function () {
+
+        usernameError.style.display = "none";
+        usernameInput.classList.remove("input-invalid");
+
+    });
+
+    // Login validation
+    loginForm.addEventListener("submit", function (event) {
+
+        let isValid = true;
+
+        // Username validation
+        if (!usernameInput.value.trim()) {
+
+            usernameError.textContent =
+                "Please enter your username or email.";
+
+            usernameError.style.display = "block";
+            usernameInput.classList.add("input-invalid");
+
+            isValid = false;
+
+        } else {
+
+            usernameError.style.display = "none";
+            usernameInput.classList.remove("input-invalid");
+
+        }
+
+        // Password validation
+        if (passwordInput.value.length < 8 ||
+            passwordInput.value.length > 15) {
+
+            passwordError.textContent =
+                "Password must contain between 8 and 15 characters.";
+
+            passwordError.style.display = "block";
+            passwordInput.classList.add("input-invalid");
+
+            isValid = false;
+
+        } else {
+
+            passwordError.style.display = "none";
+            passwordInput.classList.remove("input-invalid");
+
+        }
+
+        if (!isValid) {
+
+            event.preventDefault();
+
+            if (!usernameInput.value.trim()) {
+                usernameInput.focus();
+            } else {
+                passwordInput.focus();
+            }
+
+        }
+
+    });
+
 });
 </script>
+
 {% endblock %}

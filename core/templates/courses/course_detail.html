@@ -39,7 +39,12 @@
 
             <h1 class="detail-title">{{ course.title }}</h1>
 
-            <div class="course-meta" style="margin-bottom: 2rem; border-top: none; padding-top: 0; display: flex; flex-wrap: wrap; gap: 1.25rem;">
+            <div class="course-meta" style="margin-bottom: 2rem; border-top: none; padding-top: 0; display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center;">
+                <div style="display: inline-flex; align-items: center; gap: 0.35rem; background: #fef3c7; color: #92400e; padding: 0.3rem 0.85rem; border-radius: 9999px; font-weight: 700; font-size: 0.88rem; border: 1px solid #fde68a;">
+                    <span>⭐</span>
+                    <span>{{ course.average_rating }}</span>
+                    <span style="color: #b45309; font-weight: 500; font-size: 0.8rem;">({{ feedbacks.count }} review{{ feedbacks.count|pluralize }})</span>
+                </div>
                 <div>⏱️ <strong>Duration:</strong> {{ course.duration }}</div>
                 <div>👥 <strong>Enrolled:</strong> {{ enrolled_students_count }} student{{ enrolled_students_count|pluralize }}</div>
                 <div>❓ <strong>Quizzes:</strong> {{ quizzes_count }} quiz{{ quizzes_count|pluralize:"zes" }}</div>
@@ -319,6 +324,47 @@
                                         {{ fb.comment|linebreaksbr }}
                                     </p>
                                 {% endif %}
+
+                                {% if fb.reply_text %}
+                                    <div style="margin-top: 0.85rem; padding: 0.85rem 1.1rem; background: #f8fafc; border-left: 3.5px solid var(--primary); border-radius: 8px;">
+                                        <div style="font-weight: 700; font-size: 0.85rem; color: var(--primary); margin-bottom: 0.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+                                            <span style="display: flex; align-items: center; gap: 0.35rem;">
+                                                <span>💬</span> Response from Course Faculty / Instructor
+                                            </span>
+                                            {% if fb.replied_at %}
+                                                <span style="font-weight: 400; font-size: 0.78rem; color: var(--slate-400);">
+                                                    {{ fb.replied_at|date:"d M Y" }}
+                                                </span>
+                                            {% endif %}
+                                        </div>
+                                        <p style="margin: 0; font-size: 0.88rem; color: var(--slate-700); line-height: 1.5;">
+                                            {{ fb.reply_text|linebreaksbr }}
+                                        </p>
+                                    </div>
+                                {% endif %}
+
+                                {% if is_course_manager %}
+                                    <div style="margin-top: 0.75rem; text-align: right;">
+                                        <button type="button" class="btn btn-outline btn-sm" onclick="toggleCourseReplyForm({{ fb.feedback_id }});" style="font-size: 0.78rem; padding: 0.2rem 0.75rem; border-radius: 9999px; border: 1px solid #cbd5e1;">
+                                            💬 {% if fb.reply_text %}Edit Reply{% else %}Reply Back{% endif %}
+                                        </button>
+                                    </div>
+                                    <form method="post" action="{% url 'feedback_reply' fb.feedback_id %}" id="replyForm{{ fb.feedback_id }}" style="display: none; margin-top: 0.75rem; background: #ffffff; padding: 1rem; border-radius: 10px; border: 1.5px solid #cbd5e1; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="next" value="{% url 'course_detail' course.course_id %}">
+                                        <label style="display: block; font-size: 0.82rem; font-weight: 700; color: #1e293b; margin-bottom: 0.35rem;">
+                                            Your Official Instructor / Faculty Response:
+                                        </label>
+                                        <textarea name="reply_text" rows="2" class="form-control" style="width: 100%; font-size: 0.88rem; padding: 0.5rem; margin-bottom: 0.5rem; border: 1px solid #cbd5e1; border-radius: 6px;" placeholder="Write a response to {{ fb.student.full_name }}...">{{ fb.reply_text }}</textarea>
+                                        <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+                                            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleCourseReplyForm({{ fb.feedback_id }});" style="font-size: 0.78rem; padding: 0.25rem 0.75rem; border-radius: 6px;">Cancel</button>
+                                            {% if fb.reply_text %}
+                                                <button type="submit" name="action" value="delete" class="btn btn-outline-danger btn-sm" style="font-size: 0.78rem; padding: 0.25rem 0.75rem; border-radius: 6px;" onclick="return confirm('Remove this reply?');">Remove Reply</button>
+                                            {% endif %}
+                                            <button type="submit" name="action" value="save" class="btn btn-primary btn-sm" style="font-size: 0.78rem; padding: 0.25rem 0.75rem; border-radius: 6px;">Save Response</button>
+                                        </div>
+                                    </form>
+                                {% endif %}
                             </div>
                         {% endfor %}
                     </div>
@@ -448,4 +494,16 @@
         </div>
     </div>
 </div>
+
+<script>
+function toggleCourseReplyForm(fbId) {
+    var f = document.getElementById('replyForm' + fbId);
+    if (!f) return;
+    if (f.style.display === 'none' || f.style.display === '') {
+        f.style.display = 'block';
+    } else {
+        f.style.display = 'none';
+    }
+}
+</script>
 {% endblock %}

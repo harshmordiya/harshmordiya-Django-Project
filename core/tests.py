@@ -3450,3 +3450,71 @@ class CourseCompletionViewTests(TestCase):
         self.assertContains(response, "5.0 / 5.0")
         self.assertContains(response, "The instructor Astha was crystal clear on algorithms.")
         self.assertContains(response, "Edit My Feedback")
+
+
+    def test_anonymous_user_can_view_course_detail(self):
+        """Anonymous (unauthenticated) visitor can view course detail without errors."""
+        url = reverse("course_detail", args=[self.course.course_id])
+        response = self.client.get(url)
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Data Science")
+
+    def test_admin_and_instructor_can_reply_to_feedback(self):
+        """Admin and Instructor can reply to feedback and delete reply."""
+        fb = Feedback.objects.create(
+            student=self.student,
+            course=self.course,
+            rating=5,
+            comment="Awesome teaching!"
+        )
+        reply_url = reverse("feedback_reply", args=[fb.feedback_id])
+
+        # 1. Instructor reply
+        self.client.login(username="prof_smith", password="smithpassword123")
+        res = self.client.post(reply_url, {
+            "reply_text": "Thank you for the kind words!",
+            "action": "save"
+        })
+        self.assertEqual(res.status_code, 302)
+        fb.refresh_from_db()
+        self.assertEqual(fb.reply_text, "Thank you for the kind words!")
+        self.assertTrue(fb.is_replied)
+
+        # 2. View on course detail displays reply
+        detail_res = self.client.get(reverse("course_detail", args=[self.course.course_id]))
+        self.assertContains(detail_res, "Thank you for the kind words!")
+        self.assertContains(detail_res, "Response from Course Faculty / Instructor")
+
+        # 3. Admin can update reply
+        self.client.login(username="site_admin", password="adminpassword123")
+        res_admin = self.client.post(reply_url, {
+            "reply_text": "Admin approved: Congratulations Harsh!",
+            "action": "save"
+        })
+        self.assertEqual(res_admin.status_code, 302)
+        fb.refresh_from_db()
+        self.assertEqual(fb.reply_text, "Admin approved: Congratulations Harsh!")
+
+        # 4. Admin can delete reply
+        res_del = self.client.post(reply_url, {"action": "delete"})
+        self.assertEqual(res_del.status_code, 302)
+        fb.refresh_from_db()
+        self.assertEqual(fb.reply_text, "")
+        self.assertFalse(fb.is_replied)
+
+    def test_unauthorized_student_cannot_reply_to_feedback(self):
+        """Regular student cannot reply to feedback."""
+        fb = Feedback.objects.create(
+            student=self.student,
+            course=self.course,
+            rating=5,
+            comment="Great class."
+        )
+        reply_url = reverse("feedback_reply", args=[fb.feedback_id])
+        self.client.login(username="other_student", password="otherpassword123")
+        res = self.client.post(reply_url, {
+            "reply_text": "I am not allowed to reply",
+            "action": "save"
+        })
+        fb.refresh_from_db()
+        self.assertEqual(fb.reply_text, "")
