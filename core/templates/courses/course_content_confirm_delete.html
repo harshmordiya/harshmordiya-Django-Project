@@ -8,29 +8,29 @@
 
 <style>
 .delete-confirm-wrapper {
-    font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-    color: var(--slate-800, #1e293b);
+ font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+ color: var(--slate-800, #1e293b);
 }
 
 .delete-card {
-    background: #ffffff;
-    border-radius: 1.25rem;
-    border: 1px solid #fee2e2;
-    box-shadow: 0 10px 25px -5px rgba(239, 68, 68, 0.1);
-    overflow: hidden;
+ background: #ffffff;
+ border-radius: 1.25rem;
+ border: 1px solid #fee2e2;
+ box-shadow: 0 10px 25px -5px rgba(239, 68, 68, 0.1);
+ overflow: hidden;
 }
 
 .warning-icon-bubble {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    background: #fee2e2;
-    color: #ef4444;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2rem;
-    margin-bottom: 1.25rem;
+ width: 64px;
+ height: 64px;
+ border-radius: 50%;
+ background: #fee2e2;
+ color: #ef4444;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 2rem;
+ margin-bottom: 1.25rem;
 }
 </style>
 {% endblock %}
@@ -38,76 +38,73 @@
 {% block content %}
 <div class="delete-confirm-wrapper container py-5" style="max-width: 680px;">
 
-    <div class="mb-4">
-        <a href="{% url 'course_content_manage' course.course_id %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
-            <i class="bi bi-arrow-left me-1"></i> Back to Curriculum
-        </a>
-    </div>
+ <div class="mb-4">
+ <a href="{% url 'course_content_manage' course.course_id %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+ Back to Curriculum
+ </a>
+ </div>
 
-    <div class="delete-card p-4 p-md-5 text-center">
-        <div class="warning-icon-bubble">
-            <i class="bi bi-trash3-fill"></i>
-        </div>
+ <div class="delete-card p-4 p-md-5 text-center">
+ 
 
-        <h2 class="h3 fw-bold text-danger mb-2">
-            Delete Lesson?
-        </h2>
-        <p class="text-muted mb-4">
-            Are you sure you want to remove this lesson from the curriculum of <strong>{{ course.title }}</strong>? This action cannot be undone.
-        </p>
+ <h2 class="h3 fw-bold text-danger mb-2">
+ Delete Lesson?
+ </h2>
+ <p class="text-muted mb-4">
+ Are you sure you want to remove this lesson from the curriculum of <strong>{{ course.title }}</strong>? This action cannot be undone.
+ </p>
 
-        <div class="card border bg-light rounded-4 text-start p-3 p-md-4 mb-4">
-            <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
-                <span class="badge bg-primary rounded-pill px-2.5 py-1">
-                    Lesson #{{ content.order }}
-                </span>
-                <span class="badge bg-secondary-subtle text-secondary border rounded-pill px-2.5 py-1">
-                    {{ content.get_content_type_display }}
-                </span>
-                {% if content.duration %}
-                    <span class="small text-muted">
-                        <i class="bi bi-clock me-1"></i>{{ content.duration }}
-                    </span>
-                {% endif %}
-                {% if content.is_free_preview %}
-                    <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle rounded-pill px-2.5 py-1">
-                        Free Preview
-                    </span>
-                {% endif %}
-            </div>
+ <div class="card border bg-light rounded-4 text-start p-3 p-md-4 mb-4">
+ <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
+ <span class="badge bg-primary rounded-pill px-2.5 py-1">
+ Lesson #{{ content.order }}
+ </span>
+ <span class="badge bg-secondary-subtle text-secondary border rounded-pill px-2.5 py-1">
+ {{ content.get_content_type_display }}
+ </span>
+ {% if content.duration %}
+ <span class="small text-muted">
+ {{ content.duration }}
+ </span>
+ {% endif %}
+ {% if content.is_free_preview %}
+ <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle rounded-pill px-2.5 py-1">
+ Free Preview
+ </span>
+ {% endif %}
+ </div>
 
-            <h5 class="fw-bold text-dark mb-2">
-                {{ content.title }}
-            </h5>
+ <h5 class="fw-bold text-dark mb-2">
+ {{ content.title }}
+ </h5>
 
-            {% if content.description %}
-                <p class="text-muted small mb-3">
-                    {{ content.description }}
-                </p>
-            {% endif %}
+ {% if content.description %}
+ <p class="text-muted small mb-3">
+ {{ content.description }}
+ </p>
+ {% endif %}
 
-            {% if content.notes_file or content.video_url %}
-                <div class="alert alert-warning py-2 px-3 rounded-3 small mb-0 border-0 d-flex align-items-center gap-2">
-                    <i class="bi bi-exclamation-triangle-fill text-warning"></i>
-                    <div>
-                        Attached materials will also be removed:
-                        {% if content.notes_file %}<strong>{{ content.notes_file.name }}</strong>{% endif %}
-                        {% if content.video_url %}(Video lecture link){% endif %}
-                    </div>
-                </div>
-            {% endif %}
-        </div>
+ {% if content.notes_file or content.video_url %}
+ <div class="alert alert-warning py-2 px-3 rounded-3 small mb-0 border-0 d-flex align-items-center gap-2">
+ <div>
+ Attached materials will also be removed:
+ {% if content.notes_file %}<strong>{{ content.notes_file.name }}</strong>{% endif %}
+ {% if content.video_url %}(Video lecture link){% endif %}
+ </div>
+ </div>
+ {% endif %}
+ </div>
 
-        <form method="post" class="d-flex justify-content-center gap-3 flex-wrap">
-            {% csrf_token %}
-            <a href="{% url 'course_content_manage' course.course_id %}" class="btn btn-outline-secondary btn-lg rounded-pill px-4">
-                <i class="bi bi-x-circle me-1"></i> Cancel, Keep Lesson
-            </a>
-            <button type="submit" class="btn btn-danger btn-lg rounded-pill px-4 shadow">
-                <i class="bi bi-trash3-fill me-1"></i> Permanently Delete
-            </button>
-        </form>
-    </div>
+ <form method="post" class="d-flex justify-content-center gap-3 flex-wrap">
+ {% csrf_token %}
+ <a href="{% url 'course_content_manage' course.course_id %}" class="btn btn-outline-secondary btn-lg rounded-pill px-4">
+ Cancel, Keep Lesson
+ </a>
+ <button type="submit" class="btn btn-danger btn-lg rounded-pill px-4 shadow">
+ Permanently Delete
+ </button>
+ </form>
+ </div>
 
 </div>
 {% endblock %}

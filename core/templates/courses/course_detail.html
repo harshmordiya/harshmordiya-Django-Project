@@ -5,505 +5,464 @@
 
 {% block content %}
 <div class="container">
-    <div style="margin-bottom: 1.5rem;">
-        <a href="{% url 'course_list' %}" style="font-size: 0.92rem; font-weight: 500; display: inline-flex; align-items: center; gap: 0.35rem;">
-            ← Back to All Courses
-        </a>
-    </div>
+ <div style="margin-bottom: 1.5rem;">
+ <a href="{% url 'course_list' %}" style="font-size: 0.92rem; font-weight: 500; display: inline-flex; align-items: center; gap: 0.35rem;">
+ <span>Back to All Courses</span>
+ </a>
+ </div>
 
-    {% if user_enrollment and user_enrollment.status == 'completed' %}
-        <div style="background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 2px solid #6ee7b7; border-radius: 14px; padding: 1.25rem 1.75rem; margin-bottom: 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.12);">
-            <div style="display: flex; align-items: center; gap: 1rem;">
-                <div style="font-size: 2.25rem;">🏆</div>
-                <div>
-                    <h3 style="margin: 0 0 0.2rem 0; color: #065f46; font-size: 1.15rem; font-weight: 800;">
-                        Congratulations! You have completed this course!
-                    </h3>
-                    <p style="margin: 0; color: #047857; font-size: 0.9rem;">
-                        Your verified Certificate of Completion has been officially issued and is ready for download or printing.
-                    </p>
-                </div>
-            </div>
-            <a href="{% url 'course_completion' course.course_id %}" class="btn btn-success" style="background: #059669; border: none; font-weight: 700; padding: 0.6rem 1.5rem; border-radius: 9999px; display: inline-flex; align-items: center; gap: 0.4rem; box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25); text-decoration: none; color: white;">
-                <span>🎓 View Completion Certificate</span>
-                <span>→</span>
-            </a>
-        </div>
-    {% endif %}
+ {% if user_enrollment and user_enrollment.status == 'completed' %}
+ <div style="background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 2px solid #6ee7b7; border-radius: 14px; padding: 1.25rem 1.75rem; margin-bottom: 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.12);">
+ <div style="display: flex; align-items: center; gap: 1rem;">
+ 
+ <div>
+ <h3 style="margin: 0 0 0.2rem 0; color: #065f46; font-size: 1.15rem; font-weight: 800;">
+ Congratulations! You have completed this course!
+ </h3>
+ <p style="margin: 0; color: #047857; font-size: 0.9rem;">
+ Your verified Certificate of Completion has been officially issued and is ready for download or printing.
+ </p>
+ </div>
+ </div>
+ <a href="{% url 'course_completion' course.course_id %}" class="btn btn-success" style="background: #059669; border: none; font-weight: 700; padding: 0.6rem 1.5rem; border-radius: 9999px; display: inline-flex; align-items: center; gap: 0.4rem; box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25); text-decoration: none; color: white;">
+ <span>View Completion Certificate</span>
+ </a>
+ </div>
+ {% endif %}
 
-    <div class="detail-layout">
-        <div class="detail-main">
-            <span class="badge-category" style="margin-bottom: 1rem; display: inline-block;">
-                {{ course.get_category_display }}
-            </span>
+ <div class="detail-layout">
+ <div class="detail-main">
+ <span class="badge-category" style="margin-bottom: 1rem; display: inline-block;">
+ {{ course.get_category_display }}
+ </span>
 
-            <h1 class="detail-title">{{ course.title }}</h1>
+ <h1 class="detail-title">{{ course.title }}</h1>
 
-            <div class="course-meta" style="margin-bottom: 2rem; border-top: none; padding-top: 0; display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center;">
-                <div style="display: inline-flex; align-items: center; gap: 0.35rem; background: #fef3c7; color: #92400e; padding: 0.3rem 0.85rem; border-radius: 9999px; font-weight: 700; font-size: 0.88rem; border: 1px solid #fde68a;">
-                    <span>⭐</span>
-                    <span>{{ course.average_rating }}</span>
-                    <span style="color: #b45309; font-weight: 500; font-size: 0.8rem;">({{ feedbacks.count }} review{{ feedbacks.count|pluralize }})</span>
-                </div>
-                <div>⏱️ <strong>Duration:</strong> {{ course.duration }}</div>
-                <div>👥 <strong>Enrolled:</strong> {{ enrolled_students_count }} student{{ enrolled_students_count|pluralize }}</div>
-                <div>❓ <strong>Quizzes:</strong> {{ quizzes_count }} quiz{{ quizzes_count|pluralize:"zes" }}</div>
-                <div>📅 <strong>Published:</strong> {{ course.created_at|date:"d M Y" }}</div>
-                <div>🔄 <strong>Updated:</strong> {{ course.updated_at|date:"d M Y" }}</div>
-            </div>
+ <div class="course-meta" style="margin-bottom: 2rem; border-top: none; padding-top: 0; display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center;">
+ <div style="display: inline-flex; align-items: center; gap: 0.35rem; background: #fef3c7; color: #92400e; padding: 0.3rem 0.85rem; border-radius: 9999px; font-weight: 700; font-size: 0.88rem; border: 1px solid #fde68a;">
+ <span>{{ course.average_rating }}</span>
+ <span style="color: #b45309; font-weight: 500; font-size: 0.8rem;">({{ feedbacks.count }} review{{ feedbacks.count|pluralize }})</span>
+ </div>
+ <div style="display: inline-flex; align-items: center; gap: 0.3rem;"><strong>Duration:</strong> {{ course.duration }}</div>
+ <div style="display: inline-flex; align-items: center; gap: 0.3rem;"><strong>Enrolled:</strong> {{ enrolled_students_count }} student{{ enrolled_students_count|pluralize }}</div>
+ <div style="display: inline-flex; align-items: center; gap: 0.3rem;"><strong>Quizzes:</strong> {{ quizzes_count }} quiz{{ quizzes_count|pluralize:"zes" }}</div>
+ <div style="display: inline-flex; align-items: center; gap: 0.3rem;"><strong>Published:</strong> {{ course.created_at|date:"d M Y" }}</div>
+ <div style="display: inline-flex; align-items: center; gap: 0.3rem;"><strong>Updated:</strong> {{ course.updated_at|date:"d M Y" }}</div>
+ </div>
 
-            <div style="margin-bottom: 2.5rem;">
-                <h2 style="font-size: 1.4rem; margin-bottom: 1rem; color: var(--slate-900);">About This Course</h2>
-                <div style="font-size: 1.05rem; line-height: 1.8; color: var(--slate-700); white-space: pre-line;">
-                    {{ course.description }}
-                </div>
-            </div>
+ <div style="margin-bottom: 2.5rem;">
+ <h2 style="font-size: 1.4rem; margin-bottom: 1rem; color: var(--slate-900);">About This Course</h2>
+ <div style="font-size: 1.05rem; line-height: 1.8; color: var(--slate-700); white-space: pre-line;">
+ {{ course.description }}
+ </div>
+ </div>
 
-            <div style="margin-bottom: 2.5rem;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
-                    <h2 style="font-size: 1.4rem; margin: 0; color: var(--slate-900);">
-                        Course Curriculum
-                        {% if contents %}
-                            <span style="font-size: 0.95rem; font-weight: 500; color: var(--slate-500); margin-left: 0.5rem;">({{ contents|length }} lessons)</span>
-                        {% endif %}
-                    </h2>
-                    {% if is_course_manager %}
-                    {% endif %}
-                </div>
+ <div style="margin-bottom: 2.5rem;">
+ <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+ <h2 style="font-size: 1.4rem; margin: 0; color: var(--slate-900);">
+ Course Curriculum
+ {% if contents %}
+ <span style="font-size: 0.95rem; font-weight: 500; color: var(--slate-500); margin-left: 0.5rem;">({{ contents|length }} lessons)</span>
+ {% endif %}
+ </h2>
+ </div>
 
-                {% if contents %}
-                    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-                        {% for content in contents %}
-                            <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.1rem 1.25rem; transition: var(--transition); display: flex; flex-direction: column; gap: 0.5rem;">
-                                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap;">
-                                    <div style="display: flex; align-items: center; gap: 0.75rem;">
-                                        <span style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #e0e7ff; color: var(--primary); font-size: 0.85rem; font-weight: 700;">
-                                            {{ content.order }}
-                                        </span>
-                                        <div>
-                                            <h4 style="font-size: 1rem; font-weight: 600; margin: 0; color: var(--slate-900);">
-                                                {{ content.title }}
-                                            </h4>
-                                            <div style="display: flex; align-items: center; gap: 0.75rem; font-size: 0.82rem; color: var(--slate-500); margin-top: 0.2rem;">
-                                                <span>
-                                                    {% if content.content_type == 'video' %}🎬 Video
-                                                    {% elif content.content_type == 'document' %}📄 PDF / Doc
-                                                    {% elif content.content_type == 'article' %}📝 Reading
-                                                    {% elif content.content_type == 'quiz' %}❓ Quiz
-                                                    {% elif content.content_type == 'assignment' %}📋 Assignment
-                                                    {% else %}📌 Lesson{% endif %}
-                                                </span>
-                                                {% if content.duration %}
-                                                    <span>• ⏱️ {{ content.duration }}</span>
-                                                {% endif %}
-                                            </div>
-                                        </div>
-                                    </div>
+ {% if contents %}
+ <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+ {% for content in contents %}
+ <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.1rem 1.25rem; transition: var(--transition); display: flex; flex-direction: column; gap: 0.5rem;">
+ <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap;">
+ <div style="display: flex; align-items: center; gap: 0.75rem;">
+ <span style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #e0e7ff; color: var(--primary); font-size: 0.85rem; font-weight: 700;">
+ {{ content.order }}
+ </span>
+ <div>
+ <h4 style="font-size: 1rem; font-weight: 600; margin: 0; color: var(--slate-900);">
+ {{ content.title }}
+ </h4>
+ <div style="display: flex; align-items: center; gap: 0.75rem; font-size: 0.82rem; color: var(--slate-500); margin-top: 0.2rem;">
+ <span style="display: inline-flex; align-items: center; gap: 0.3rem;">
+ {% if content.content_type == 'video' %}Video
+ {% elif content.content_type == 'document' %}PDF / Doc
+ {% elif content.content_type == 'article' %}Reading
+ {% elif content.content_type == 'quiz' %}Quiz
+ {% elif content.content_type == 'assignment' %}Assignment
+ {% else %}Lesson{% endif %}
+ </span>
+ {% if content.duration %}
+ <span style="display: inline-flex; align-items: center; gap: 0.25rem;">{{ content.duration }}</span>
+ {% endif %}
+ </div>
+ </div>
+ </div>
 
-                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                        {% if content.is_free_preview %}
-                                            <span style="background: #dcfce7; color: #166534; font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 9999px;">
-                                                Free Preview
-                                            </span>
-                                        {% endif %}
+ <div style="display: flex; align-items: center; gap: 0.5rem;">
+ {% if content.is_free_preview %}
+ <span style="background: #dcfce7; color: #166534; font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 9999px;">
+ Free Preview
+ </span>
+ {% endif %}
 
-                                        {% if is_enrolled or is_course_manager or content.is_free_preview %}
-                                            {% if content.video_url %}
-                                                <a href="{{ content.video_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;">
-                                                    ▶ Watch Video
-                                                </a>
-                                            {% endif %}
-                                            {% if content.notes_file %}
-                                                <a href="{{ content.notes_file.url }}" target="_blank" class="btn btn-secondary btn-sm" style="padding: 0.35rem 0.75rem; font-size: 0.82rem; display: inline-flex; align-items: center; gap: 0.25rem;" download>
-                                                    📄 Download Notes
-                                                </a>
-                                            {% elif content.file_url %}
-                                                <a href="{{ content.file_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;">
-                                                    📥 Resource
-                                                </a>
-                                            {% endif %}
-                                            {% if content.content_type == 'quiz' %}
-                                                {% if content.user_attempt %}
-                                                    {% if content.user_attempt.passed %}
-                                                        <span class="badge" style="background: #dcfce7; color: #15803d; font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 9999px; display: inline-flex; align-items: center; gap: 0.25rem;">
-                                                            ✓ Passed ({{ content.user_attempt.percentage|floatformat:0 }}%)
-                                                        </span>
-                                                        <a href="{% url 'quiz_result' content.user_attempt.attempt_id %}" class="btn btn-outline-success btn-sm" style="padding: 0.3rem 0.7rem; font-size: 0.78rem;">
-                                                            View Result
-                                                        </a>
-                                                    {% else %}
-                                                        <span class="badge" style="background: #fef3c7; color: #92400e; font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 9999px;">
-                                                            Score: {{ content.user_attempt.percentage|floatformat:0 }}%
-                                                        </span>
-                                                        <a href="{% url 'content_quiz_dispatch' content.content_id %}" class="btn btn-primary btn-sm" style="padding: 0.3rem 0.75rem; font-size: 0.8rem; background: linear-gradient(135deg, #4f46e5, #7c3aed); border: none;">
-                                                            Retake Quiz
-                                                        </a>
-                                                    {% endif %}
-                                                {% else %}
-                                                    <a href="{% url 'content_quiz_dispatch' content.content_id %}" class="btn btn-primary btn-sm" style="padding: 0.35rem 0.85rem; font-size: 0.82rem; background: linear-gradient(135deg, #4f46e5, #7c3aed); border: none; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600; box-shadow: 0 2px 4px rgba(79, 70, 229, 0.25);">
-                                                        <span>📝</span>
-                                                        <span>Attempt Quiz</span>
-                                                    </a>
-                                                {% endif %}
-                                            {% endif %}
-                                        {% else %}
-                                            {% if content.content_type == 'quiz' %}
-                                                <a href="{% url 'cart' %}" class="btn btn-outline-secondary btn-sm" style="padding: 0.35rem 0.75rem; font-size: 0.82rem; display: inline-flex; align-items: center; gap: 0.3rem;">
-                                                    <span>🔒</span>
-                                                    <span>Enroll to Attempt Quiz</span>
-                                                </a>
-                                            {% else %}
-                                                <span style="font-size: 0.82rem; color: var(--slate-400); display: inline-flex; align-items: center; gap: 0.25rem;">
-                                                    🔒 Locked
-                                                </span>
-                                            {% endif %}
-                                        {% endif %}
+ {% if is_enrolled or is_course_manager or content.is_free_preview %}
+ {% if content.video_url %}
+ <a href="{{ content.video_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="padding: 0.35rem 0.75rem; font-size: 0.82rem; display: inline-flex; align-items: center; gap: 0.3rem;">
+ Watch Video
+ </a>
+ {% endif %}
+ {% if content.notes_file %}
+ <a href="{{ content.notes_file.url }}" target="_blank" class="btn btn-secondary btn-sm" style="padding: 0.35rem 0.75rem; font-size: 0.82rem; display: inline-flex; align-items: center; gap: 0.3rem;" download>
+ Download Notes
+ </a>
+ {% elif content.file_url %}
+ <a href="{{ content.file_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="padding: 0.35rem 0.75rem; font-size: 0.82rem; display: inline-flex; align-items: center; gap: 0.3rem;">
+ Resource
+ </a>
+ {% endif %}
+ {% if content.content_type == 'quiz' %}
+ {% if content.user_attempt %}
+ {% if content.user_attempt.passed %}
+ <span class="badge" style="background: #dcfce7; color: #15803d; font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 9999px; display: inline-flex; align-items: center; gap: 0.25rem;">
+ Passed ({{ content.user_attempt.percentage|floatformat:0 }}%)
+ </span>
+ <a href="{% url 'quiz_result' content.user_attempt.attempt_id %}" class="btn btn-outline-success btn-sm" style="padding: 0.3rem 0.7rem; font-size: 0.78rem;">
+ View Result
+ </a>
+ {% else %}
+ <span class="badge" style="background: #fef3c7; color: #92400e; font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 9999px;">
+ Score: {{ content.user_attempt.percentage|floatformat:0 }}%
+ </span>
+ <a href="{% url 'content_quiz_dispatch' content.content_id %}" class="btn btn-primary btn-sm" style="padding: 0.3rem 0.75rem; font-size: 0.8rem; background: linear-gradient(135deg, #4f46e5, #7c3aed); border: none; display: inline-flex; align-items: center; gap: 0.3rem;">
+ Retake Quiz
+ </a>
+ {% endif %}
+ {% else %}
+ <a href="{% url 'content_quiz_dispatch' content.content_id %}" class="btn btn-primary btn-sm" style="padding: 0.35rem 0.85rem; font-size: 0.82rem; background: linear-gradient(135deg, #4f46e5, #7c3aed); border: none; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600; box-shadow: 0 2px 4px rgba(79, 70, 229, 0.25);">
+ <span>Attempt Quiz</span>
+ </a>
+ {% endif %}
+ {% endif %}
+ {% else %}
+ {% if content.content_type == 'quiz' %}
+ <a href="{% url 'cart' %}" class="btn btn-outline-secondary btn-sm" style="font-size: 0.82rem; display: inline-flex; align-items: center; gap: 0.3rem;">
+ Enroll for Quiz
+ </a>
+ {% else %}
+ <span style="font-size: 0.8rem; color: var(--slate-400); display: inline-flex; align-items: center; gap: 0.25rem;">
+ Enrolled Only
+ </span>
+ {% endif %}
+ {% endif %}
+ </div>
+ </div>
+ </div>
+ {% endfor %}
+ </div>
+ {% else %}
+ <div style="background: white; border: 1px dashed var(--slate-300); border-radius: var(--radius-md); padding: 2.5rem 1.5rem; text-align: center; color: var(--slate-500);">
+ 
+ <p style="margin: 0; font-size: 0.95rem;">Curriculum is being prepared by the instructor. Lessons will appear here soon.</p>
+ </div>
+ {% endif %}
+ </div>
 
-                                        {% if is_course_manager %}
-                                            <a href="{% url 'course_content_edit' content.content_id %}" style="font-size: 0.82rem; color: var(--primary); margin-left: 0.25rem;">
-                                                Edit
-                                            </a>
-                                        {% endif %}
-                                    </div>
-                                </div>
+ {% if course_quizzes %}
+ <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 1.75rem; margin-top: 1.75rem; box-shadow: var(--shadow-sm);">
+ <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.5rem;">
+ <h3 style="font-size: 1.2rem; font-weight: 700; color: var(--slate-900); margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+ <span>Course Quizzes & Assessments</span>
+ </h3>
+ <span class="badge" style="background: #e0e7ff; color: #4338ca; font-weight: 700; font-size: 0.8rem; padding: 0.35rem 0.75rem; border-radius: 9999px;">
+ {{ course_quizzes|length }} Assessment{{ course_quizzes|length|pluralize }}
+ </span>
+ </div>
 
-                                {% if content.description %}
-                                    <p style="font-size: 0.9rem; color: var(--slate-600); margin: 0; padding-left: 2.75rem;">
-                                        {{ content.description }}
-                                    </p>
-                                {% endif %}
+ <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+ {% for qz in course_quizzes %}
+ <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.25rem; border: 1px solid #e2e8f0; border-radius: var(--radius-md); background: #f8fafc; flex-wrap: wrap; gap: 0.75rem;">
+ <div>
+ <div style="font-weight: 700; color: var(--slate-900); font-size: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+ <span>{{ qz.title }}</span>
+ </div>
+ <div style="font-size: 0.82rem; color: var(--slate-500); margin-top: 0.3rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+ <span>{{ qz.total_questions }} Questions</span>
+ <span>{{ qz.total_marks }} Marks</span>
+ <span>Pass Mark: {{ qz.pass_percentage }}%</span>
+ {% if qz.time_limit_minutes > 0 %}<span>{{ qz.time_limit_minutes }} mins</span>{% endif %}
+ </div>
+ </div>
 
-                                {% if is_enrolled or is_course_manager or content.is_free_preview %}
-                                    {% if content.text_content %}
-                                        <details style="margin-left: 2.75rem; font-size: 0.88rem; color: var(--slate-700);">
-                                            <summary style="cursor: pointer; color: var(--primary); font-weight: 500;">View Lesson Notes</summary>
-                                            <div style="background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 0.85rem; margin-top: 0.5rem; white-space: pre-line;">
-                                                {{ content.text_content }}
-                                            </div>
-                                        </details>
-                                    {% endif %}
-                                {% endif %}
-                            </div>
-                        {% endfor %}
-                    </div>
-                {% else %}
-                    <div style="background: var(--slate-50); border: 1px dashed var(--slate-300); border-radius: var(--radius-md); padding: 2rem; text-align: center; color: var(--slate-500);">
-                        <p style="margin: 0; font-size: 0.95rem;">Curriculum is being prepared by the instructor.</p>
-                        {% if is_course_manager %}
-                            <a href="{% url 'course_content_add' course.course_id %}" class="btn btn-primary btn-sm" style="margin-top: 0.75rem;">
-                                ➕ Add First Lesson
-                            </a>
-                        {% endif %}
-                    </div>
-                {% endif %}
-            </div>
+ <div style="display: flex; align-items: center; gap: 0.5rem;">
+ {% if is_enrolled or is_course_manager %}
+ {% if qz.user_attempt %}
+ {% if qz.user_attempt.passed %}
+ <span class="badge" style="background: #dcfce7; color: #15803d; font-size: 0.8rem; font-weight: 700; padding: 0.35rem 0.75rem; border-radius: 9999px; display: inline-flex; align-items: center; gap: 0.3rem;">
+ Passed ({{ qz.user_attempt.percentage|floatformat:0 }}%)
+ </span>
+ <a href="{% url 'quiz_result' qz.user_attempt.attempt_id %}" class="btn btn-outline-success btn-sm" style="padding: 0.35rem 0.8rem; font-size: 0.82rem;">
+ Review
+ </a>
+ {% else %}
+ <span class="badge" style="background: #fef3c7; color: #92400e; font-size: 0.8rem; font-weight: 700; padding: 0.35rem 0.75rem; border-radius: 9999px;">
+ Score: {{ qz.user_attempt.percentage|floatformat:0 }}%
+ </span>
+ <a href="{% url 'quiz_attempt' qz.quiz_id %}" class="btn btn-primary btn-sm" style="background: linear-gradient(135deg, #4f46e5, #7c3aed); border: none; font-weight: 600; padding: 0.35rem 0.9rem; display: inline-flex; align-items: center; gap: 0.3rem;">
+ Retake Quiz
+ </a>
+ {% endif %}
+ {% else %}
+ <a href="{% url 'quiz_attempt' qz.quiz_id %}" class="btn btn-primary btn-sm" style="background: linear-gradient(135deg, #4f46e5, #7c3aed); border: none; font-weight: 600; padding: 0.4rem 1.1rem; box-shadow: 0 2px 4px rgba(79, 70, 229, 0.25); display: inline-flex; align-items: center; gap: 0.4rem;">
+ <span>Attempt Quiz</span>
+ </a>
+ {% endif %}
+ {% else %}
+ <a href="{% url 'cart' %}" class="btn btn-outline-secondary btn-sm" style="font-size: 0.82rem; display: inline-flex; align-items: center; gap: 0.3rem;">
+ Enroll to Attempt
+ </a>
+ {% endif %}
+ </div>
+ </div>
+ {% endfor %}
+ </div>
+ </div>
+ {% endif %}
 
-            {% if course_quizzes %}
-                <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 1.75rem; margin-top: 1.75rem; box-shadow: var(--shadow-sm);">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.5rem;">
-                        <h3 style="font-size: 1.2rem; font-weight: 700; color: var(--slate-900); margin: 0; display: flex; align-items: center; gap: 0.5rem;">
-                            <span>🎯</span>
-                            <span>Course Quizzes & Assessments</span>
-                        </h3>
-                        <span class="badge" style="background: #e0e7ff; color: #4338ca; font-weight: 700; font-size: 0.8rem; padding: 0.35rem 0.75rem; border-radius: 9999px;">
-                            {{ course_quizzes|length }} Assessment{{ course_quizzes|length|pluralize }}
-                        </span>
-                    </div>
+ <div style="background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 2rem; margin-top: 2rem; box-shadow: var(--shadow-sm);">
+ <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--slate-100); flex-wrap: wrap; gap: 0.75rem;">
+ <div>
+ <h3 style="font-size: 1.35rem; font-weight: 700; color: var(--slate-900); margin: 0 0 0.25rem 0; display: flex; align-items: center; gap: 0.5rem;">
+ <span>Student Reviews &amp; Feedback</span>
+ </h3>
+ <p style="color: var(--slate-500); font-size: 0.88rem; margin: 0;">
+ Verified reviews and ratings from learners enrolled in this course.
+ </p>
+ </div>
+ <div style="display: flex; align-items: center; gap: 0.65rem;">
+ <span style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900);">{{ course.average_rating }}</span>
+ <div>
+ <div style="color: #f59e0b; font-size: 0.95rem;">
+ {% if course.average_rating >= 4.5 %}5.0
+ {% elif course.average_rating >= 3.5 %}4.0
+ {% elif course.average_rating >= 2.5 %}3.0
+ {% elif course.average_rating >= 1.5 %}2.0
+ {% else %}{% endif %}
+ </div>
+ <span style="font-size: 0.78rem; color: var(--slate-500);">
+ {{ feedbacks.count }} review{{ feedbacks.count|pluralize }}
+ </span>
+ </div>
+ </div>
+ </div>
 
-                    <div style="display: flex; flex-direction: column; gap: 0.85rem;">
-                        {% for qz in course_quizzes %}
-                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.25rem; border: 1px solid #e2e8f0; border-radius: var(--radius-md); background: #f8fafc; flex-wrap: wrap; gap: 0.75rem;">
-                                <div>
-                                    <div style="font-weight: 700; color: var(--slate-900); font-size: 1rem; display: flex; align-items: center; gap: 0.5rem;">
-                                        <span>📝</span>
-                                        <span>{{ qz.title }}</span>
-                                    </div>
-                                    <div style="font-size: 0.82rem; color: var(--slate-500); margin-top: 0.3rem; display: flex; gap: 1rem; flex-wrap: wrap;">
-                                        <span>❓ {{ qz.total_questions }} Questions</span>
-                                        <span>⭐ {{ qz.total_marks }} Marks</span>
-                                        <span>🎯 Pass Mark: {{ qz.pass_percentage }}%</span>
-                                        {% if qz.time_limit_minutes > 0 %}<span>⏱️ {{ qz.time_limit_minutes }} mins</span>{% endif %}
-                                    </div>
-                                </div>
+ {% if feedbacks %}
+ <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+ {% for fb in feedbacks %}
+ <div style="padding: 1.25rem; background: var(--slate-50); border: 1px solid #e2e8f0; border-radius: var(--radius-md);">
+ <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem; flex-wrap: wrap; gap: 0.5rem;">
+ <div style="display: flex; align-items: center; gap: 0.75rem;">
+ <div style="width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1rem; flex-shrink: 0;">
+ {{ fb.student.first_name|first|upper }}
+ </div>
+ <div>
+ <div style="font-weight: 700; color: var(--slate-900); font-size: 0.98rem;">
+ {{ fb.student.full_name }}
+ <span style="font-size: 0.72rem; color: #16a34a; background: #dcfce7; padding: 0.15rem 0.5rem; border-radius: 9999px; margin-left: 0.4rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.2rem;">
+ Verified Student
+ </span>
+ </div>
+ <div style="font-size: 0.78rem; color: var(--slate-400);">
+ Reviewed on {{ fb.created_at|date:"d M Y" }}
+ </div>
+ </div>
+ </div>
+ <div style="display: flex; align-items: center; gap: 0.35rem; background: #fff; padding: 0.3rem 0.65rem; border-radius: 9999px; border: 1px solid #e2e8f0;">
+ <span style="color: #f59e0b; font-size: 0.85rem;">
+ {% if fb.rating == 5 %}5.0
+ {% elif fb.rating == 4 %}4.0
+ {% elif fb.rating == 3 %}3.0
+ {% elif fb.rating == 2 %}2.0
+ {% else %}{% endif %}
+ </span>
+ <span style="font-weight: 700; font-size: 0.82rem; color: var(--slate-700);">{{ fb.rating }}.0</span>
+ </div>
+ </div>
+ {% if fb.comment %}
+ <p style="margin: 0; font-size: 0.92rem; color: var(--slate-700); line-height: 1.55;">
+ {{ fb.comment|linebreaksbr }}
+ </p>
+ {% endif %}
 
-                                <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                    {% if is_enrolled or is_course_manager %}
-                                        {% if qz.user_attempt %}
-                                            {% if qz.user_attempt.passed %}
-                                                <span class="badge" style="background: #dcfce7; color: #15803d; font-size: 0.8rem; font-weight: 700; padding: 0.35rem 0.75rem; border-radius: 9999px;">
-                                                    ✓ Passed ({{ qz.user_attempt.percentage|floatformat:0 }}%)
-                                                </span>
-                                                <a href="{% url 'quiz_result' qz.user_attempt.attempt_id %}" class="btn btn-outline-success btn-sm" style="padding: 0.35rem 0.8rem; font-size: 0.82rem;">
-                                                    Review
-                                                </a>
-                                            {% else %}
-                                                <span class="badge" style="background: #fef3c7; color: #92400e; font-size: 0.8rem; font-weight: 700; padding: 0.35rem 0.75rem; border-radius: 9999px;">
-                                                    Score: {{ qz.user_attempt.percentage|floatformat:0 }}%
-                                                </span>
-                                                <a href="{% url 'quiz_attempt' qz.quiz_id %}" class="btn btn-primary btn-sm" style="background: linear-gradient(135deg, #4f46e5, #7c3aed); border: none; font-weight: 600; padding: 0.35rem 0.9rem;">
-                                                    Retake Quiz
-                                                </a>
-                                            {% endif %}
-                                        {% else %}
-                                            <a href="{% url 'quiz_attempt' qz.quiz_id %}" class="btn btn-primary btn-sm" style="background: linear-gradient(135deg, #4f46e5, #7c3aed); border: none; font-weight: 600; padding: 0.4rem 1.1rem; box-shadow: 0 2px 4px rgba(79, 70, 229, 0.25);">
-                                                Attempt Quiz →
-                                            </a>
-                                        {% endif %}
-                                    {% else %}
-                                        <a href="{% url 'cart' %}" class="btn btn-outline-secondary btn-sm" style="font-size: 0.82rem;">
-                                            🔒 Enroll to Attempt
-                                        </a>
-                                    {% endif %}
-                                </div>
-                            </div>
-                        {% endfor %}
-                    </div>
-                </div>
-            {% endif %}
+ {% if fb.reply_text %}
+ <div style="margin-top: 0.85rem; padding: 0.85rem 1.1rem; background: #f8fafc; border-left: 3.5px solid var(--primary); border-radius: 8px;">
+ <div style="font-weight: 700; font-size: 0.85rem; color: var(--primary); margin-bottom: 0.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+ <span style="display: flex; align-items: center; gap: 0.35rem;">
+ Response from Course Faculty / Instructor
+ </span>
+ {% if fb.replied_at %}
+ <span style="font-weight: 400; font-size: 0.78rem; color: var(--slate-400);">
+ {{ fb.replied_at|date:"d M Y" }}
+ </span>
+ {% endif %}
+ </div>
+ <p style="margin: 0; font-size: 0.88rem; color: var(--slate-700); line-height: 1.5;">
+ {{ fb.reply_text|linebreaksbr }}
+ </p>
+ </div>
+ {% endif %}
 
-            <!-- Student Reviews & Ratings Section -->
-            <div style="background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 2rem; margin-top: 2rem; box-shadow: var(--shadow-sm);">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--slate-100); flex-wrap: wrap; gap: 0.75rem;">
-                    <div>
-                        <h3 style="font-size: 1.35rem; font-weight: 700; color: var(--slate-900); margin: 0 0 0.25rem 0; display: flex; align-items: center; gap: 0.5rem;">
-                            <span>⭐</span> Student Reviews &amp; Feedback
-                        </h3>
-                        <p style="color: var(--slate-500); font-size: 0.88rem; margin: 0;">
-                            Verified reviews and ratings from learners enrolled in this course.
-                        </p>
-                    </div>
-                    <div style="display: flex; align-items: center; gap: 0.65rem;">
-                        <span style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900);">{{ course.average_rating }}</span>
-                        <div>
-                            <div style="color: #f59e0b; font-size: 0.95rem;">
-                                {% if course.average_rating >= 4.5 %}⭐⭐⭐⭐⭐
-                                {% elif course.average_rating >= 3.5 %}⭐⭐⭐⭐
-                                {% elif course.average_rating >= 2.5 %}⭐⭐⭐
-                                {% elif course.average_rating >= 1.5 %}⭐⭐
-                                {% else %}⭐{% endif %}
-                            </div>
-                            <span style="font-size: 0.78rem; color: var(--slate-500);">
-                                {{ feedbacks.count }} review{{ feedbacks.count|pluralize }}
-                            </span>
-                        </div>
-                    </div>
-                </div>
+ {% if is_course_manager %}
+ <div style="margin-top: 0.75rem; text-align: right;">
+ <button type="button" class="btn btn-outline btn-sm" onclick="toggleCourseReplyForm({{ fb.feedback_id }});" style="font-size: 0.78rem; padding: 0.2rem 0.75rem; border-radius: 9999px; border: 1px solid #cbd5e1;">
+ {% if fb.reply_text %}Edit Reply{% else %}Reply Back{% endif %}
+ </button>
+ </div>
+ <form method="post" action="{% url 'feedback_reply' fb.feedback_id %}" id="replyForm{{ fb.feedback_id }}" style="display: none; margin-top: 0.75rem; background: #ffffff; padding: 1rem; border-radius: 10px; border: 1.5px solid #cbd5e1; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+ {% csrf_token %}
+ <input type="hidden" name="next" value="{% url 'course_detail' course.course_id %}">
+ <label style="display: block; font-size: 0.82rem; font-weight: 700; color: #1e293b; margin-bottom: 0.35rem;">
+ Your Official Instructor / Faculty Response:
+ </label>
+ <textarea name="reply_text" rows="2" class="form-control" style="width: 100%; font-size: 0.88rem; padding: 0.5rem; margin-bottom: 0.5rem; border: 1px solid #cbd5e1; border-radius: 6px;" placeholder="Write a response to {{ fb.student.full_name }}...">{{ fb.reply_text }}</textarea>
+ <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+ <button type="button" class="btn btn-secondary btn-sm" onclick="toggleCourseReplyForm({{ fb.feedback_id }});" style="font-size: 0.78rem; padding: 0.25rem 0.75rem; border-radius: 6px;">Cancel</button>
+ {% if fb.reply_text %}
+ <button type="submit" name="action" value="delete" class="btn btn-outline-danger btn-sm" style="font-size: 0.78rem; padding: 0.25rem 0.75rem; border-radius: 6px;" onclick="return confirm('Remove this reply?');">Remove Reply</button>
+ {% endif %}
+ <button type="submit" name="action" value="save" class="btn btn-primary btn-sm" style="font-size: 0.78rem; padding: 0.25rem 0.75rem; border-radius: 6px;">Save Response</button>
+ </div>
+ </form>
+ {% endif %}
+ </div>
+ {% endfor %}
+ </div>
+ {% else %}
+ <div style="text-align: center; padding: 2.5rem 1rem; color: var(--slate-400);">
+ 
+ <h4 style="font-size: 1.05rem; color: var(--slate-700); margin-bottom: 0.25rem;">No reviews yet</h4>
+ <p style="margin: 0; font-size: 0.88rem;">Enrolled students can submit their rating and feedback directly from their Student Dashboard.</p>
+ </div>
+ {% endif %}
+ </div>
 
-                {% if feedbacks %}
-                    <div style="display: flex; flex-direction: column; gap: 1.25rem;">
-                        {% for fb in feedbacks %}
-                            <div style="padding: 1.25rem; background: var(--slate-50); border: 1px solid #e2e8f0; border-radius: var(--radius-md);">
-                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem; flex-wrap: wrap; gap: 0.5rem;">
-                                    <div style="display: flex; align-items: center; gap: 0.75rem;">
-                                        <div style="width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1rem; flex-shrink: 0;">
-                                            {{ fb.student.first_name|first|upper }}
-                                        </div>
-                                        <div>
-                                            <div style="font-weight: 700; color: var(--slate-900); font-size: 0.98rem;">
-                                                {{ fb.student.full_name }}
-                                                <span style="font-size: 0.72rem; color: #16a34a; background: #dcfce7; padding: 0.15rem 0.5rem; border-radius: 9999px; margin-left: 0.4rem; font-weight: 600;">✓ Verified Student</span>
-                                            </div>
-                                            <div style="font-size: 0.78rem; color: var(--slate-400);">
-                                                Reviewed on {{ fb.created_at|date:"d M Y" }}
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div style="display: flex; align-items: center; gap: 0.35rem; background: #fff; padding: 0.3rem 0.65rem; border-radius: 9999px; border: 1px solid #e2e8f0;">
-                                        <span style="color: #f59e0b; font-size: 0.85rem;">
-                                            {% if fb.rating == 5 %}⭐⭐⭐⭐⭐
-                                            {% elif fb.rating == 4 %}⭐⭐⭐⭐
-                                            {% elif fb.rating == 3 %}⭐⭐⭐
-                                            {% elif fb.rating == 2 %}⭐⭐
-                                            {% else %}⭐{% endif %}
-                                        </span>
-                                        <span style="font-weight: 700; font-size: 0.82rem; color: var(--slate-700);">{{ fb.rating }}.0</span>
-                                    </div>
-                                </div>
-                                {% if fb.comment %}
-                                    <p style="margin: 0; font-size: 0.92rem; color: var(--slate-700); line-height: 1.55;">
-                                        {{ fb.comment|linebreaksbr }}
-                                    </p>
-                                {% endif %}
+ <div style="background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 1.75rem; margin-top: 2rem;">
+ <h3 style="font-size: 1.15rem; margin-bottom: 0.85rem; color: var(--slate-900); display: flex; align-items: center; gap: 0.4rem;">
+ <span>About the Instructor</span>
+ </h3>
+ {% if course.instructor %}
+ <div style="display: flex; gap: 1rem; align-items: center;">
+ <div style="width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), #a855f7); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; font-weight: 700; overflow: hidden; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.12);">
+ {% if course.instructor.profile_picture %}
+ <img src="{{ course.instructor.profile_picture.url }}" alt="{{ course.instructor.full_name }}" style="width: 100%; height: 100%; object-fit: cover;">
+ {% else %}
+ {{ course.instructor.first_name|first }}{{ course.instructor.last_name|first }}
+ {% endif %}
+ </div>
+ <div>
+ <h4 style="font-size: 1.05rem; margin-bottom: 0.2rem; font-weight: 700;">{{ course.instructor.first_name }} {{ course.instructor.last_name }}</h4>
+ <p style="font-size: 0.88rem; color: var(--slate-500); margin: 0;">Specialization: {{ course.instructor.specialization }}</p>
+ <p style="font-size: 0.84rem; color: var(--slate-400); margin: 0;">{{ course.instructor.email }}</p>
+ </div>
+ </div>
+ {% if course.instructor.bio %}
+ <div style="margin-top: 1rem; padding-top: 0.85rem; border-top: 1px solid var(--slate-200); font-size: 0.9rem; color: var(--slate-600); line-height: 1.55;">
+ {{ course.instructor.bio|linebreaksbr }}
+ </div>
+ {% endif %}
+ <div style="margin-top: 1.25rem;">
+ <a href="{% url 'contact_instructor' course.instructor.instructor_id %}?course_id={{ course.course_id }}" class="btn btn-outline btn-sm" style="width: 100%; justify-content: center; display: inline-flex; align-items: center; gap: 0.4rem;">
+ <span>Contact Instructor About This Course</span>
+ </a>
+ </div>
+ {% else %}
+ <p style="color: var(--slate-500); margin: 0;">This course is delivered by the EduLearn Academic Faculty.</p>
+ {% endif %}
+ </div>
+ </div>
 
-                                {% if fb.reply_text %}
-                                    <div style="margin-top: 0.85rem; padding: 0.85rem 1.1rem; background: #f8fafc; border-left: 3.5px solid var(--primary); border-radius: 8px;">
-                                        <div style="font-weight: 700; font-size: 0.85rem; color: var(--primary); margin-bottom: 0.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
-                                            <span style="display: flex; align-items: center; gap: 0.35rem;">
-                                                <span>💬</span> Response from Course Faculty / Instructor
-                                            </span>
-                                            {% if fb.replied_at %}
-                                                <span style="font-weight: 400; font-size: 0.78rem; color: var(--slate-400);">
-                                                    {{ fb.replied_at|date:"d M Y" }}
-                                                </span>
-                                            {% endif %}
-                                        </div>
-                                        <p style="margin: 0; font-size: 0.88rem; color: var(--slate-700); line-height: 1.5;">
-                                            {{ fb.reply_text|linebreaksbr }}
-                                        </p>
-                                    </div>
-                                {% endif %}
+ <div class="detail-sidebar">
+ <div class="detail-price-box">
+ <div class="detail-price-label">Course Tuition</div>
+ <div class="detail-price-val">₹{{ course.price }}</div>
+ </div>
 
-                                {% if is_course_manager %}
-                                    <div style="margin-top: 0.75rem; text-align: right;">
-                                        <button type="button" class="btn btn-outline btn-sm" onclick="toggleCourseReplyForm({{ fb.feedback_id }});" style="font-size: 0.78rem; padding: 0.2rem 0.75rem; border-radius: 9999px; border: 1px solid #cbd5e1;">
-                                            💬 {% if fb.reply_text %}Edit Reply{% else %}Reply Back{% endif %}
-                                        </button>
-                                    </div>
-                                    <form method="post" action="{% url 'feedback_reply' fb.feedback_id %}" id="replyForm{{ fb.feedback_id }}" style="display: none; margin-top: 0.75rem; background: #ffffff; padding: 1rem; border-radius: 10px; border: 1.5px solid #cbd5e1; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
-                                        {% csrf_token %}
-                                        <input type="hidden" name="next" value="{% url 'course_detail' course.course_id %}">
-                                        <label style="display: block; font-size: 0.82rem; font-weight: 700; color: #1e293b; margin-bottom: 0.35rem;">
-                                            Your Official Instructor / Faculty Response:
-                                        </label>
-                                        <textarea name="reply_text" rows="2" class="form-control" style="width: 100%; font-size: 0.88rem; padding: 0.5rem; margin-bottom: 0.5rem; border: 1px solid #cbd5e1; border-radius: 6px;" placeholder="Write a response to {{ fb.student.full_name }}...">{{ fb.reply_text }}</textarea>
-                                        <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
-                                            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleCourseReplyForm({{ fb.feedback_id }});" style="font-size: 0.78rem; padding: 0.25rem 0.75rem; border-radius: 6px;">Cancel</button>
-                                            {% if fb.reply_text %}
-                                                <button type="submit" name="action" value="delete" class="btn btn-outline-danger btn-sm" style="font-size: 0.78rem; padding: 0.25rem 0.75rem; border-radius: 6px;" onclick="return confirm('Remove this reply?');">Remove Reply</button>
-                                            {% endif %}
-                                            <button type="submit" name="action" value="save" class="btn btn-primary btn-sm" style="font-size: 0.78rem; padding: 0.25rem 0.75rem; border-radius: 6px;">Save Response</button>
-                                        </div>
-                                    </form>
-                                {% endif %}
-                            </div>
-                        {% endfor %}
-                    </div>
-                {% else %}
-                    <div style="text-align: center; padding: 2.5rem 1rem; color: var(--slate-400);">
-                        <div style="font-size: 2.25rem; margin-bottom: 0.5rem;">💬</div>
-                        <h4 style="font-size: 1.05rem; color: var(--slate-700); margin-bottom: 0.25rem;">No reviews yet</h4>
-                        <p style="margin: 0; font-size: 0.88rem;">Enrolled students can submit their rating and feedback directly from their Student Dashboard.</p>
-                    </div>
-                {% endif %}
-            </div>
+ <ul class="feature-list">
+ <li class="feature-item" style="display: flex; align-items: center; gap: 0.5rem;">
+ <span><strong>Rating:</strong> {{ course.average_rating }} / 5.0 ({{ feedbacks.count }} review{{ feedbacks.count|pluralize }})</span>
+ </li>
+ <li class="feature-item" style="display: flex; align-items: center; gap: 0.5rem;">
+ <span><strong>Duration:</strong> {{ course.duration }}</span>
+ </li>
+ <li class="feature-item" style="display: flex; align-items: center; gap: 0.5rem;">
+ <span><strong>Enrolled Students:</strong> {{ enrolled_students_count }}</span>
+ </li>
+ <li class="feature-item" style="display: flex; align-items: center; gap: 0.5rem;">
+ <span><strong>Quizzes & Tests:</strong> {{ quizzes_count }}</span>
+ </li>
+ <li class="feature-item" style="display: flex; align-items: center; gap: 0.5rem;">
+ <span><strong>Lessons:</strong> {{ contents|length }}</span>
+ </li>
+ <li class="feature-item" style="display: flex; align-items: center; gap: 0.5rem;">
+ <span><strong>Access:</strong> Full Lifetime Access</span>
+ </li>
+ <li class="feature-item" style="display: flex; align-items: center; gap: 0.5rem;">
+ <span><strong>Certificate:</strong> Included upon completion</span>
+ </li>
+ <li class="feature-item" style="display: flex; align-items: center; gap: 0.5rem;">
+ <span><strong>Payment:</strong> Secure Razorpay Checkout</span>
+ </li>
+ </ul>
 
-            <div style="background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 1.75rem; margin-top: 2rem;">
-                <h3 style="font-size: 1.15rem; margin-bottom: 0.85rem; color: var(--slate-900);">About the Instructor</h3>
-                {% if course.instructor %}
-                    <div style="display: flex; gap: 1rem; align-items: center;">
-                        <div style="width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), #a855f7); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; font-weight: 700; overflow: hidden; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.12);">
-                            {% if course.instructor.profile_picture %}
-                                <img src="{{ course.instructor.profile_picture.url }}" alt="{{ course.instructor.full_name }}" style="width: 100%; height: 100%; object-fit: cover;">
-                            {% else %}
-                                {{ course.instructor.first_name|first }}{{ course.instructor.last_name|first }}
-                            {% endif %}
-                        </div>
-                        <div>
-                            <h4 style="font-size: 1.05rem; margin-bottom: 0.2rem; font-weight: 700;">{{ course.instructor.first_name }} {{ course.instructor.last_name }}</h4>
-                            <p style="font-size: 0.88rem; color: var(--slate-500); margin: 0;">Specialization: {{ course.instructor.specialization }}</p>
-                            <p style="font-size: 0.84rem; color: var(--slate-400); margin: 0;">{{ course.instructor.email }}</p>
-                        </div>
-                    </div>
-                    {% if course.instructor.bio %}
-                        <div style="margin-top: 1rem; padding-top: 0.85rem; border-top: 1px solid var(--slate-200); font-size: 0.9rem; color: var(--slate-600); line-height: 1.55;">
-                            {{ course.instructor.bio|linebreaksbr }}
-                        </div>
-                    {% endif %}
-                    <div style="margin-top: 1.25rem;">
-                        <a href="{% url 'contact_instructor' course.instructor.instructor_id %}?course_id={{ course.course_id }}" class="btn btn-outline btn-sm" style="width: 100%; justify-content: center;">
-                            ✉️ Contact Instructor About This Course
-                        </a>
-                    </div>
-                {% else %}
-                    <p style="color: var(--slate-500); margin: 0;">This course is delivered by the EduLearn Academic Faculty.</p>
-                {% endif %}
-            </div>
-        </div>
+ <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+ {% if user.is_authenticated %}
+ <a href="{% url 'add_to_cart' course.course_id %}" class="btn btn-success btn-lg btn-block" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+ <span>Add to Cart & Enroll</span>
+ </a>
+ <a href="{% url 'cart' %}" class="btn btn-secondary btn-block" style="display: flex; align-items: center; justify-content: center; gap: 0.4rem;">
+ <span>View My Cart</span>
+ </a>
+ {% else %}
+ <a href="{% url 'login' %}" class="btn btn-primary btn-lg btn-block" style="display: flex; align-items: center; justify-content: center; gap: 0.4rem;">
+ <span>Login to Enroll</span>
+ </a>
+ <div style="text-align: center; font-size: 0.85rem; color: var(--slate-500);">
+ New here? <a href="{% url 'register' %}">Sign up first</a>
+ </div>
+ {% endif %}
+ </div>
 
-        <div class="detail-sidebar">
-            <div class="detail-price-box">
-                <div class="detail-price-label">Course Tuition</div>
-                <div class="detail-price-val">₹{{ course.price }}</div>
-            </div>
-
-            <ul class="feature-list">
-                <li class="feature-item">
-                    <span>⭐</span>
-                    <span><strong>Rating:</strong> {{ course.average_rating }} / 5.0 ({{ feedbacks.count }} review{{ feedbacks.count|pluralize }})</span>
-                </li>
-                <li class="feature-item">
-                    <span>⏱️</span>
-                    <span><strong>Duration:</strong> {{ course.duration }}</span>
-                </li>
-                <li class="feature-item">
-                    <span>👥</span>
-                    <span><strong>Enrolled Students:</strong> {{ enrolled_students_count }}</span>
-                </li>
-                <li class="feature-item">
-                    <span>❓</span>
-                    <span><strong>Quizzes & Tests:</strong> {{ quizzes_count }}</span>
-                </li>
-                <li class="feature-item">
-                    <span>📚</span>
-                    <span><strong>Lessons:</strong> {{ contents|length }}</span>
-                </li>
-                <li class="feature-item">
-                    <span>🌐</span>
-                    <span><strong>Access:</strong> Full Lifetime Access</span>
-                </li>
-                <li class="feature-item">
-                    <span>📜</span>
-                    <span><strong>Certificate:</strong> Included upon completion</span>
-                </li>
-                <li class="feature-item">
-                    <span>💳</span>
-                    <span><strong>Payment:</strong> Secure Razorpay Checkout</span>
-                </li>
-            </ul>
-
-            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-                {% if user.is_authenticated %}
-                    <a href="{% url 'add_to_cart' course.course_id %}" class="btn btn-success btn-lg btn-block">
-                        🛒 Add to Cart & Enroll
-                    </a>
-                    <a href="{% url 'cart' %}" class="btn btn-secondary btn-block">
-                        View My Cart
-                    </a>
-                {% else %}
-                    <a href="{% url 'login' %}" class="btn btn-primary btn-lg btn-block">
-                        Login to Enroll
-                    </a>
-                    <div style="text-align: center; font-size: 0.85rem; color: var(--slate-500);">
-                        New here? <a href="{% url 'register' %}">Sign up first</a>
-                    </div>
-                {% endif %}
-            </div>
-
-            {% if is_course_manager %}
-                <div style="margin-top: 1.5rem; padding: 1.25rem; background: var(--slate-50); border: 2px dashed #c7d2fe; border-radius: var(--radius-lg);">
-                    <div style="font-size: 0.85rem; font-weight: 700; color: var(--primary-dark); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.4rem;">
-                        <span>⚙️</span>
-                        <span>Instructor Controls</span>
-                    </div>
-                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
-                        <a href="{% url 'course_content_manage' course.course_id %}" class="btn btn-secondary btn-sm btn-block" style="text-align: center;">
-                            📚 Manage Curriculum ({{ contents|length }})
-                        </a>
-                        <a href="{% url 'course_content_add' course.course_id %}" class="btn btn-secondary btn-sm btn-block" style="text-align: center;">
-                            ➕ Add New Lesson
-                        </a>
-                        <a href="{% url 'course_edit' course.course_id %}" class="btn btn-primary btn-sm btn-block">
-                            ✏️ Edit Course Details
-                        </a>
-                        <a href="{% url 'course_delete' course.course_id %}" class="btn btn-danger btn-sm btn-block">
-                            🗑️ Delete Course
-                        </a>
-                    </div>
-                </div>
-            {% endif %}
-        </div>
-    </div>
+ {% if is_course_manager %}
+ <div style="margin-top: 1.5rem; padding: 1.25rem; background: var(--slate-50); border: 2px dashed #c7d2fe; border-radius: var(--radius-lg);">
+ <div style="font-size: 0.85rem; font-weight: 700; color: var(--primary-dark); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.4rem;">
+ <span>Instructor Controls</span>
+ </div>
+ <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+ <a href="{% url 'course_content_manage' course.course_id %}" class="btn btn-secondary btn-sm btn-block" style="text-align: center; display: flex; align-items: center; justify-content: center; gap: 0.35rem;">
+ <span>Manage Curriculum ({{ contents|length }})</span>
+ </a>
+ <a href="{% url 'course_content_add' course.course_id %}" class="btn btn-secondary btn-sm btn-block" style="text-align: center; display: flex; align-items: center; justify-content: center; gap: 0.35rem;">
+ <span>Add New Lesson</span>
+ </a>
+ <a href="{% url 'course_edit' course.course_id %}" class="btn btn-primary btn-sm btn-block" style="display: flex; align-items: center; justify-content: center; gap: 0.35rem;">
+ <span>Edit Course Details</span>
+ </a>
+ <a href="{% url 'course_delete' course.course_id %}" class="btn btn-danger btn-sm btn-block" style="display: flex; align-items: center; justify-content: center; gap: 0.35rem;">
+ <span>Delete Course</span>
+ </a>
+ </div>
+ </div>
+ {% endif %}
+ </div>
+ </div>
 </div>
 
 <script>
 function toggleCourseReplyForm(fbId) {
-    var f = document.getElementById('replyForm' + fbId);
-    if (!f) return;
-    if (f.style.display === 'none' || f.style.display === '') {
-        f.style.display = 'block';
-    } else {
-        f.style.display = 'none';
-    }
+ var f = document.getElementById('replyForm' + fbId);
+ if (!f) return;
+ if (f.style.display === 'none' || f.style.display === '') {
+ f.style.display = 'block';
+ } else {
+ f.style.display = 'none';
+ }
 }
 </script>
 {% endblock %}

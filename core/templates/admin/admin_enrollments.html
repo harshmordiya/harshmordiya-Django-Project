@@ -6,193 +6,190 @@
 {% block admin_content %}
 <div class="mb-4">
 
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-        <div>
-            <h1 class="h3 fw-bold text-dark mb-1">
-                Student Enrollment Records
-            </h1>
-            <p class="text-muted small mb-0">
-                Track student learning access, course completions, and update enrollment statuses in real time.
-            </p>
-        </div>
-        <div class="d-flex align-items-center gap-2">
-            <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill px-3 py-2 fw-bold">
-                <i class="bi bi-clipboard-check-fill me-1"></i> {{ total_count }} Total Records
-            </span>
-        </div>
-    </div>
+ <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+ <div>
+ <h1 class="h3 fw-bold text-dark mb-1">
+ Student Enrollment Records
+ </h1>
+ <p class="text-muted small mb-0">
+ Track student learning access, course completions, and update enrollment statuses in real time.
+ </p>
+ </div>
+ <div class="d-flex align-items-center gap-2">
+ <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill px-3 py-2 fw-bold">
+ {{ total_count }} Total Records
+ </span>
+ </div>
+ </div>
 
-    <div class="admin-toolbar-box">
-        <form method="get" class="d-flex align-items-center justify-content-between flex-wrap gap-3">
-            <div class="input-group" style="flex: 1 1 320px; max-width: 480px;">
-                <span class="input-group-text bg-white border-end-0 text-muted ps-3">
-                    <i class="bi bi-search"></i>
-                </span>
-                <input type="text" name="q" value="{{ search_query }}" class="form-control border-start-0 ps-1" placeholder="Search student or course title..." aria-label="Search enrollments">
-            </div>
+ <div class="admin-toolbar-box">
+ <form method="get" class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+ <div class="input-group" style="flex: 1 1 320px; max-width: 480px;">
+ 
+ <input type="text" name="q" value="{{ search_query }}" class="form-control border-start-0 ps-1" placeholder="Search student or course title..." aria-label="Search enrollments">
+ </div>
 
-            <div class="d-flex align-items-center gap-2.5 flex-wrap">
-                <div class="d-flex align-items-center gap-1.5">
-                    <label class="text-muted small fw-semibold text-nowrap d-none d-sm-inline">
-                        <i class="bi bi-funnel me-1"></i>Status:
-                    </label>
-                    <select name="status" class="form-select form-select-sm rounded-pill border" style="min-width: 175px;" onchange="this.form.submit()" title="Filter by Enrollment Status">
-                        <option value="all" {% if status_filter == 'all' or not status_filter %}selected{% endif %}>All Records ({{ total_count }})</option>
-                        <option value="active" {% if status_filter == 'active' %}selected{% endif %}>Active ({{ active_count }})</option>
-                        <option value="completed" {% if status_filter == 'completed' %}selected{% endif %}>Completed ({{ completed_count }})</option>
-                        <option value="cancelled" {% if status_filter == 'cancelled' %}selected{% endif %}>Cancelled ({{ cancelled_count }})</option>
-                    </select>
-                </div>
+ <div class="d-flex align-items-center gap-2.5 flex-wrap">
+ <div class="d-flex align-items-center gap-1.5">
+ <label class="text-muted small fw-semibold text-nowrap d-none d-sm-inline">
+ Status:
+ </label>
+ <select name="status" class="form-select form-select-sm rounded-pill border" style="min-width: 175px;" onchange="this.form.submit()" title="Filter by Enrollment Status">
+ <option value="all" {% if status_filter == 'all' or not status_filter %}selected{% endif %}>All Records ({{ total_count }})</option>
+ <option value="active" {% if status_filter == 'active' %}selected{% endif %}>Active ({{ active_count }})</option>
+ <option value="completed" {% if status_filter == 'completed' %}selected{% endif %}>Completed ({{ completed_count }})</option>
+ <option value="cancelled" {% if status_filter == 'cancelled' %}selected{% endif %}>Cancelled ({{ cancelled_count }})</option>
+ </select>
+ </div>
 
-                <button type="submit" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold">
-                    Search
-                </button>
-                {% if search_query or status_filter != 'all' %}
-                    <a href="{% url 'admin_enrollments' %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3" title="Clear Filters & Search">
-                        <i class="bi bi-arrow-counterclockwise me-1"></i> Reset
-                    </a>
-                {% endif %}
-            </div>
-        </form>
-    </div>
+ <button type="submit" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold">
+ Search
+ </button>
+ {% if search_query or status_filter != 'all' %}
+ <a href="{% url 'admin_enrollments' %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3" title="Clear Filters & Search">
+ Reset
+ </a>
+ {% endif %}
+ </div>
+ </form>
+ </div>
 
-    <div class="admin-card">
-        <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
-            <div class="fw-bold text-dark d-flex align-items-center gap-2">
-                <i class="bi bi-clipboard-check-fill text-primary"></i>
-                <span>Active & Completed Enrollments</span>
-                <span class="badge bg-light text-muted border rounded-pill">{{ enrollments|length }} displaying</span>
-            </div>
-            <div class="text-muted small">
-                Status changes immediately affect student dashboard access
-            </div>
-        </div>
+ <div class="admin-card">
+ <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
+ <div class="fw-bold text-dark d-flex align-items-center gap-2">
+ <span>Active & Completed Enrollments</span>
+ <span class="badge bg-light text-muted border rounded-pill">{{ enrollments|length }} displaying</span>
+ </div>
+ <div class="text-muted small">
+ Status changes immediately affect student dashboard access
+ </div>
+ </div>
 
-        <div class="table-responsive">
-            <table class="table admin-table mb-0 align-middle">
-                <thead>
-                    <tr>
-                        <th style="width: 60px;">ID</th>
-                        <th style="min-width: 175px;">Student</th>
-                        <th style="min-width: 175px;">Course Affiliation</th>
-                        <th style="min-width: 140px;">Instructor</th>
-                        <th style="width: 120px;" class="text-nowrap">Enrollment Date</th>
-                        <th style="width: 105px;" class="text-nowrap">Status</th>
-                        <th class="text-end text-nowrap" style="width: 120px;">Change Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for enr in enrollments %}
-                        <tr>
-                            <td>
-                                <span class="badge bg-light text-secondary border rounded-pill px-2 py-1">
-                                    #{{ enr.enrollment_id }}
-                                </span>
-                            </td>
+ <div class="table-responsive">
+ <table class="table admin-table mb-0 align-middle">
+ <thead>
+ <tr>
+ <th style="width: 60px;">ID</th>
+ <th style="min-width: 175px;">Student</th>
+ <th style="min-width: 175px;">Course Affiliation</th>
+ <th style="min-width: 140px;">Instructor</th>
+ <th style="width: 120px;" class="text-nowrap">Enrollment Date</th>
+ <th style="width: 105px;" class="text-nowrap">Status</th>
+ <th class="text-end text-nowrap" style="width: 120px;">Change Status</th>
+ </tr>
+ </thead>
+ <tbody>
+ {% for enr in enrollments %}
+ <tr>
+ <td>
+ <span class="badge bg-light text-secondary border rounded-pill px-2 py-1">
+ #{{ enr.enrollment_id }}
+ </span>
+ </td>
 
-                            <td>
-                                <div class="d-flex align-items-center gap-2.5">
-                                    <div class="rounded-circle d-inline-flex align-items-center justify-content-center text-white fw-bold shadow-sm" style="width: 34px; height: 34px; background: linear-gradient(135deg, #4f46e5, #818cf8); font-size: 0.8rem; flex-shrink: 0;">
-                                        {{ enr.student.first_name|first|upper }}{{ enr.student.last_name|first|upper }}
-                                    </div>
-                                    <div class="min-w-0">
-                                        <div class="fw-bold text-dark fs-6 text-truncate">{{ enr.student.first_name }} {{ enr.student.last_name }}</div>
-                                        <div class="text-muted small text-truncate" style="font-size: 0.78rem;">
-                                            <i class="bi bi-envelope me-0.5"></i>{{ enr.student.email }}
-                                        </div>
-                                    </div>
-                                </div>
-                            </td>
+ <td>
+ <div class="d-flex align-items-center gap-2.5">
+ <div class="rounded-circle d-inline-flex align-items-center justify-content-center text-white fw-bold shadow-sm" style="width: 34px; height: 34px; background: linear-gradient(135deg, #4f46e5, #818cf8); font-size: 0.8rem; flex-shrink: 0;">
+ {{ enr.student.first_name|first|upper }}{{ enr.student.last_name|first|upper }}
+ </div>
+ <div class="min-w-0">
+ <div class="fw-bold text-dark fs-6 text-truncate">{{ enr.student.first_name }} {{ enr.student.last_name }}</div>
+ <div class="text-muted small text-truncate" style="font-size: 0.78rem;">
+ {{ enr.student.email }}
+ </div>
+ </div>
+ </div>
+ </td>
 
-                            <td>
-                                <a href="{% url 'course_detail' enr.course.course_id %}" target="_blank" class="fw-semibold text-dark text-decoration-none text-truncate d-block" style="max-width: 200px;">
-                                    {{ enr.course.title }}
-                                </a>
-                                <span class="badge bg-light text-muted border rounded-pill px-2 py-0.5" style="font-size: 0.72rem;">
-                                    {{ enr.course.get_category_display }}
-                                </span>
-                            </td>
+ <td>
+ <a href="{% url 'course_detail' enr.course.course_id %}" target="_blank" class="fw-semibold text-dark text-decoration-none text-truncate d-block" style="max-width: 200px;">
+ {{ enr.course.title }}
+ </a>
+ <span class="badge bg-light text-muted border rounded-pill px-2 py-0.5" style="font-size: 0.72rem;">
+ {{ enr.course.get_category_display }}
+ </span>
+ </td>
 
-                            <td>
-                                {% if enr.course.instructor %}
-                                    <div class="fw-medium text-dark small">{{ enr.course.instructor.first_name }} {{ enr.course.instructor.last_name }}</div>
-                                    <div class="text-muted small" style="font-size: 0.75rem;">{{ enr.course.instructor.email }}</div>
-                                {% else %}
-                                    <span class="text-muted small">—</span>
-                                {% endif %}
-                            </td>
+ <td>
+ {% if enr.course.instructor %}
+ <div class="fw-medium text-dark small">{{ enr.course.instructor.first_name }} {{ enr.course.instructor.last_name }}</div>
+ <div class="text-muted small" style="font-size: 0.75rem;">{{ enr.course.instructor.email }}</div>
+ {% else %}
+ <span class="text-muted small">—</span>
+ {% endif %}
+ </td>
 
-                            <td class="text-nowrap">
-                                <div class="fw-medium text-dark small">{{ enr.enrollment_date|date:"d M, Y" }}</div>
-                                <div class="text-muted" style="font-size: 0.75rem;">{{ enr.enrollment_date|date:"H:i" }}</div>
-                            </td>
+ <td class="text-nowrap">
+ <div class="fw-medium text-dark small">{{ enr.enrollment_date|date:"d M, Y" }}</div>
+ <div class="text-muted" style="font-size: 0.75rem;">{{ enr.enrollment_date|date:"H:i" }}</div>
+ </td>
 
-                            <td class="text-nowrap">
-                                {% if enr.status == 'active' %}
-                                    <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2.5 py-1 fw-semibold">
-                                        ● Active
-                                    </span>
-                                {% elif enr.status == 'completed' %}
-                                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2.5 py-1 fw-semibold">
-                                        ★ Completed
-                                    </span>
-                                {% elif enr.status == 'cancelled' %}
-                                    <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-2.5 py-1">
-                                        ✕ Cancelled
-                                    </span>
-                                {% else %}
-                                    <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2.5 py-1">
-                                        {{ enr.status|title }}
-                                    </span>
-                                {% endif %}
-                            </td>
+ <td class="text-nowrap">
+ {% if enr.status == 'active' %}
+ <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2.5 py-1 fw-semibold">
+ Active
+ </span>
+ {% elif enr.status == 'completed' %}
+ <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2.5 py-1 fw-semibold">
+ Completed
+ </span>
+ {% elif enr.status == 'cancelled' %}
+ <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-2.5 py-1">
+ Cancelled
+ </span>
+ {% else %}
+ <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2.5 py-1">
+ {{ enr.status|title }}
+ </span>
+ {% endif %}
+ </td>
 
-                            <td class="text-end text-nowrap">
-                                <div class="dropdown d-inline-block">
-                                    <button class="btn btn-outline-secondary btn-sm rounded-pill px-2.5 py-1 dropdown-toggle fw-semibold" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                        <i class="bi bi-sliders me-1"></i> Update
-                                    </button>
-                                    <ul class="dropdown-menu dropdown-menu-end shadow-sm border rounded-3 mt-1">
-                                        <li>
-                                            <h6 class="dropdown-header">Enrollment Status</h6>
-                                        </li>
-                                        <li>
-                                            <a class="dropdown-item text-success {% if enr.status == 'active' %}fw-bold bg-light{% endif %}" href="{% url 'admin_enrollment_update_status' enr.enrollment_id 'active' %}">
-                                                <i class="bi bi-check-circle me-1.5"></i> Mark Active
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class="dropdown-item text-primary {% if enr.status == 'completed' %}fw-bold bg-light{% endif %}" href="{% url 'admin_enrollment_update_status' enr.enrollment_id 'completed' %}">
-                                                <i class="bi bi-trophy me-1.5"></i> Mark Completed
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class="dropdown-item text-danger {% if enr.status == 'cancelled' %}fw-bold bg-light{% endif %}" href="{% url 'admin_enrollment_update_status' enr.enrollment_id 'cancelled' %}">
-                                                <i class="bi bi-x-circle me-1.5"></i> Mark Cancelled
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </td>
-                        </tr>
-                    {% empty %}
-                        <tr>
-                            <td colspan="7" class="text-center py-5 text-muted">
-                                <div class="fs-1 mb-2">📋</div>
-                                <h5 class="fw-bold text-dark">No enrollments found</h5>
-                                <p class="small mb-3">No student enrollment records match your current filter or search criteria.</p>
-                                {% if search_query or status_filter != 'all' %}
-                                    <a href="{% url 'admin_enrollments' %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
-                                        <i class="bi bi-arrow-counterclockwise me-1"></i> Reset Filters
-                                    </a>
-                                {% endif %}
-                            </td>
-                        </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-    </div>
+ <td class="text-end text-nowrap">
+ <div class="dropdown d-inline-block">
+ <button class="btn btn-outline-secondary btn-sm rounded-pill px-2.5 py-1 dropdown-toggle fw-semibold" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+ Update
+ </button>
+ <ul class="dropdown-menu dropdown-menu-end shadow-sm border rounded-3 mt-1">
+ <li>
+ <h6 class="dropdown-header">Enrollment Status</h6>
+ </li>
+ <li>
+ <a class="dropdown-item text-success {% if enr.status == 'active' %}fw-bold bg-light{% endif %}" href="{% url 'admin_enrollment_update_status' enr.enrollment_id 'active' %}">
+ Mark Active
+ </a>
+ </li>
+ <li>
+ <a class="dropdown-item text-primary {% if enr.status == 'completed' %}fw-bold bg-light{% endif %}" href="{% url 'admin_enrollment_update_status' enr.enrollment_id 'completed' %}">
+ Mark Completed
+ </a>
+ </li>
+ <li>
+ <a class="dropdown-item text-danger {% if enr.status == 'cancelled' %}fw-bold bg-light{% endif %}" href="{% url 'admin_enrollment_update_status' enr.enrollment_id 'cancelled' %}">
+ Mark Cancelled
+ </a>
+ </li>
+ </ul>
+ </div>
+ </td>
+ </tr>
+ {% empty %}
+ <tr>
+ <td colspan="7" class="text-center py-5 text-muted">
+ 
+ <h5 class="fw-bold text-dark">No enrollments found</h5>
+ <p class="small mb-3">No student enrollment records match your current filter or search criteria.</p>
+ {% if search_query or status_filter != 'all' %}
+ <a href="{% url 'admin_enrollments' %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+ Reset Filters
+ </a>
+ {% endif %}
+ </td>
+ </tr>
+ {% endfor %}
+ </tbody>
+ </table>
+ </div>
+ </div>
 
 </div>
 {% endblock %}

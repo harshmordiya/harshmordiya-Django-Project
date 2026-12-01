@@ -2,331 +2,331 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}EduLearn - Online Learning & Course Platform{% endblock %}</title>
-    <link rel="icon" type="image/png" href="{% static 'core/imges/edulogo.png' %}?v=5.0">
-    <link rel="stylesheet" href="{% static 'core/style.css' %}?v=5.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <style>
-        /* Strict logo dimensions to prevent cached CSS blowout */
-        .brand-logo-img, img.brand-logo-img {
-            height: 42px !important;
-            width: 42px !important;
-            max-height: 42px !important;
-            max-width: 42px !important;
-            object-fit: contain !important;
-            display: inline-block !important;
-            vertical-align: middle !important;
-            border-radius: 8px !important;
-            flex-shrink: 0 !important;
-        }
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>{% block title %}EduLearn - Online Learning & Course Platform{% endblock %}</title>
+ <link rel="icon" type="image/png" href="{% static 'core/imges/edulogo.png' %}?v=5.0">
+ <link rel="stylesheet" href="{% static 'core/style.css' %}?v=5.0">
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <style>
+ /* Strict logo dimensions to prevent cached CSS blowout */
+ .brand-logo-img, img.brand-logo-img {
+ height: 42px !important;
+ width: 42px !important;
+ max-height: 42px !important;
+ max-width: 42px !important;
+ object-fit: contain !important;
+ display: inline-block !important;
+ vertical-align: middle !important;
+ border-radius: 8px !important;
+ flex-shrink: 0 !important;
+ }
 
-        .footer-logo-img, img.footer-logo-img {
-            height: 44px !important;
-            width: 44px !important;
-            max-height: 44px !important;
-            max-width: 44px !important;
-            object-fit: contain !important;
-            background: #ffffff !important;
-            padding: 2px !important;
-            border-radius: 8px !important;
-            display: inline-block !important;
-            vertical-align: middle !important;
-            flex-shrink: 0 !important;
-        }
+ .footer-logo-img, img.footer-logo-img {
+ height: 44px !important;
+ width: 44px !important;
+ max-height: 44px !important;
+ max-width: 44px !important;
+ object-fit: contain !important;
+ background: #ffffff !important;
+ padding: 2px !important;
+ border-radius: 8px !important;
+ display: inline-block !important;
+ vertical-align: middle !important;
+ flex-shrink: 0 !important;
+ }
 
-        .brand-logo, a.brand-logo {
-            display: inline-flex !important;
-            align-items: center !important;
-            gap: 0.65rem !important;
-            text-decoration: none !important;
-            flex-shrink: 0 !important;
-        }
+ .brand-logo, a.brand-logo {
+ display: inline-flex !important;
+ align-items: center !important;
+ gap: 0.65rem !important;
+ text-decoration: none !important;
+ flex-shrink: 0 !important;
+ }
 
-        .navbar {
-            display: flex !important;
-            align-items: center !important;
-            justify-content: space-between !important;
-            min-height: 64px !important;
-        }
+ .navbar {
+ display: flex !important;
+ align-items: center !important;
+ justify-content: space-between !important;
+ min-height: 64px !important;
+ }
 
-        .brand-logo, .brand-logo:hover, .brand-logo:focus, .brand-logo:active, .brand-logo span,
-        a.brand-logo, a.brand-logo:hover, a.brand-logo:focus, a.brand-logo span,
-        .user-badge, .user-badge:hover, .user-badge:focus, .user-badge:active, .user-badge span,
-        a.user-badge, a.user-badge:hover, a.user-badge:focus, a.user-badge span,
-        .cart-pill, .cart-pill:hover, .cart-pill:focus, a.cart-pill, a.cart-pill span {
-            text-decoration: none !important;
-        }
+ .brand-logo, .brand-logo:hover, .brand-logo:focus, .brand-logo:active, .brand-logo span,
+ a.brand-logo, a.brand-logo:hover, a.brand-logo:focus, a.brand-logo span,
+ .user-badge, .user-badge:hover, .user-badge:focus, .user-badge:active, .user-badge span,
+ a.user-badge, a.user-badge:hover, a.user-badge:focus, a.user-badge span,
+ .cart-pill, .cart-pill:hover, .cart-pill:focus, a.cart-pill, a.cart-pill span {
+ text-decoration: none !important;
+ }
 
-        .messages-container .alert {
-            transition: opacity 0.4s ease-out, transform 0.4s ease-out, max-height 0.35s ease 0.15s, padding 0.35s ease 0.15s, margin 0.35s ease 0.15s;
-        }
-        
-        .messages-container .alert.alert-fading-out {
-            opacity: 0 !important;
-            transform: translateY(-8px) !important;
-            max-height: 0 !important;
-            padding-top: 0 !important;
-            padding-bottom: 0 !important;
-            margin-top: 0 !important;
-            margin-bottom: 0 !important;
-            border: none !important;
-            overflow: hidden !important;
-        }
-    </style>
-    {% block extra_css %}{% endblock %}
+ .messages-container .alert {
+ transition: opacity 0.4s ease-out, transform 0.4s ease-out, max-height 0.35s ease 0.15s, padding 0.35s ease 0.15s, margin 0.35s ease 0.15s;
+ }
+ 
+ .messages-container .alert.alert-fading-out {
+ opacity: 0 !important;
+ transform: translateY(-8px) !important;
+ max-height: 0 !important;
+ padding-top: 0 !important;
+ padding-bottom: 0 !important;
+ margin-top: 0 !important;
+ margin-bottom: 0 !important;
+ border: none !important;
+ overflow: hidden !important;
+ }
+ </style>
+ {% block extra_css %}{% endblock %}
 </head>
 <body>
 
-    <header class="site-header">
-        <nav class="navbar">
-            <a href="{% url 'home' %}" class="brand-logo" style="text-decoration: none !important; display: inline-flex; align-items: center; gap: 0.65rem;">
-                <img src="{% static 'core/imges/edulogo.png' %}?v=5.0" alt="EduLearn Logo" class="brand-logo-img" height="42" width="42" style="height: 42px !important; width: 42px !important; max-height: 42px !important; max-width: 42px !important; object-fit: contain !important; display: inline-block !important; vertical-align: middle !important; border-radius: 8px !important; flex-shrink: 0 !important;">
-                <span style="text-decoration: none !important; font-size: 1.35rem; font-weight: 800; color: #1e293b; letter-spacing: -0.02em;">EduLearn</span>
-            </a>
+ <header class="site-header">
+ <nav class="navbar">
+ <a href="{% url 'home' %}" class="brand-logo" style="text-decoration: none !important; display: inline-flex; align-items: center; gap: 0.65rem;">
+ <img src="{% static 'core/imges/edulogo.png' %}?v=5.0" alt="EduLearn Logo" class="brand-logo-img" height="42" width="42" style="height: 42px !important; width: 42px !important; max-height: 42px !important; max-width: 42px !important; object-fit: contain !important; display: inline-block !important; vertical-align: middle !important; border-radius: 8px !important; flex-shrink: 0 !important;">
+ <span style="text-decoration: none !important; font-size: 1.35rem; font-weight: 800; color: #1e293b; letter-spacing: -0.02em;">EduLearn</span>
+ </a>
 
-            <ul class="nav-links">
-                <li><a href="{% url 'home' %}" class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a></li>
-                <li><a href="{% url 'course_list' %}" class="nav-link {% if request.resolver_match.url_name == 'course_list' %}active{% endif %}">Explore Courses</a></li>
-                <li><a href="{% url 'instructor_list' %}" class="nav-link {% if request.resolver_match.url_name == 'instructor_list' %}active{% endif %}">Instructors</a></li>
-                <li><a href="{% url 'student_list' %}" class="nav-link {% if request.resolver_match.url_name == 'student_list' %}active{% endif %}">Students</a></li>
-                {% if user.is_authenticated and nav_user_role == 'instructor' %}
-                    <li><a href="{% url 'instructor_courses' %}" class="nav-link {% if 'instructor' in request.resolver_match.url_name and request.resolver_match.url_name != 'instructor_list' %}active{% endif %}">Instructor Portal</a></li>
-                {% endif %}
-                {% if user.is_authenticated and nav_user_role == 'admin' %}
-                    <li><a href="{% url 'admin_dashboard' %}" class="nav-link {% if 'admin' in request.resolver_match.url_name %}active{% endif %}">Admin Dashboard</a></li>
-                {% endif %}
-            </ul>
+ <ul class="nav-links">
+ <li><a href="{% url 'home' %}" class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a></li>
+ <li><a href="{% url 'course_list' %}" class="nav-link {% if request.resolver_match.url_name == 'course_list' %}active{% endif %}">Explore Courses</a></li>
+ <li><a href="{% url 'instructor_list' %}" class="nav-link {% if request.resolver_match.url_name == 'instructor_list' %}active{% endif %}">Instructors</a></li>
+ <li><a href="{% url 'student_list' %}" class="nav-link {% if request.resolver_match.url_name == 'student_list' %}active{% endif %}">Students</a></li>
+ {% if user.is_authenticated and nav_user_role == 'instructor' %}
+ <li><a href="{% url 'instructor_courses' %}" class="nav-link {% if 'instructor' in request.resolver_match.url_name and request.resolver_match.url_name != 'instructor_list' %}active{% endif %}">Instructor Portal</a></li>
+ {% endif %}
+ {% if user.is_authenticated and nav_user_role == 'admin' %}
+ <li><a href="{% url 'admin_dashboard' %}" class="nav-link {% if 'admin' in request.resolver_match.url_name %}active{% endif %}">Admin Dashboard</a></li>
+ {% endif %}
+ </ul>
 
-            <div class="nav-actions">
-                {% if user.is_authenticated %}
-                    {% if nav_user_role == 'student' or not nav_user_role %}
-                        <a href="{% url 'cart' %}" class="cart-pill" title="View Cart" style="text-decoration: none !important;">
-                            <span style="text-decoration: none !important;">🛒 Cart</span>
-                            <span class="cart-badge">{{ nav_cart_count|default:"0" }}</span>
-                        </a>
-                    {% endif %}
+ <div class="nav-actions">
+ {% if user.is_authenticated %}
+ {% if nav_user_role == 'student' or not nav_user_role %}
+ <a href="{% url 'cart' %}" class="cart-pill" title="View Cart" style="text-decoration: none !important;">
+ <span style="text-decoration: none !important;"> Cart</span>
+ <span class="cart-badge">{{ nav_cart_count|default:"0" }}</span>
+ </a>
+ {% endif %}
 
-                    {% if nav_user_role == 'admin' %}
-                        <a href="{% url 'admin_dashboard' %}" class="user-badge" title="Administrator Dashboard" style="text-decoration: none !important;">
-                            <span style="text-decoration: none !important;">👤 {{ user.username }}</span>
-                            <span class="user-role-tag" style="background: #fee2e2; color: #b91c1c; font-weight: 700;">admin</span>
-                        </a>
-                    {% elif nav_user_role == 'instructor' %}
-                        <a href="{% url 'instructor_courses' %}" class="user-badge" title="Instructor Portal" style="display: inline-flex; align-items: center; gap: 0.45rem; text-decoration: none !important;">
-                            {% if nav_profile_picture_url %}
-                                <img src="{{ nav_profile_picture_url }}" alt="{{ user.username }}" style="width: 22px; height: 22px; border-radius: 50%; object-fit: cover; border: 1.5px solid #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.15);">
-                            {% else %}
-                                <span>👤</span>
-                            {% endif %}
-                            <span style="text-decoration: none !important;">{{ user.username }}</span>
-                            <span class="user-role-tag">{{ nav_user_role }}</span>
-                        </a>
-                        <a href="{% url 'instructor_profile' %}" class="btn btn-secondary btn-sm" title="My Faculty Profile">Profile</a>
-                    {% else %}
-                        <a href="{% url 'dashboard' %}" class="user-badge" title="User Dashboard" style="display: inline-flex; align-items: center; gap: 0.45rem; text-decoration: none !important;">
-                            {% if nav_profile_picture_url %}
-                                <img src="{{ nav_profile_picture_url }}" alt="{{ user.username }}" style="width: 22px; height: 22px; border-radius: 50%; object-fit: cover; border: 1.5px solid #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.15);">
-                            {% else %}
-                                <span>👤</span>
-                            {% endif %}
-                            <span style="text-decoration: none !important;">{{ user.username }}</span>
-                            {% if nav_user_role %}
-                                <span class="user-role-tag">{{ nav_user_role }}</span>
-                            {% endif %}
-                        </a>
-                        <a href="{% url 'student_profile' %}" class="btn btn-secondary btn-sm" title="My Profile">Profile</a>
-                    {% endif %}
+ {% if nav_user_role == 'admin' %}
+ <a href="{% url 'admin_dashboard' %}" class="user-badge" title="Administrator Dashboard" style="text-decoration: none !important;">
+ <span style="text-decoration: none !important;"> {{ user.username }}</span>
+ <span class="user-role-tag" style="background: #fee2e2; color: #b91c1c; font-weight: 700;">admin</span>
+ </a>
+ {% elif nav_user_role == 'instructor' %}
+ <a href="{% url 'instructor_courses' %}" class="user-badge" title="Instructor Portal" style="display: inline-flex; align-items: center; gap: 0.45rem; text-decoration: none !important;">
+ {% if nav_profile_picture_url %}
+ <img src="{{ nav_profile_picture_url }}" alt="{{ user.username }}" style="width: 22px; height: 22px; border-radius: 50%; object-fit: cover; border: 1.5px solid #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.15);">
+ {% else %}
+ 
+ {% endif %}
+ <span style="text-decoration: none !important;">{{ user.username }}</span>
+ <span class="user-role-tag">{{ nav_user_role }}</span>
+ </a>
+ <a href="{% url 'instructor_profile' %}" class="btn btn-secondary btn-sm" title="My Faculty Profile">Profile</a>
+ {% else %}
+ <a href="{% url 'dashboard' %}" class="user-badge" title="User Dashboard" style="display: inline-flex; align-items: center; gap: 0.45rem; text-decoration: none !important;">
+ {% if nav_profile_picture_url %}
+ <img src="{{ nav_profile_picture_url }}" alt="{{ user.username }}" style="width: 22px; height: 22px; border-radius: 50%; object-fit: cover; border: 1.5px solid #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.15);">
+ {% else %}
+ 
+ {% endif %}
+ <span style="text-decoration: none !important;">{{ user.username }}</span>
+ {% if nav_user_role %}
+ <span class="user-role-tag">{{ nav_user_role }}</span>
+ {% endif %}
+ </a>
+ <a href="{% url 'student_profile' %}" class="btn btn-secondary btn-sm" title="My Profile">Profile</a>
+ {% endif %}
 
-                    <a href="{% url 'logout' %}" class="btn btn-secondary btn-sm">Logout</a>
-                {% else %}
-                    <a href="{% url 'login' %}" class="btn btn-secondary btn-sm">Login</a>
-                    <a href="{% url 'register' %}" class="btn btn-primary btn-sm">Create Account</a>
-                {% endif %}
-            </div>
-        </nav>
-    </header>
+ <a href="{% url 'logout' %}" class="btn btn-secondary btn-sm">Logout</a>
+ {% else %}
+ <a href="{% url 'login' %}" class="btn btn-secondary btn-sm">Login</a>
+ <a href="{% url 'register' %}" class="btn btn-primary btn-sm">Create Account</a>
+ {% endif %}
+ </div>
+ </nav>
+ </header>
 
-    {% if messages %}
-        <div class="messages-container" role="region" aria-label="Notifications">
-            {% for message in messages %}
-                <div class="alert {% if 'error' in message.tags %}alert-danger{% elif 'success' in message.tags %}alert-success{% elif 'warning' in message.tags %}alert-warning{% else %}alert-info{% endif %}" id="msg-{{ forloop.counter }}" role="alert">
-                    <span style="display: flex; align-items: center; gap: 0.5rem;">
-                        <span>
-                            {% if 'error' in message.tags %}⚠️
-                            {% elif 'success' in message.tags %}✅
-                            {% elif 'warning' in message.tags %}🔔
-                            {% else %}ℹ️{% endif %}
-                        </span>
-                        <span>{{ message }}</span>
-                    </span>
-                    <button type="button" class="alert-close" aria-label="Dismiss notification" onclick="dismissNotification(document.getElementById('msg-{{ forloop.counter }}'));">&times;</button>
-                </div>
-            {% endfor %}
+ {% if messages %}
+ <div class="messages-container" role="region" aria-label="Notifications">
+ {% for message in messages %}
+ <div class="alert {% if 'error' in message.tags %}alert-danger{% elif 'success' in message.tags %}alert-success{% elif 'warning' in message.tags %}alert-warning{% else %}alert-info{% endif %}" id="msg-{{ forloop.counter }}" role="alert">
+ <span style="display: flex; align-items: center; gap: 0.5rem;">
+ <span>
+ {% if 'error' in message.tags %}
+ {% elif 'success' in message.tags %}
+ {% elif 'warning' in message.tags %}
+ {% else %}{% endif %}
+ </span>
+ <span>{{ message }}</span>
+ </span>
+ <button type="button" class="alert-close" aria-label="Dismiss notification" onclick="dismissNotification(document.getElementById('msg-{{ forloop.counter }}'));">&times;</button>
+ </div>
+ {% endfor %}
+ </div>
+ {% endif %}
+
+ <main class="main-wrapper">
+ {% block content %}{% endblock %}
+ </main>
+
+ <footer class="site-footer" style="background: #090e1a; border-top: 1px solid #151e32; color: #94a3b8;">
+ <div class="footer-content">
+ <div class="footer-brand">
+ <a href="{% url 'home' %}" class="brand-logo footer-logo" style="text-decoration: none !important; display: inline-flex; align-items: center; gap: 0.65rem;">
+ <img src="{% static 'core/imges/edulogo.png' %}?v=5.0" alt="EduLearn Logo" class="footer-logo-img" height="44" width="44" style="height: 44px !important; width: 44px !important; max-height: 44px !important; max-width: 44px !important; object-fit: contain !important; background: #ffffff !important; padding: 2px !important; border-radius: 8px !important; display: inline-block !important; vertical-align: middle !important; flex-shrink: 0 !important;">
+ <span style="text-decoration: none !important; font-size: 1.45rem; font-weight: 800; color: #ffffff; letter-spacing: -0.02em;">EduLearn</span>
+ </a>
+ <p class="footer-tagline">
+ Empowering learners worldwide with high-quality, affordable, and industry-focused courses taught by expert instructors.
+ </p>
+ <div class="footer-social-links">
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-btn" title="Follow on LinkedIn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+            </svg>
+          </a>
+          <a href="https://github.com/harshmordiya/harshmordiya-Django-Project" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-btn" title="View Source on GitHub">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+          </a>
         </div>
-    {% endif %}
+ <div class="footer-stats-row">
+ <div class="footer-stat-item">
+ <div class="stat-info">
+ <strong>{{ site_total_enrolled_students|default:"10" }}+</strong>
+ <span>Students</span>
+ </div>
+ </div>
+ <div class="footer-stat-item">
+ <div class="stat-info">
+ <strong>{{ site_total_courses|default:"5" }}+</strong>
+ <span>Courses</span>
+ </div>
+ </div>
+ <div class="footer-stat-item">
+ <div class="stat-info">
+ <strong>{{ site_total_quizzes|default:"5" }}+</strong>
+ <span>Quizzes</span>
+ </div>
+ </div>
+ </div>
+ </div>
 
-    <main class="main-wrapper">
-        {% block content %}{% endblock %}
-    </main>
+ <div class="footer-col">
+ <h4>Explore</h4>
+ <ul class="footer-links">
+ <li><a href="{% url 'home' %}">Home</a></li>
+ <li><a href="{% url 'course_list' %}">All Courses</a></li>
+ <li><a href="{% url 'instructor_list' %}">Instructors</a></li>
+ <li><a href="{% url 'student_list' %}">Students</a></li>
+ <li><a href="{% url 'directory' %}">Directory</a></li>
+ <li><a href="{% url 'help_center' %}">Help Center</a></li>
+ </ul>
+ </div>
 
-    <footer class="site-footer" style="background: #090e1a; border-top: 1px solid #151e32; color: #94a3b8;">
-        <div class="footer-content">
-            <div class="footer-brand">
-                <a href="{% url 'home' %}" class="brand-logo footer-logo" style="text-decoration: none !important; display: inline-flex; align-items: center; gap: 0.65rem;">
-                    <img src="{% static 'core/imges/edulogo.png' %}?v=5.0" alt="EduLearn Logo" class="footer-logo-img" height="44" width="44" style="height: 44px !important; width: 44px !important; max-height: 44px !important; max-width: 44px !important; object-fit: contain !important; background: #ffffff !important; padding: 2px !important; border-radius: 8px !important; display: inline-block !important; vertical-align: middle !important; flex-shrink: 0 !important;">
-                    <span style="text-decoration: none !important; font-size: 1.45rem; font-weight: 800; color: #ffffff; letter-spacing: -0.02em;">EduLearn</span>
-                </a>
-                <p class="footer-tagline">
-                    Empowering learners worldwide with high-quality, affordable, and industry-focused courses taught by expert instructors.
-                </p>
-                <div class="footer-social-links">
-                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-btn">
-                        <i class="bi bi-linkedin"></i>
-                    </a>
-                    <a href="https://github.com/harshmordiya/harshmordiya-Django-Project" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-btn">
-                        <i class="bi bi-github"></i>
-                    </a>
-                </div>
-                <div class="footer-stats-row">
-                    <div class="footer-stat-item">
-                        <i class="bi bi-people-fill stat-icon"></i>
-                        <div class="stat-info">
-                            <strong>{{ site_total_enrolled_students|default:"10" }}+</strong>
-                            <span>Students</span>
-                        </div>
-                    </div>
-                    <div class="footer-stat-item">
-                        <i class="bi bi-book-half stat-icon"></i>
-                        <div class="stat-info">
-                            <strong>{{ site_total_courses|default:"5" }}+</strong>
-                            <span>Courses</span>
-                        </div>
-                    </div>
-                    <div class="footer-stat-item">
-                        <i class="bi bi-patch-question-fill stat-icon"></i>
-                        <div class="stat-info">
-                            <strong>{{ site_total_quizzes|default:"5" }}+</strong>
-                            <span>Quizzes</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+ <div class="footer-col">
+ <h4>Top Categories</h4>
+ <ul class="footer-links">
+ <li><a href="{% url 'course_list' %}?category=web_development">Web Development</a></li>
+ <li><a href="{% url 'course_list' %}?category=data_science">Data Science</a></li>
+ <li><a href="{% url 'course_list' %}?category=programming">Programming</a></li>
+ <li><a href="{% url 'course_list' %}?category=design">Design</a></li>
+ <li><a href="{% url 'course_list' %}?category=business">Business</a></li>
+ <li><a href="{% url 'course_list' %}?category=other">Other</a></li>
+ </ul>
+ </div>
 
-            <div class="footer-col">
-                <h4>Explore</h4>
-                <ul class="footer-links">
-                    <li><a href="{% url 'home' %}">Home</a></li>
-                    <li><a href="{% url 'course_list' %}">All Courses</a></li>
-                    <li><a href="{% url 'instructor_list' %}">Instructors</a></li>
-                    <li><a href="{% url 'student_list' %}">Students</a></li>
-                    <li><a href="{% url 'directory' %}">Directory</a></li>
-                    <li><a href="{% url 'help_center' %}">Help Center</a></li>
-                </ul>
-            </div>
+ <div class="footer-col">
+ <h4>Popular Links</h4>
+ <ul class="footer-links">
+ {% if user.is_authenticated %}
+ <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+ <li><a href="{% url 'profile' %}">My Profile</a></li>
+ <li><a href="{% url 'cart' %}">Pricing & Cart</a></li>
+ {% if nav_user_role == 'instructor' %}
+ <li><a href="{% url 'instructor_courses' %}">Instructor Portal</a></li>
+ {% endif %}
+ <li><a href="{% url 'logout' %}">Logout</a></li>
+ {% else %}
+ <li><a href="{% url 'login' %}">Login</a></li>
+ <li><a href="{% url 'register' %}">Create Account</a></li>
+ <li><a href="{% url 'register' %}">Become an Instructor</a></li>
+ {% endif %}
+ <li><a href="{% url 'terms_of_service' %}">Terms of Service</a></li>
+ <li><a href="{% url 'privacy_policy' %}">Privacy Policy</a></li>
+ </ul>
+ </div>
+ </div>
 
-            <div class="footer-col">
-                <h4>Top Categories</h4>
-                <ul class="footer-links">
-                    <li><a href="{% url 'course_list' %}?category=web_development">Web Development</a></li>
-                    <li><a href="{% url 'course_list' %}?category=data_science">Data Science</a></li>
-                    <li><a href="{% url 'course_list' %}?category=programming">Programming</a></li>
-                    <li><a href="{% url 'course_list' %}?category=design">Design</a></li>
-                    <li><a href="{% url 'course_list' %}?category=business">Business</a></li>
-                    <li><a href="{% url 'course_list' %}?category=other">Other</a></li>
-                </ul>
-            </div>
+ <div class="footer-bottom" style="text-align: center; justify-content: center; display: flex; width: 100%;">
+ <div class="footer-bottom-centered" style="text-align: center; margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+ <div class="footer-copyright" style="text-align: center;">
+ &copy; {% now "Y" %} <strong>EduLearn</strong>. All rights reserved.
+ </div>
+ <div class="footer-subtagline" style="text-align: center; margin-top: 0.35rem;">
+ Learn &bull; Grow &bull; Build Your Future
+ </div>
+ </div>
+ </div>
+ </footer>
 
-            <div class="footer-col">
-                <h4>Popular Links</h4>
-                <ul class="footer-links">
-                    {% if user.is_authenticated %}
-                        <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
-                        <li><a href="{% url 'profile' %}">My Profile</a></li>
-                        <li><a href="{% url 'cart' %}">Pricing & Cart</a></li>
-                        {% if nav_user_role == 'instructor' %}
-                            <li><a href="{% url 'instructor_courses' %}">Instructor Portal</a></li>
-                        {% endif %}
-                        <li><a href="{% url 'logout' %}">Logout</a></li>
-                    {% else %}
-                        <li><a href="{% url 'login' %}">Login</a></li>
-                        <li><a href="{% url 'register' %}">Create Account</a></li>
-                        <li><a href="{% url 'register' %}">Become an Instructor</a></li>
-                    {% endif %}
-                    <li><a href="{% url 'terms_of_service' %}">Terms of Service</a></li>
-                    <li><a href="{% url 'privacy_policy' %}">Privacy Policy</a></li>
-                </ul>
-            </div>
-        </div>
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+ <script>
+ function dismissNotification(alertEl) {
+ if (!alertEl || alertEl.classList.contains("alert-fading-out")) return;
+ alertEl.classList.add("alert-fading-out");
+ alertEl.style.transition = "opacity 0.4s ease-out, transform 0.4s ease-out, max-height 0.35s ease 0.15s, padding 0.35s ease 0.15s, margin 0.35s ease 0.15s";
+ alertEl.style.opacity = "0";
+ alertEl.style.transform = "translateY(-8px)";
+ setTimeout(function() {
+ alertEl.style.maxHeight = "0";
+ alertEl.style.paddingTop = "0";
+ alertEl.style.paddingBottom = "0";
+ alertEl.style.marginTop = "0";
+ alertEl.style.marginBottom = "0";
+ alertEl.style.border = "none";
+ setTimeout(function() {
+ alertEl.remove();
+ var container = document.querySelector(".messages-container");
+ if (container && container.children.length === 0) {
+ container.remove();
+ }
+ }, 350);
+ }, 300);
+ }
 
-        <div class="footer-bottom" style="text-align: center; justify-content: center; display: flex; width: 100%;">
-            <div class="footer-bottom-centered" style="text-align: center; margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                <div class="footer-copyright" style="text-align: center;">
-                    &copy; {% now "Y" %} <strong>EduLearn</strong>. All rights reserved.
-                </div>
-                <div class="footer-subtagline" style="text-align: center; margin-top: 0.35rem;">
-                    Learn &bull; Grow &bull; Build Your Future
-                </div>
-            </div>
-        </div>
-    </footer>
+ document.addEventListener("DOMContentLoaded", function() {
+ var alerts = document.querySelectorAll(".messages-container .alert, .alert-dismissible");
+ alerts.forEach(function(alertEl) {
+ var timer = setTimeout(function() {
+ dismissNotification(alertEl);
+ }, 3000);
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-    function dismissNotification(alertEl) {
-        if (!alertEl || alertEl.classList.contains("alert-fading-out")) return;
-        alertEl.classList.add("alert-fading-out");
-        alertEl.style.transition = "opacity 0.4s ease-out, transform 0.4s ease-out, max-height 0.35s ease 0.15s, padding 0.35s ease 0.15s, margin 0.35s ease 0.15s";
-        alertEl.style.opacity = "0";
-        alertEl.style.transform = "translateY(-8px)";
-        setTimeout(function() {
-            alertEl.style.maxHeight = "0";
-            alertEl.style.paddingTop = "0";
-            alertEl.style.paddingBottom = "0";
-            alertEl.style.marginTop = "0";
-            alertEl.style.marginBottom = "0";
-            alertEl.style.border = "none";
-            setTimeout(function() {
-                alertEl.remove();
-                var container = document.querySelector(".messages-container");
-                if (container && container.children.length === 0) {
-                    container.remove();
-                }
-            }, 350);
-        }, 300);
-    }
+ alertEl.addEventListener("mouseenter", function() {
+ clearTimeout(timer);
+ });
 
-    document.addEventListener("DOMContentLoaded", function() {
-        var alerts = document.querySelectorAll(".messages-container .alert, .alert-dismissible");
-        alerts.forEach(function(alertEl) {
-            var timer = setTimeout(function() {
-                dismissNotification(alertEl);
-            }, 3000);
+ alertEl.addEventListener("mouseleave", function() {
+ timer = setTimeout(function() {
+ dismissNotification(alertEl);
+ }, 1500);
+ });
 
-            alertEl.addEventListener("mouseenter", function() {
-                clearTimeout(timer);
-            });
-
-            alertEl.addEventListener("mouseleave", function() {
-                timer = setTimeout(function() {
-                    dismissNotification(alertEl);
-                }, 1500);
-            });
-
-            var closeBtn = alertEl.querySelector(".alert-close, .btn-close");
-            if (closeBtn) {
-                closeBtn.addEventListener("click", function(e) {
-                    e.preventDefault();
-                    clearTimeout(timer);
-                    dismissNotification(alertEl);
-                });
-            }
-        });
-    });
-    </script>
-    {% block extra_js %}{% endblock %}
+ var closeBtn = alertEl.querySelector(".alert-close, .btn-close");
+ if (closeBtn) {
+ closeBtn.addEventListener("click", function(e) {
+ e.preventDefault();
+ clearTimeout(timer);
+ dismissNotification(alertEl);
+ });
+ }
+ });
+ });
+ </script>
+ {% block extra_js %}{% endblock %}
 </body>
 </html>

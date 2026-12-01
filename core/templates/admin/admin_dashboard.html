@@ -7,155 +7,155 @@
 <style>
 /* Modern Scoped Admin Dashboard Overview CSS */
 .overview-hero-banner {
-    background: #ffffff;
-    border: 1px solid var(--admin-border-color);
-    border-radius: 16px;
-    padding: 1.5rem 1.75rem;
-    margin-bottom: 1.75rem;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+ background: #ffffff;
+ border: 1px solid var(--admin-border-color);
+ border-radius: 16px;
+ padding: 1.5rem 1.75rem;
+ margin-bottom: 1.75rem;
+ box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
 }
 
 .kpi-card {
-    background: #ffffff;
-    border: 1px solid var(--admin-border-color);
-    border-radius: 16px;
-    padding: 1.35rem 1.25rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
-    position: relative;
-    overflow: hidden;
-    height: 100%;
+ background: #ffffff;
+ border: 1px solid var(--admin-border-color);
+ border-radius: 16px;
+ padding: 1.35rem 1.25rem;
+ display: flex;
+ flex-direction: column;
+ justify-content: space-between;
+ transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+ box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+ position: relative;
+ overflow: hidden;
+ height: 100%;
 }
 
 .kpi-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 20px -5px rgba(15, 23, 42, 0.08);
-    border-color: #cbd5e1;
+ transform: translateY(-3px);
+ box-shadow: 0 10px 20px -5px rgba(15, 23, 42, 0.08);
+ border-color: #cbd5e1;
 }
 
 .kpi-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 0.75rem;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ margin-bottom: 0.75rem;
 }
 
 .kpi-label {
-    font-size: 0.76rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #64748b;
+ font-size: 0.76rem;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.05em;
+ color: #64748b;
 }
 
 .kpi-icon-wrap {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.25rem;
-    flex-shrink: 0;
+ width: 44px;
+ height: 44px;
+ border-radius: 12px;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 1.25rem;
+ flex-shrink: 0;
 }
 
 .kpi-value {
-    font-size: 1.95rem;
-    font-weight: 800;
-    font-family: var(--font-heading);
-    color: #0f172a;
-    line-height: 1.1;
-    margin-bottom: 0.75rem;
+ font-size: 1.95rem;
+ font-weight: 800;
+ font-family: var(--font-heading);
+ color: #0f172a;
+ line-height: 1.1;
+ margin-bottom: 0.75rem;
 }
 
 .kpi-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 0.8rem;
-    padding-top: 0.65rem;
-    border-top: 1px solid #f1f5f9;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ font-size: 0.8rem;
+ padding-top: 0.65rem;
+ border-top: 1px solid #f1f5f9;
 }
 
 .chart-card-wrap {
-    background: #ffffff;
-    border: 1px solid var(--admin-border-color);
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
-    height: 100%;
-    display: flex;
-    flex-direction: column;
+ background: #ffffff;
+ border: 1px solid var(--admin-border-color);
+ border-radius: 16px;
+ overflow: hidden;
+ box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+ height: 100%;
+ display: flex;
+ flex-direction: column;
 }
 
 .card-header-clean {
-    background: #ffffff;
-    border-bottom: 1px solid #f1f5f9;
-    padding: 1.15rem 1.35rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+ background: #ffffff;
+ border-bottom: 1px solid #f1f5f9;
+ padding: 1.15rem 1.35rem;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ flex-wrap: wrap;
+ gap: 0.5rem;
 }
 
 .chart-body-padding {
-    padding: 1.25rem 1.35rem;
-    flex-grow: 1;
+ padding: 1.25rem 1.35rem;
+ flex-grow: 1;
 }
 
 .portal-grid-modern {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 1rem;
+ display: grid;
+ grid-template-columns: repeat(5, 1fr);
+ gap: 1rem;
 }
 @media (max-width: 1200px) {
-    .portal-grid-modern { grid-template-columns: repeat(3, 1fr); }
+ .portal-grid-modern { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 640px) {
-    .portal-grid-modern { grid-template-columns: 1fr; }
+ .portal-grid-modern { grid-template-columns: 1fr; }
 }
 
 .portal-tile {
-    background: #ffffff;
-    border: 1px solid var(--admin-border-color);
-    border-radius: 14px;
-    padding: 1rem 1.15rem;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-    transition: all 0.2s ease;
+ background: #ffffff;
+ border: 1px solid var(--admin-border-color);
+ border-radius: 14px;
+ padding: 1rem 1.15rem;
+ text-decoration: none;
+ display: flex;
+ align-items: center;
+ gap: 0.85rem;
+ transition: all 0.2s ease;
 }
 .portal-tile:hover {
-    background: #f8fafc;
-    border-color: #cbd5e1;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.05);
+ background: #f8fafc;
+ border-color: #cbd5e1;
+ transform: translateY(-2px);
+ box-shadow: 0 6px 14px rgba(15, 23, 42, 0.05);
 }
 
 .status-mini-tile {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    padding: 0.65rem 0.85rem;
-    text-align: center;
-    flex: 1;
+ background: #f8fafc;
+ border: 1px solid #e2e8f0;
+ border-radius: 10px;
+ padding: 0.65rem 0.85rem;
+ text-align: center;
+ flex: 1;
 }
 .status-mini-val {
-    font-size: 1.15rem;
-    font-weight: 800;
-    line-height: 1.2;
+ font-size: 1.15rem;
+ font-weight: 800;
+ line-height: 1.2;
 }
 .status-mini-lbl {
-    font-size: 0.72rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    color: #64748b;
-    margin-top: 0.15rem;
+ font-size: 0.72rem;
+ font-weight: 600;
+ text-transform: uppercase;
+ color: #64748b;
+ margin-top: 0.15rem;
 }
 </style>
 {% endblock %}
@@ -164,263 +164,263 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <script>
 document.addEventListener("DOMContentLoaded", function() {
-    // Shared styling defaults
-    Chart.defaults.font.family = "'Inter', system-ui, -apple-system, sans-serif";
-    Chart.defaults.color = "#64748b";
+ // Shared styling defaults
+ Chart.defaults.font.family = "'Inter', system-ui, -apple-system, sans-serif";
+ Chart.defaults.color = "#64748b";
 
-    // 1. Enrollment & Revenue Dual-Axis Chart
-    const ctxMonthly = document.getElementById("enrollmentRevenueChart");
-    if (ctxMonthly) {
-        const monthlyLabels = {{ chart_monthly_labels|safe }};
-        const enrollmentsData = {{ chart_monthly_enrollments|safe }};
-        const revenueData = {{ chart_monthly_revenue|safe }};
+ // 1. Enrollment & Revenue Dual-Axis Chart
+ const ctxMonthly = document.getElementById("enrollmentRevenueChart");
+ if (ctxMonthly) {
+ const monthlyLabels = {{ chart_monthly_labels|safe }};
+ const enrollmentsData = {{ chart_monthly_enrollments|safe }};
+ const revenueData = {{ chart_monthly_revenue|safe }};
 
-        new Chart(ctxMonthly, {
-            type: "bar",
-            data: {
-                labels: monthlyLabels,
-                datasets: [
-                    {
-                        type: "line",
-                        label: "Revenue (₹)",
-                        data: revenueData,
-                        borderColor: "#10b981",
-                        backgroundColor: "rgba(16, 185, 129, 0.10)",
-                        borderWidth: 2.75,
-                        fill: true,
-                        tension: 0.38,
-                        pointBackgroundColor: "#10b981",
-                        pointBorderColor: "#ffffff",
-                        pointBorderWidth: 2,
-                        pointRadius: 4.5,
-                        pointHoverRadius: 7,
-                        yAxisID: "yRevenue"
-                    },
-                    {
-                        type: "bar",
-                        label: "Enrollments",
-                        data: enrollmentsData,
-                        backgroundColor: "rgba(79, 70, 229, 0.85)",
-                        hoverBackgroundColor: "#4338ca",
-                        borderRadius: 6,
-                        maxBarThickness: 38,
-                        yAxisID: "yEnrollments"
-                    }
-                ]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                interaction: {
-                    mode: "index",
-                    intersect: false
-                },
-                plugins: {
-                    legend: {
-                        position: "top",
-                        align: "end",
-                        labels: {
-                            usePointStyle: true,
-                            boxWidth: 8,
-                            padding: 16,
-                            font: { weight: 600, size: 12 }
-                        }
-                    },
-                    tooltip: {
-                        backgroundColor: "#0f172a",
-                        titleFont: { size: 13, weight: "bold" },
-                        bodyFont: { size: 12 },
-                        padding: 12,
-                        cornerRadius: 8,
-                        callbacks: {
-                            label: function(context) {
-                                if (context.dataset.yAxisID === "yRevenue") {
-                                    return "Revenue: ₹" + Number(context.raw).toLocaleString("en-IN", { minimumFractionDigits: 2 });
-                                }
-                                return "Enrollments: " + context.raw + " students";
-                            }
-                        }
-                    }
-                },
-                scales: {
-                    x: {
-                        grid: { display: false },
-                        ticks: { font: { weight: 500, size: 11.5 } }
-                    },
-                    yEnrollments: {
-                        type: "linear",
-                        display: true,
-                        position: "left",
-                        beginAtZero: true,
-                        title: { display: true, text: "Enrollments", font: { weight: 600, size: 11 } },
-                        ticks: { precision: 0 },
-                        grid: { color: "#f1f5f9" }
-                    },
-                    yRevenue: {
-                        type: "linear",
-                        display: true,
-                        position: "right",
-                        beginAtZero: true,
-                        title: { display: true, text: "Revenue (₹)", font: { weight: 600, size: 11 } },
-                        grid: { drawOnChartArea: false },
-                        ticks: {
-                            callback: function(val) {
-                                return "₹" + Number(val).toLocaleString("en-IN");
-                            }
-                        }
-                    }
-                }
-            }
-        });
-    }
+ new Chart(ctxMonthly, {
+ type: "bar",
+ data: {
+ labels: monthlyLabels,
+ datasets: [
+ {
+ type: "line",
+ label: "Revenue (₹)",
+ data: revenueData,
+ borderColor: "#10b981",
+ backgroundColor: "rgba(16, 185, 129, 0.10)",
+ borderWidth: 2.75,
+ fill: true,
+ tension: 0.38,
+ pointBackgroundColor: "#10b981",
+ pointBorderColor: "#ffffff",
+ pointBorderWidth: 2,
+ pointRadius: 4.5,
+ pointHoverRadius: 7,
+ yAxisID: "yRevenue"
+ },
+ {
+ type: "bar",
+ label: "Enrollments",
+ data: enrollmentsData,
+ backgroundColor: "rgba(79, 70, 229, 0.85)",
+ hoverBackgroundColor: "#4338ca",
+ borderRadius: 6,
+ maxBarThickness: 38,
+ yAxisID: "yEnrollments"
+ }
+ ]
+ },
+ options: {
+ responsive: true,
+ maintainAspectRatio: false,
+ interaction: {
+ mode: "index",
+ intersect: false
+ },
+ plugins: {
+ legend: {
+ position: "top",
+ align: "end",
+ labels: {
+ usePointStyle: true,
+ boxWidth: 8,
+ padding: 16,
+ font: { weight: 600, size: 12 }
+ }
+ },
+ tooltip: {
+ backgroundColor: "#0f172a",
+ titleFont: { size: 13, weight: "bold" },
+ bodyFont: { size: 12 },
+ padding: 12,
+ cornerRadius: 8,
+ callbacks: {
+ label: function(context) {
+ if (context.dataset.yAxisID === "yRevenue") {
+ return "Revenue: ₹" + Number(context.raw).toLocaleString("en-IN", { minimumFractionDigits: 2 });
+ }
+ return "Enrollments: " + context.raw + " students";
+ }
+ }
+ }
+ },
+ scales: {
+ x: {
+ grid: { display: false },
+ ticks: { font: { weight: 500, size: 11.5 } }
+ },
+ yEnrollments: {
+ type: "linear",
+ display: true,
+ position: "left",
+ beginAtZero: true,
+ title: { display: true, text: "Enrollments", font: { weight: 600, size: 11 } },
+ ticks: { precision: 0 },
+ grid: { color: "#f1f5f9" }
+ },
+ yRevenue: {
+ type: "linear",
+ display: true,
+ position: "right",
+ beginAtZero: true,
+ title: { display: true, text: "Revenue (₹)", font: { weight: 600, size: 11 } },
+ grid: { drawOnChartArea: false },
+ ticks: {
+ callback: function(val) {
+ return "₹" + Number(val).toLocaleString("en-IN");
+ }
+ }
+ }
+ }
+ }
+ });
+ }
 
-    // 2. Courses by Category Doughnut Chart
-    const ctxCat = document.getElementById("categoryDistributionChart");
-    if (ctxCat) {
-        const catLabels = {{ chart_cat_labels|safe }};
-        const catData = {{ chart_cat_data|safe }};
-        const catColors = [
-            "#4f46e5", "#06b6d4", "#10b981", "#f59e0b", "#ec4899", "#8b5cf6", "#64748b"
-        ];
+ // 2. Courses by Category Doughnut Chart
+ const ctxCat = document.getElementById("categoryDistributionChart");
+ if (ctxCat) {
+ const catLabels = {{ chart_cat_labels|safe }};
+ const catData = {{ chart_cat_data|safe }};
+ const catColors = [
+ "#4f46e5", "#06b6d4", "#10b981", "#f59e0b", "#ec4899", "#8b5cf6", "#64748b"
+ ];
 
-        new Chart(ctxCat, {
-            type: "doughnut",
-            data: {
-                labels: catLabels,
-                datasets: [{
-                    data: catData,
-                    backgroundColor: catColors.slice(0, catLabels.length),
-                    borderWidth: 2.5,
-                    borderColor: "#ffffff",
-                    hoverOffset: 6
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                cutout: "68%",
-                plugins: {
-                    legend: {
-                        position: "bottom",
-                        labels: {
-                            usePointStyle: true,
-                            boxWidth: 8,
-                            font: { size: 11, weight: 500 },
-                            padding: 12
-                        }
-                    },
-                    tooltip: {
-                        backgroundColor: "#0f172a",
-                        padding: 10,
-                        cornerRadius: 8,
-                        callbacks: {
-                            label: function(context) {
-                                return context.label + ": " + context.raw + " courses";
-                            }
-                        }
-                    }
-                }
-            }
-        });
-    }
+ new Chart(ctxCat, {
+ type: "doughnut",
+ data: {
+ labels: catLabels,
+ datasets: [{
+ data: catData,
+ backgroundColor: catColors.slice(0, catLabels.length),
+ borderWidth: 2.5,
+ borderColor: "#ffffff",
+ hoverOffset: 6
+ }]
+ },
+ options: {
+ responsive: true,
+ maintainAspectRatio: false,
+ cutout: "68%",
+ plugins: {
+ legend: {
+ position: "bottom",
+ labels: {
+ usePointStyle: true,
+ boxWidth: 8,
+ font: { size: 11, weight: 500 },
+ padding: 12
+ }
+ },
+ tooltip: {
+ backgroundColor: "#0f172a",
+ padding: 10,
+ cornerRadius: 8,
+ callbacks: {
+ label: function(context) {
+ return context.label + ": " + context.raw + " courses";
+ }
+ }
+ }
+ }
+ }
+ });
+ }
 
-    // 3. Enrollment Status Doughnut Chart
-    const ctxStatus = document.getElementById("enrollmentStatusChart");
-    if (ctxStatus) {
-        const statusLabels = {{ chart_status_labels|safe }};
-        const statusData = {{ chart_status_data|safe }};
+ // 3. Enrollment Status Doughnut Chart
+ const ctxStatus = document.getElementById("enrollmentStatusChart");
+ if (ctxStatus) {
+ const statusLabels = {{ chart_status_labels|safe }};
+ const statusData = {{ chart_status_data|safe }};
 
-        new Chart(ctxStatus, {
-            type: "doughnut",
-            data: {
-                labels: statusLabels,
-                datasets: [{
-                    data: statusData,
-                    backgroundColor: ["#10b981", "#4f46e5", "#ef4444"],
-                    borderWidth: 2.5,
-                    borderColor: "#ffffff",
-                    hoverOffset: 6
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                cutout: "68%",
-                plugins: {
-                    legend: {
-                        position: "bottom",
-                        labels: {
-                            usePointStyle: true,
-                            boxWidth: 8,
-                            font: { size: 11, weight: 500 },
-                            padding: 12
-                        }
-                    },
-                    tooltip: {
-                        backgroundColor: "#0f172a",
-                        padding: 10,
-                        cornerRadius: 8,
-                        callbacks: {
-                            label: function(context) {
-                                return context.label + ": " + context.raw + " students";
-                            }
-                        }
-                    }
-                }
-            }
-        });
-    }
+ new Chart(ctxStatus, {
+ type: "doughnut",
+ data: {
+ labels: statusLabels,
+ datasets: [{
+ data: statusData,
+ backgroundColor: ["#10b981", "#4f46e5", "#ef4444"],
+ borderWidth: 2.5,
+ borderColor: "#ffffff",
+ hoverOffset: 6
+ }]
+ },
+ options: {
+ responsive: true,
+ maintainAspectRatio: false,
+ cutout: "68%",
+ plugins: {
+ legend: {
+ position: "bottom",
+ labels: {
+ usePointStyle: true,
+ boxWidth: 8,
+ font: { size: 11, weight: 500 },
+ padding: 12
+ }
+ },
+ tooltip: {
+ backgroundColor: "#0f172a",
+ padding: 10,
+ cornerRadius: 8,
+ callbacks: {
+ label: function(context) {
+ return context.label + ": " + context.raw + " students";
+ }
+ }
+ }
+ }
+ }
+ });
+ }
 
-    // 4. Top Courses Horizontal Bar Chart
-    const ctxTopCourses = document.getElementById("topCoursesChart");
-    if (ctxTopCourses) {
-        const topLabels = {{ chart_top_courses_labels|safe }};
-        const topData = {{ chart_top_courses_data|safe }};
+ // 4. Top Courses Horizontal Bar Chart
+ const ctxTopCourses = document.getElementById("topCoursesChart");
+ if (ctxTopCourses) {
+ const topLabels = {{ chart_top_courses_labels|safe }};
+ const topData = {{ chart_top_courses_data|safe }};
 
-        new Chart(ctxTopCourses, {
-            type: "bar",
-            data: {
-                labels: topLabels,
-                datasets: [{
-                    label: "Enrolled Learners",
-                    data: topData,
-                    backgroundColor: "rgba(79, 70, 229, 0.85)",
-                    hoverBackgroundColor: "#4338ca",
-                    borderRadius: 6,
-                    barPercentage: 0.6
-                }]
-            },
-            options: {
-                indexAxis: "y",
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: { display: false },
-                    tooltip: {
-                        backgroundColor: "#0f172a",
-                        padding: 10,
-                        cornerRadius: 8,
-                        callbacks: {
-                            label: function(context) {
-                                return "Enrolled: " + context.raw + " students";
-                            }
-                        }
-                    }
-                },
-                scales: {
-                    x: {
-                        beginAtZero: true,
-                        ticks: { precision: 0 },
-                        grid: { color: "#f1f5f9" }
-                    },
-                    y: {
-                        grid: { display: false },
-                        ticks: { font: { weight: 500, size: 11 } }
-                    }
-                }
-            }
-        });
-    }
+ new Chart(ctxTopCourses, {
+ type: "bar",
+ data: {
+ labels: topLabels,
+ datasets: [{
+ label: "Enrolled Learners",
+ data: topData,
+ backgroundColor: "rgba(79, 70, 229, 0.85)",
+ hoverBackgroundColor: "#4338ca",
+ borderRadius: 6,
+ barPercentage: 0.6
+ }]
+ },
+ options: {
+ indexAxis: "y",
+ responsive: true,
+ maintainAspectRatio: false,
+ plugins: {
+ legend: { display: false },
+ tooltip: {
+ backgroundColor: "#0f172a",
+ padding: 10,
+ cornerRadius: 8,
+ callbacks: {
+ label: function(context) {
+ return "Enrolled: " + context.raw + " students";
+ }
+ }
+ }
+ },
+ scales: {
+ x: {
+ beginAtZero: true,
+ ticks: { precision: 0 },
+ grid: { color: "#f1f5f9" }
+ },
+ y: {
+ grid: { display: false },
+ ticks: { font: { weight: 500, size: 11 } }
+ }
+ }
+ }
+ });
+ }
 });
 </script>
 {% endblock %}
@@ -428,480 +428,488 @@ document.addEventListener("DOMContentLoaded", function() {
 {% block admin_content %}
 <div class="mb-4">
 
-    <!-- Top Operations Header Banner -->
-    <div class="overview-hero-banner d-flex flex-wrap justify-content-between align-items-center gap-3">
-        <div>
-            <div class="d-flex align-items-center gap-2 mb-1">
-                <h1 class="h3 fw-bold text-dark mb-0">EduLearn Operations Hub</h1>
-                <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2.5 py-1 fw-semibold small">
-                    <i class="bi bi-circle-fill me-1" style="font-size: 0.5rem;"></i> Live System
-                </span>
-            </div>
-            <p class="text-muted small mb-0">
-                Live performance metrics, student registrations, curriculum activity, and revenue breakdown.
-            </p>
-        </div>
-        <div class="d-flex align-items-center gap-2 flex-wrap">
-            <a href="{% url 'course_create' %}" class="btn btn-primary btn-sm rounded-pill px-3 py-1.5 fw-semibold shadow-sm">
-                <i class="bi bi-plus-lg me-1"></i> Add Course
-            </a>
-            <a href="{% url 'admin_courses' %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3 py-1.5 fw-semibold">
-                <i class="bi bi-journal-text me-1"></i> View Catalog
-            </a>
-        </div>
-    </div>
+ <!-- Top Operations Header Banner -->
+ <div class="overview-hero-banner d-flex flex-wrap justify-content-between align-items-center gap-3">
+ <div>
+ <div class="d-flex align-items-center gap-2 mb-1">
+ <h1 class="h3 fw-bold text-dark mb-0">EduLearn Operations Hub</h1>
+ <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2.5 py-1 fw-semibold small">
+ Live System
+ </span>
+ </div>
+ <p class="text-muted small mb-0">
+ Live performance metrics, student registrations, curriculum activity, and revenue breakdown.
+ </p>
+ </div>
+ <div class="d-flex align-items-center gap-2 flex-wrap">
+ <a href="{% url 'course_create' %}" class="btn btn-primary btn-sm rounded-pill px-3 py-1.5 fw-semibold shadow-sm">
+ Add Course
+ </a>
+ <a href="{% url 'admin_courses' %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3 py-1.5 fw-semibold">
+ View Catalog
+ </a>
+ </div>
+ </div>
 
-    <!-- PRIMARY METRIC STATS (HERO KPI GRID) - PROMINENT AT TOP -->
-    <div class="admin-stats-grid mb-4">
-        <!-- 1. Total Students -->
-        <div class="kpi-card">
-            <div>
-                <div class="kpi-top">
-                    <span class="kpi-label">Total Students</span>
-                </div>
-                <div class="kpi-value">{{ total_students }}</div>
-            </div>
-            <div class="kpi-footer">
-                <a href="{% url 'admin_students' %}" class="text-primary text-decoration-none fw-semibold">
-                    Directory &rarr;
-                </a>
-            </div>
-        </div>
+ <!-- PRIMARY METRIC STATS (HERO KPI GRID) - PROMINENT AT TOP -->
+ <div class="admin-stats-grid mb-4">
+ <!-- 1. Total Students -->
+ <div class="kpi-card">
+ <div>
+ <div class="kpi-top">
+ <span class="kpi-label">Total Students</span>
+ </div>
+ <div class="kpi-value">{{ total_students }}</div>
+ </div>
+ <div class="kpi-footer">
+ <a href="{% url 'admin_students' %}" class="text-primary text-decoration-none fw-semibold">
+ Directory &rarr;
+ </a>
+ </div>
+ </div>
 
-        <!-- 2. Faculty / Instructors -->
-        <div class="kpi-card">
-            <div>
-                <div class="kpi-top">
-                    <span class="kpi-label">Total Faculty</span>
-                </div>
-                <div class="kpi-value">{{ total_instructors }}</div>
-            </div>
-            <div class="kpi-footer">
-                <a href="{% url 'admin_instructors' %}" class="text-info-emphasis text-decoration-none fw-semibold">
-                    Instructors &rarr;
-                </a>
-            </div>
-        </div>
+ <!-- 2. Faculty / Instructors -->
+ <div class="kpi-card">
+ <div>
+ <div class="kpi-top">
+ <span class="kpi-label">Total Faculty</span>
+ </div>
+ <div class="kpi-value">{{ total_instructors }}</div>
+ </div>
+ <div class="kpi-footer">
+ <a href="{% url 'admin_instructors' %}" class="text-info-emphasis text-decoration-none fw-semibold">
+ Instructors &rarr;
+ </a>
+ </div>
+ </div>
 
-        <!-- 3. Active Courses -->
-        <div class="kpi-card">
-            <div>
-                <div class="kpi-top">
-                    <span class="kpi-label">Active Courses</span>
-                </div>
-                <div class="kpi-value text-success">{{ active_courses }}</div>
-            </div>
-            <div class="kpi-footer">
-                <a href="{% url 'admin_courses' %}?status=active" class="text-success text-decoration-none fw-semibold">
-                    Catalog &rarr;
-                </a>
-            </div>
-        </div>
+ <!-- 3. Active Courses -->
+ <div class="kpi-card">
+ <div>
+ <div class="kpi-top">
+ <span class="kpi-label">Active Courses</span>
+ </div>
+ <div class="kpi-value text-success">{{ active_courses }}</div>
+ </div>
+ <div class="kpi-footer">
+ <a href="{% url 'admin_courses' %}?status=active" class="text-success text-decoration-none fw-semibold">
+ Catalog &rarr;
+ </a>
+ </div>
+ </div>
 
-        <!-- 4. Total Enrollments -->
-        <div class="kpi-card">
-            <div>
-                <div class="kpi-top">
-                    <span class="kpi-label">Enrollments</span>
-                </div>
-                <div class="kpi-value">{{ total_enrollments }}</div>
-            </div>
-            <div class="kpi-footer">
-                <a href="{% url 'admin_enrollments' %}" class="text-warning-emphasis text-decoration-none fw-semibold">
-                    Records &rarr;
-                </a>
-            </div>
-        </div>
+ <!-- 4. Total Enrollments -->
+ <div class="kpi-card">
+ <div>
+ <div class="kpi-top">
+ <span class="kpi-label">Enrollments</span>
+ </div>
+ <div class="kpi-value">{{ total_enrollments }}</div>
+ </div>
+ <div class="kpi-footer">
+ <a href="{% url 'admin_enrollments' %}" class="text-warning-emphasis text-decoration-none fw-semibold">
+ Records &rarr;
+ </a>
+ </div>
+ </div>
 
-        <!-- 5. Realized Revenue -->
-        <div class="kpi-card">
-            <div>
-                <div class="kpi-top">
-                    <span class="kpi-label">Realized Revenue</span>
-                </div>
-                <div class="kpi-value text-success">₹{{ total_revenue|floatformat:2 }}</div>
-            </div>
-            <div class="kpi-footer">
-                <a href="{% url 'admin_payments' %}" class="text-success text-decoration-none fw-semibold">
-                    Reconcile &rarr;
-                </a>
-            </div>
-        </div>
-    </div>
+ <!-- 5. Realized Revenue -->
+ <div class="kpi-card">
+ <div>
+ <div class="kpi-top">
+ <span class="kpi-label">Realized Revenue</span>
+ </div>
+ <div class="kpi-value text-success">₹{{ total_revenue|floatformat:2 }}</div>
+ </div>
+ <div class="kpi-footer">
+ <a href="{% url 'admin_payments' %}" class="text-success text-decoration-none fw-semibold">
+ Reconcile &rarr;
+ </a>
+ </div>
+ </div>
+ </div>
 
-    <!-- PRIMARY ANALYTICS CHARTS (ROW 1) -->
-    <div class="row g-3 mb-4">
-        <div class="col-lg-8">
-            <div class="chart-card-wrap">
-                <div class="card-header-clean">
-                    <div>
-                        <h5 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
-                            Monthly Enrollment & Revenue Growth
-                        </h5>
-                        <div class="text-muted small">Dual-axis trajectory over the past 6 billing cycles</div>
-                    </div>
-                    <span class="badge bg-primary-subtle text-primary rounded-pill px-2.5 py-1 fw-semibold small">
-                        Live Metrics
-                    </span>
-                </div>
-                <div class="chart-body-padding" style="position: relative; height: 300px; width: 100%;">
-                    <canvas id="enrollmentRevenueChart"></canvas>
-                </div>
-            </div>
-        </div>
+ <!-- PRIMARY ANALYTICS CHARTS (ROW 1) -->
+ <div class="row g-3 mb-4">
+ <div class="col-lg-8">
+ <div class="chart-card-wrap">
+ <div class="card-header-clean">
+ <div>
+ <h5 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
+ Monthly Enrollment & Revenue Growth
+ </h5>
+ <div class="text-muted small">Dual-axis trajectory over the past 6 billing cycles</div>
+ </div>
+ <span class="badge bg-primary-subtle text-primary rounded-pill px-2.5 py-1 fw-semibold small">
+ Live Metrics
+ </span>
+ </div>
+ <div class="chart-body-padding" style="position: relative; height: 300px; width: 100%;">
+ <canvas id="enrollmentRevenueChart"></canvas>
+ </div>
+ </div>
+ </div>
 
-        <div class="col-lg-4">
-            <div class="chart-card-wrap">
-                <div class="card-header-clean">
-                    <div>
-                        <h5 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
-                            Courses by Category
-                        </h5>
-                        <div class="text-muted small">Catalog distribution across subjects</div>
-                    </div>
-                </div>
-                <div class="chart-body-padding" style="position: relative; height: 300px; width: 100%;">
-                    <canvas id="categoryDistributionChart"></canvas>
-                </div>
-            </div>
-        </div>
-    </div>
+ <div class="col-lg-4">
+ <div class="chart-card-wrap">
+ <div class="card-header-clean">
+ <div>
+ <h5 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
+ Courses by Category
+ </h5>
+ <div class="text-muted small">Catalog distribution across subjects</div>
+ </div>
+ </div>
+ <div class="chart-body-padding" style="position: relative; height: 300px; width: 100%;">
+ <canvas id="categoryDistributionChart"></canvas>
+ </div>
+ </div>
+ </div>
+ </div>
 
-    <!-- SECONDARY ANALYTICS (ROW 2) -->
-    <div class="row g-3 mb-4">
-        <div class="col-lg-6">
-            <div class="chart-card-wrap">
-                <div class="card-header-clean">
-                    <div>
-                        <h5 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
-                            Enrollment Status Ratio
-                        </h5>
-                        <div class="text-muted small">Active, completed & cancelled student registrations</div>
-                    </div>
-                </div>
-                <div class="chart-body-padding" style="position: relative; height: 230px; width: 100%;">
-                    <canvas id="enrollmentStatusChart"></canvas>
-                </div>
-                <div class="p-3 border-top bg-light-subtle d-flex gap-2">
-                    <div class="status-mini-tile">
-                        <div class="status-mini-val text-success">{{ active_enrollments }}</div>
-                        <div class="status-mini-lbl">Active</div>
-                    </div>
-                    <div class="status-mini-tile">
-                        <div class="status-mini-val text-primary">{{ completed_enrollments }}</div>
-                        <div class="status-mini-lbl">Completed</div>
-                    </div>
-                    <div class="status-mini-tile">
-                        <div class="status-mini-val text-danger">{{ cancelled_enrollments }}</div>
-                        <div class="status-mini-lbl">Cancelled</div>
-                    </div>
-                </div>
-            </div>
-        </div>
+ <!-- SECONDARY ANALYTICS (ROW 2) -->
+ <div class="row g-3 mb-4">
+ <div class="col-lg-6">
+ <div class="chart-card-wrap">
+ <div class="card-header-clean">
+ <div>
+ <h5 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
+ Enrollment Status Ratio
+ </h5>
+ <div class="text-muted small">Active, completed & cancelled student registrations</div>
+ </div>
+ </div>
+ <div class="chart-body-padding" style="position: relative; height: 230px; width: 100%;">
+ <canvas id="enrollmentStatusChart"></canvas>
+ </div>
+ <div class="p-3 border-top bg-light-subtle d-flex gap-2">
+ <div class="status-mini-tile">
+ <div class="status-mini-val text-success">{{ active_enrollments }}</div>
+ <div class="status-mini-lbl">Active</div>
+ </div>
+ <div class="status-mini-tile">
+ <div class="status-mini-val text-primary">{{ completed_enrollments }}</div>
+ <div class="status-mini-lbl">Completed</div>
+ </div>
+ <div class="status-mini-tile">
+ <div class="status-mini-val text-danger">{{ cancelled_enrollments }}</div>
+ <div class="status-mini-lbl">Cancelled</div>
+ </div>
+ </div>
+ </div>
+ </div>
 
-        <div class="col-lg-6">
-            <div class="chart-card-wrap">
-                <div class="card-header-clean">
-                    <div>
-                        <h5 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
-                            Top Courses by Enrollment
-                        </h5>
-                        <div class="text-muted small">Top academic courses with highest demand</div>
-                    </div>
-                </div>
-                <div class="chart-body-padding" style="position: relative; height: 290px; width: 100%;">
-                    <canvas id="topCoursesChart"></canvas>
-                </div>
-            </div>
-        </div>
-    </div>
+ <div class="col-lg-6">
+ <div class="chart-card-wrap">
+ <div class="card-header-clean">
+ <div>
+ <h5 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
+ Top Courses by Enrollment
+ </h5>
+ <div class="text-muted small">Top academic courses with highest demand</div>
+ </div>
+ </div>
+ <div class="chart-body-padding" style="position: relative; height: 290px; width: 100%;">
+ <canvas id="topCoursesChart"></canvas>
+ </div>
+ </div>
+ </div>
+ </div>
 
-    <!-- QUICK MANAGEMENT SHORTCUTS -->
-    <div class="admin-card p-3.5 mb-4">
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 border-bottom pb-3 mb-3">
-            <div class="fw-bold text-dark small text-uppercase tracking-wider d-flex align-items-center gap-2">
-                Quick Management Portals
-            </div>
-            <div class="text-muted small">
-                Total System Accounts: <strong>{{ total_users }}</strong>
-            </div>
-        </div>
-        <div class="portal-grid-modern">
-            <a href="{% url 'admin_students' %}" class="portal-tile">
-                <div>
-                    <div class="admin-portal-title">Students</div>
-                    <div class="admin-portal-desc">{{ total_students }} registered</div>
-                </div>
-            </a>
-            <a href="{% url 'admin_instructors' %}" class="portal-tile">
-                <div>
-                    <div class="admin-portal-title">Instructors</div>
-                    <div class="admin-portal-desc">{{ total_instructors }} faculty</div>
-                </div>
-            </a>
-            <a href="{% url 'admin_courses' %}" class="portal-tile">
-                <div>
-                    <div class="admin-portal-title">Courses</div>
-                    <div class="admin-portal-desc">{{ total_courses }} catalog items</div>
-                </div>
-            </a>
-            <a href="{% url 'admin_enrollments' %}" class="portal-tile">
-                <div>
-                    <div class="admin-portal-title">Enrollments</div>
-                    <div class="admin-portal-desc">{{ total_enrollments }} records</div>
-                </div>
-            </a>
-            <a href="{% url 'admin_payments' %}" class="portal-tile">
-                <div>
-                    <div class="admin-portal-title">Revenue</div>
-                    <div class="admin-portal-desc">₹{{ total_revenue|floatformat:0 }} collected</div>
-                </div>
-            </a>
-        </div>
-    </div>
+ <!-- QUICK MANAGEMENT SHORTCUTS -->
+ <div class="admin-card p-3.5 mb-4">
+ <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 border-bottom pb-3 mb-3">
+ <div class="fw-bold text-dark small text-uppercase tracking-wider d-flex align-items-center gap-2">
+ Quick Management Portals
+ </div>
+ <div class="text-muted small">
+ Total System Accounts: <strong>{{ total_users }}</strong>
+ </div>
+ </div>
+ <div class="portal-grid-modern">
+ <a href="{% url 'admin_students' %}" class="portal-tile">
+ <div>
+ <div class="admin-portal-title">Students</div>
+ <div class="admin-portal-desc">{{ total_students }} registered</div>
+ </div>
+ </a>
+ <a href="{% url 'admin_instructors' %}" class="portal-tile">
+ <div>
+ <div class="admin-portal-title">Instructors</div>
+ <div class="admin-portal-desc">{{ total_instructors }} faculty</div>
+ </div>
+ </a>
+ <a href="{% url 'admin_courses' %}" class="portal-tile">
+ <div>
+ <div class="admin-portal-title">Courses</div>
+ <div class="admin-portal-desc">{{ total_courses }} catalog items</div>
+ </div>
+ </a>
+ <a href="{% url 'admin_enrollments' %}" class="portal-tile">
+ <div>
+ <div class="admin-portal-title">Enrollments</div>
+ <div class="admin-portal-desc">{{ total_enrollments }} records</div>
+ </div>
+ </a>
+ <a href="{% url 'admin_payments' %}" class="portal-tile">
+ <div>
+ <div class="admin-portal-title">Revenue</div>
+ <div class="admin-portal-desc">₹{{ total_revenue|floatformat:0 }} collected</div>
+ </div>
+ </a>
+ </div>
+ </div>
 
-    <!-- RECENT ACTIVITY TABLES (2-COLUMN GRID) -->
-    <div class="admin-two-col-grid mb-4">
-        <!-- Recent Enrollments -->
-        <div class="admin-card h-100">
-            <div class="card-header bg-white py-3 px-3.5 border-bottom d-flex justify-content-between align-items-center">
-                <div class="fw-bold text-dark d-flex align-items-center gap-2">
-                    <span>Recent Student Enrollments</span>
-                </div>
-                <a href="{% url 'admin_enrollments' %}" class="btn btn-outline-primary btn-sm rounded-pill px-2.5 py-0.5" style="font-size: 0.78rem;">
-                    View All
-                </a>
-            </div>
-            <div class="table-responsive">
-                <table class="table admin-table mb-0 align-middle">
-                    <thead>
-                        <tr>
-                            <th style="min-width: 140px;">Student</th>
-                            <th style="min-width: 140px;">Enrolled Course</th>
-                            <th style="width: 90px;" class="text-nowrap">Status</th>
-                            <th class="text-end text-nowrap" style="width: 95px;">Date</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for enr in recent_enrollments %}
-                            <tr>
-                                <td>
-                                    <div class="fw-semibold text-dark">{{ enr.student.first_name }} {{ enr.student.last_name }}</div>
-                                    <div class="text-muted small">{{ enr.student.email }}</div>
-                                </td>
-                                <td>
-                                    <div class="fw-semibold text-dark text-truncate" style="max-width: 170px;" title="{{ enr.course.title }}">
-                                        {{ enr.course.title }}
-                                    </div>
-                                </td>
-                                <td class="text-nowrap">
-                                    {% if enr.status == 'active' %}
-                                        <span class="badge bg-success-subtle text-success rounded-pill px-2 py-0.5">Active</span>
-                                    {% elif enr.status == 'completed' %}
-                                        <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-0.5">Completed</span>
-                                    {% else %}
-                                        <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2 py-0.5">{{ enr.status|title }}</span>
-                                    {% endif %}
-                                </td>
-                                <td class="text-end text-muted small text-nowrap">
-                                    {{ enr.enrollment_date|date:"d M, Y" }}
-                                </td>
-                            </tr>
-                        {% empty %}
-                            <tr>
-                                <td colspan="4" class="text-center text-muted py-4">No recent enrollments recorded.</td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-        </div>
+ <!-- RECENT ACTIVITY TABLES (2-COLUMN GRID) -->
+ <div class="admin-two-col-grid mb-4">
+ <!-- Recent Enrollments -->
+ <div class="admin-card h-100">
+ <div class="card-header bg-white py-3 px-3.5 border-bottom d-flex justify-content-between align-items-center">
+ <div class="fw-bold text-dark d-flex align-items-center gap-2">
+ <span>Recent Student Enrollments</span>
+ </div>
+ <a href="{% url 'admin_enrollments' %}" class="btn btn-outline-primary btn-sm rounded-pill px-2.5 py-0.5" style="font-size: 0.78rem;">
+ View All
+ </a>
+ </div>
+ <div class="table-responsive">
+ <table class="table admin-table mb-0 align-middle">
+ <thead>
+ <tr>
+ <th style="min-width: 140px;">Student</th>
+ <th style="min-width: 140px;">Enrolled Course</th>
+ <th style="width: 90px;" class="text-nowrap">Status</th>
+ <th class="text-end text-nowrap" style="width: 95px;">Date</th>
+ </tr>
+ </thead>
+ <tbody>
+ {% for enr in recent_enrollments %}
+ <tr>
+ <td>
+ <div class="fw-semibold text-dark">{{ enr.student.first_name }} {{ enr.student.last_name }}</div>
+ <div class="text-muted small">{{ enr.student.email }}</div>
+ </td>
+ <td>
+ <div class="fw-semibold text-dark text-truncate" style="max-width: 170px;" title="{{ enr.course.title }}">
+ {{ enr.course.title }}
+ </div>
+ </td>
+ <td class="text-nowrap">
+ {% if enr.status == 'active' %}
+ <span class="badge bg-success-subtle text-success rounded-pill px-2 py-0.5">Active</span>
+ {% elif enr.status == 'completed' %}
+ <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-0.5">Completed</span>
+ {% else %}
+ <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2 py-0.5">{{ enr.status|title }}</span>
+ {% endif %}
+ </td>
+ <td class="text-end text-muted small text-nowrap">
+ {{ enr.enrollment_date|date:"d M, Y" }}
+ </td>
+ </tr>
+ {% empty %}
+ <tr>
+ <td colspan="4" class="text-center text-muted py-4">No recent enrollments recorded.</td>
+ </tr>
+ {% endfor %}
+ </tbody>
+ </table>
+ </div>
+ </div>
 
-        <!-- Recent Payments -->
-        <div class="admin-card h-100">
-            <div class="card-header bg-white py-3 px-3.5 border-bottom d-flex justify-content-between align-items-center">
-                <div class="fw-bold text-dark d-flex align-items-center gap-2">
-                    <span>Recent Transactions</span>
-                </div>
-                <a href="{% url 'admin_payments' %}" class="btn btn-outline-success btn-sm rounded-pill px-2.5 py-0.5" style="font-size: 0.78rem;">
-                    View All
-                </a>
-            </div>
-            <div class="table-responsive">
-                <table class="table admin-table mb-0 align-middle">
-                    <thead>
-                        <tr>
-                            <th style="min-width: 140px;">Student</th>
-                            <th style="width: 120px;" class="text-nowrap">Order ID</th>
-                            <th style="width: 80px;" class="text-nowrap">Amount</th>
-                            <th class="text-end text-nowrap" style="width: 95px;">Status</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for pay in recent_payments %}
-                            <tr>
-                                <td>
-                                    <div class="fw-semibold text-dark">{{ pay.student.first_name }} {{ pay.student.last_name }}</div>
-                                    <div class="text-muted small">{{ pay.student.email }}</div>
-                                </td>
-                                <td class="text-nowrap">
-                                    <code class="small text-secondary">{{ pay.razorpay_order_id|truncatechars:18 }}</code>
-                                </td>
-                                <td class="fw-bold text-dark text-nowrap">
-                                    ₹{{ pay.amount }}
-                                </td>
-                                <td class="text-end text-nowrap">
-                                    {% if pay.status == 'paid' or pay.status == 'verified' or pay.status == 'captured' or pay.status == 'success' %}
-                                        <span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-0.5"><i class="bi bi-check-circle-fill me-1"></i>Verified</span>
-                                    {% elif pay.status == 'created' %}
-                                        <span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-2.5 py-0.5"><i class="bi bi-clock-history me-1"></i>Created</span>
-                                    {% else %}
-                                        <span class="badge bg-danger-subtle text-danger rounded-pill px-2.5 py-0.5">{{ pay.status }}</span>
-                                    {% endif %}
-                                </td>
-                            </tr>
-                        {% empty %}
-                            <tr>
-                                <td colspan="4" class="text-center text-muted py-4">No payment transactions recorded yet.</td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
+ <!-- Recent Payments -->
+ <div class="admin-card h-100">
+ <div class="card-header bg-white py-3 px-3.5 border-bottom d-flex justify-content-between align-items-center">
+ <div class="fw-bold text-dark d-flex align-items-center gap-2">
+ <span>Recent Transactions</span>
+ </div>
+ <a href="{% url 'admin_payments' %}" class="btn btn-outline-success btn-sm rounded-pill px-2.5 py-0.5" style="font-size: 0.78rem;">
+ View All
+ </a>
+ </div>
+ <div class="table-responsive">
+ <table class="table admin-table mb-0 align-middle">
+ <thead>
+ <tr>
+ <th style="min-width: 140px;">Student</th>
+ <th style="width: 120px;" class="text-nowrap">Order ID</th>
+ <th style="width: 80px;" class="text-nowrap">Amount</th>
+ <th class="text-end text-nowrap" style="width: 95px;">Status</th>
+ </tr>
+ </thead>
+ <tbody>
+ {% for pay in recent_payments %}
+ <tr>
+ <td>
+ <div class="fw-semibold text-dark">{{ pay.student.first_name }} {{ pay.student.last_name }}</div>
+ <div class="text-muted small">{{ pay.student.email }}</div>
+ </td>
+ <td class="text-nowrap">
+ <code class="small text-secondary">{{ pay.razorpay_order_id|truncatechars:18 }}</code>
+ </td>
+ <td class="fw-bold text-dark text-nowrap">
+ ₹{{ pay.amount }}
+ </td>
+ <td class="text-end text-nowrap">
+ {% if pay.status == 'paid' or pay.status == 'verified' or pay.status == 'captured' or pay.status == 'success' %}
+ <span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-0.5">Verified</span>
+ {% elif pay.status == 'created' %}
+ <span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-2.5 py-0.5">Created</span>
+ {% else %}
+ <span class="badge bg-danger-subtle text-danger rounded-pill px-2.5 py-0.5">{{ pay.status }}</span>
+ {% endif %}
+ </td>
+ </tr>
+ {% empty %}
+ <tr>
+ <td colspan="4" class="text-center text-muted py-4">No payment transactions recorded yet.</td>
+ </tr>
+ {% endfor %}
+ </tbody>
+ </table>
+ </div>
+ </div>
+ </div>
 
-    <!-- RECENT INQUIRIES & MESSAGES -->
-    <div class="admin-card mb-4">
-        <div class="card-header bg-white py-3 px-3.5 border-bottom d-flex justify-content-between align-items-center">
-            <div class="fw-bold text-dark d-flex align-items-center gap-2">
-                <span>Recent Messages & Inquiries from Students</span>
-            </div>
-            <span class="badge bg-primary-subtle text-primary rounded-pill px-2.5 py-1 fw-semibold small">
-                Student Inquiries
-            </span>
-        </div>
-        <div class="table-responsive">
-            <table class="table admin-table mb-0 align-middle">
-                <thead>
-                    <tr>
-                        <th style="min-width: 150px;">Student Sender</th>
-                        <th style="min-width: 140px;">Faculty Instructor</th>
-                        <th style="min-width: 180px;">Subject & Course</th>
-                        <th style="width: 100px;" class="text-nowrap">Status</th>
-                        <th class="text-end text-nowrap" style="width: 110px;">Sent Date</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for msg in recent_student_messages %}
-                        <tr>
-                            <td>
-                                <div class="fw-semibold text-dark">{{ msg.sender_name }}</div>
-                                <div class="text-muted small">{{ msg.sender_email }}</div>
-                            </td>
-                            <td>
-                                <span class="badge bg-light text-dark border">{{ msg.instructor.full_name }}</span>
-                            </td>
-                            <td>
-                                <div class="fw-semibold text-dark text-truncate" style="max-width: 240px;" title="{{ msg.subject }}">
-                                    {{ msg.subject }}
-                                </div>
-                                {% if msg.course %}
-                                    <div class="text-muted small text-truncate" style="max-width: 240px;">
-                                        Course: {{ msg.course.title }}
-                                    </div>
-                                {% endif %}
-                            </td>
-                            <td class="text-nowrap">
-                                {% if msg.is_replied %}
-                                    <span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-1">✓ Replied</span>
-                                {% elif not msg.is_read %}
-                                    <span class="badge bg-danger-subtle text-danger rounded-pill px-2.5 py-1">● Unread</span>
-                                {% else %}
-                                    <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2.5 py-1">Read</span>
-                                {% endif %}
-                            </td>
-                            <td class="text-end text-muted small text-nowrap">
-                                {{ msg.created_at|date:"d M Y, H:i" }}
-                            </td>
-                        </tr>
-                    {% empty %}
-                        <tr>
-                            <td colspan="5" class="text-center text-muted py-4">No student messages recorded yet.</td>
-                        </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-    </div>
+ <!-- RECENT INQUIRIES & MESSAGES -->
+ <div class="admin-card mb-4">
+ <div class="card-header bg-white py-3 px-3.5 border-bottom d-flex justify-content-between align-items-center">
+ <div class="fw-bold text-dark d-flex align-items-center gap-2">
+ <span>Recent Messages & Inquiries from Students</span>
+ </div>
+ <span class="badge bg-primary-subtle text-primary rounded-pill px-2.5 py-1 fw-semibold small">
+ Student Inquiries
+ </span>
+ </div>
+ <div class="table-responsive">
+ <table class="table admin-table mb-0 align-middle">
+ <thead>
+ <tr>
+ <th style="min-width: 150px;">Student Sender</th>
+ <th style="min-width: 140px;">Faculty Instructor</th>
+ <th style="min-width: 180px;">Subject & Course</th>
+ <th style="width: 100px;" class="text-nowrap">Status</th>
+ <th class="text-end text-nowrap" style="width: 110px;">Sent Date</th>
+ </tr>
+ </thead>
+ <tbody>
+ {% for msg in recent_student_messages %}
+ <tr>
+ <td>
+ <div class="fw-semibold text-dark">{{ msg.sender_name }}</div>
+ <div class="text-muted small">{{ msg.sender_email }}</div>
+ </td>
+ <td>
+ <span class="badge bg-light text-dark border">{{ msg.instructor.full_name }}</span>
+ </td>
+ <td>
+ <div class="fw-semibold text-dark text-truncate" style="max-width: 240px;" title="{{ msg.subject }}">
+ {{ msg.subject }}
+ </div>
+ {% if msg.course %}
+ <div class="text-muted small text-truncate" style="max-width: 240px;">
+ Course: {{ msg.course.title }}
+ </div>
+ {% endif %}
+ </td>
+ <td class="text-nowrap">
+ {% if msg.is_replied %}
+ <span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-1"> Replied</span>
+ {% elif not msg.is_read %}
+ <span class="badge bg-danger-subtle text-danger rounded-pill px-2.5 py-1"> Unread</span>
+ {% else %}
+ <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2.5 py-1">Read</span>
+ {% endif %}
+ </td>
+ <td class="text-end text-muted small text-nowrap">
+ {{ msg.created_at|date:"d M Y, H:i" }}
+ </td>
+ </tr>
+ {% empty %}
+ <tr>
+ <td colspan="5" class="text-center text-muted py-4">No student messages recorded yet.</td>
+ </tr>
+ {% endfor %}
+ </tbody>
+ </table>
+ </div>
+ </div>
 
-    <!-- COURSE CATALOG SNAPSHOT -->
-    <div class="admin-card">
-        <div class="card-header bg-white py-3 px-3.5 border-bottom d-flex justify-content-between align-items-center">
-            <div class="fw-bold text-dark d-flex align-items-center gap-2">
-                <span>Course Catalog Overview</span>
-            </div>
-            <a href="{% url 'admin_courses' %}" class="btn btn-outline-primary btn-sm rounded-pill px-3 py-0.5" style="font-size: 0.78rem;">
-                Manage All Courses ({{ total_courses }})
-            </a>
-        </div>
-        <div class="table-responsive">
-            <table class="table admin-table mb-0 align-middle">
-                <thead>
-                    <tr>
-                        <th style="min-width: 170px;">Course Title & Category</th>
-                        <th style="min-width: 130px;">Instructor</th>
-                        <th style="width: 80px;" class="text-nowrap">Price</th>
-                        <th style="width: 110px;" class="text-nowrap">Enrolled Students</th>
-                        <th style="width: 90px;" class="text-nowrap">Status</th>
-                        <th class="text-end text-nowrap" style="width: 130px;">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for course in recent_courses %}
-                        <tr>
-                            <td>
-                                <div class="fw-bold text-dark">{{ course.title }}</div>
-                                <span class="badge bg-light text-muted border rounded-pill small">{{ course.get_category_display }}</span>
-                            </td>
-                            <td>
-                                {% if course.instructor %}
-                                    <span class="fw-semibold text-dark">{{ course.instructor.first_name }} {{ course.instructor.last_name }}</span>
-                                {% else %}
-                                    <span class="badge bg-warning-subtle text-warning-emphasis">Unassigned</span>
-                                {% endif %}
-                            </td>
-                            <td class="fw-bold text-dark text-nowrap">₹{{ course.price }}</td>
-                            <td class="text-nowrap">
-                                <span class="badge bg-primary-subtle text-primary rounded-pill px-2.5 py-1 fw-bold">
-                                    {{ course.enrolled_count }} enrolled
-                                </span>
-                            </td>
-                            <td class="text-nowrap">
-                                {% if course.is_active %}
-                                    <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-0.5">● Active</span>
-                                {% else %}
-                                    <span class="badge bg-secondary-subtle text-secondary border rounded-pill px-2 py-0.5">○ Draft</span>
-                                {% endif %}
-                            </td>
-                            <td class="text-end text-nowrap">
-                                <a href="{% url 'admin_course_toggle_status' course.course_id %}" class="btn btn-sm {% if course.is_active %}btn-outline-warning text-dark{% else %}btn-outline-success{% endif %} py-0.5 px-2 rounded-pill me-1" title="Toggle visibility">
-                                    {% if course.is_active %}Hide{% else %}Publish{% endif %}
-                                </a>
-                                <a href="{% url 'course_content_manage' course.course_id %}" class="btn btn-sm btn-outline-primary py-0.5 px-2 rounded-pill" title="Curriculum">
-                                    Lessons
-                                </a>
-                            </td>
-                        </tr>
-                    {% empty %}
-                        <tr>
-                            <td colspan="6" class="text-center py-4 text-muted">No courses added yet.</td>
-                        </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-    </div>
+ <!-- COURSE CATALOG SNAPSHOT -->
+ <div class="admin-card">
+ <div class="card-header bg-white py-3 px-3.5 border-bottom d-flex justify-content-between align-items-center">
+ <div class="fw-bold text-dark d-flex align-items-center gap-2">
+ <span>Course Catalog Overview</span>
+ </div>
+ <a href="{% url 'admin_courses' %}" class="btn btn-outline-primary btn-sm rounded-pill px-3 py-0.5" style="font-size: 0.78rem;">
+ Manage All Courses ({{ total_courses }})
+ </a>
+ </div>
+ <div class="table-responsive">
+ <table class="table admin-table mb-0 align-middle">
+ <thead>
+ <tr>
+ <th style="min-width: 170px;">Course Title & Category</th>
+ <th style="min-width: 130px;">Instructor</th>
+ <th style="width: 80px;" class="text-nowrap">Price</th>
+ <th style="width: 110px;" class="text-nowrap">Enrolled Students</th>
+ <th style="width: 90px;" class="text-nowrap">Status</th>
+ <th class="text-end text-nowrap" style="width: 130px;">Actions</th>
+ </tr>
+ </thead>
+ <tbody>
+ {% for course in recent_courses %}
+ <tr>
+ <td>
+ <div class="fw-bold text-dark">{{ course.title }}</div>
+ <span class="badge bg-light text-muted border rounded-pill small">{{ course.get_category_display }}</span>
+ </td>
+ <td>
+ {% if course.instructor %}
+ <span class="fw-semibold text-dark">{{ course.instructor.first_name }} {{ course.instructor.last_name }}</span>
+ {% else %}
+ <span class="badge bg-warning-subtle text-warning-emphasis">Unassigned</span>
+ {% endif %}
+ </td>
+ <td class="fw-bold text-dark text-nowrap">₹{{ course.price }}</td>
+ <td class="text-nowrap">
+ <span class="badge bg-primary-subtle text-primary rounded-pill px-2.5 py-1 fw-bold">
+ {{ course.enrolled_count }} enrolled
+ </span>
+ </td>
+ <td class="text-nowrap">
+ {% if course.is_active %}
+ <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-0.5">Active</span>
+ {% else %}
+ <span class="badge bg-secondary-subtle text-secondary border rounded-pill px-2 py-0.5">Draft</span>
+ {% endif %}
+ </td>
+ <td class="text-end text-nowrap">
+                                        <div class="d-inline-flex align-items-center gap-1.5 justify-content-end">
+                                            {% if course.is_active %}
+                                            <a href="{% url 'admin_course_toggle_status' course.course_id %}" class="btn btn-outline-warning text-dark btn-sm rounded-pill px-2.5 py-1 text-nowrap fw-semibold shadow-sm" title="Unpublish to Draft">
+                                                Deactivate
+                                            </a>
+                                            {% else %}
+                                            <a href="{% url 'admin_course_toggle_status' course.course_id %}" class="btn btn-outline-success btn-sm rounded-pill px-2.5 py-1 text-nowrap fw-semibold shadow-sm" title="Publish Course Active">
+                                                Activate
+                                            </a>
+                                            {% endif %}
+                                            <a href="{% url 'course_content_manage' course.course_id %}" class="btn btn-outline-secondary btn-sm rounded-pill px-2.5 py-1 text-nowrap fw-medium shadow-sm" title="Curriculum Lessons">
+                                                Lessons
+                                            </a>
+                                        </div>
+                                    </td>
+ </tr>
+ {% empty %}
+ <tr>
+ <td colspan="6" class="text-center py-4 text-muted">No courses added yet.</td>
+ </tr>
+ {% endfor %}
+ </tbody>
+ </table>
+ </div>
+ </div>
 
 </div>
 {% endblock %}

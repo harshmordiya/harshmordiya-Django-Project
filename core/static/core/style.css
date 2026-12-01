@@ -1518,6 +1518,18 @@ a.user-badge span {
     text-decoration: none;
 }
 
+.footer-social-links .social-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    display: block;
+    transition: transform 0.2s ease;
+}
+
+.footer-social-links .social-btn:hover svg {
+    transform: scale(1.1);
+}
+
 .footer-social-links .social-btn:hover {
     background: #2563eb;
     color: #ffffff;
@@ -1761,4 +1773,84 @@ a.user-badge, a.user-badge:hover, a.user-badge:focus, a.user-badge span,
     margin-bottom: 0 !important;
     border: none !important;
     overflow: hidden !important;
+}
+
+
+/* ---------------------------------------------------------------------------
+   Modern UI/UX Polish: Custom Scrollbars, Elevation, Form Rings & Micro-interactions
+   --------------------------------------------------------------------------- */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Smooth Focus Glow on all Form Controls */
+.form-control:focus,
+.form-select:focus,
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+textarea:focus {
+    border-color: #4f46e5 !important;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15) !important;
+    outline: none !important;
+}
+
+/* Enhanced Button Hover Micro-interactions */
+.btn {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+.btn:active {
+    transform: scale(0.98) !important;
+}
+.btn-primary:hover {
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3) !important;
+    transform: translateY(-1px) !important;
+}
+.btn-success:hover {
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3) !important;
+    transform: translateY(-1px) !important;
+}
+.btn-outline:hover,
+.btn-secondary:hover {
+    transform: translateY(-1px) !important;
+}
+
+/* Card Hover Elevation */
+.course-card:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 16px 32px -8px rgba(15, 23, 42, 0.12), 0 4px 8px -2px rgba(15, 23, 42, 0.04) !important;
+}
+.category-card:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 12px 24px -6px rgba(79, 70, 229, 0.12) !important;
+}
+.feature-box {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.feature-box:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Refined Hero Search Bar Focus */
+.hero-search-box:focus-within {
+    border-color: #4f46e5 !important;
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.18), 0 20px 25px -5px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Badge Glows */
+.badge-category {
+    letter-spacing: 0.02em;
+    font-weight: 600;
 }

@@ -145,10 +145,10 @@ def send_course_completion_email(student, course):
     course_category = course.get_category_display() if hasattr(course, "get_category_display") else getattr(course, "category", "General")
     course_duration = getattr(course, "duration", "Self-paced")
 
-    subject = "Congratulations! You Completed Your Course 🎉"
+    subject = "Congratulations! You Completed Your Course"
     message = f"""Hello {student.first_name},
 
-Congratulations! 🎉
+Congratulations!
 
 You have successfully completed your course.
 

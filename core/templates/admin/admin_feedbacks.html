@@ -6,243 +6,242 @@
 {% block admin_content %}
 <div class="admin-page-container">
 
-    <div class="admin-header-row mb-4">
-        <div>
-            <span class="admin-pretitle">QUALITY & REPUTATION MANAGEMENT</span>
-            <h1 class="admin-page-title d-flex align-items-center gap-2">
-                Student Feedbacks & Ratings
-            </h1>
-            <p class="text-muted small mb-0">
-                View, filter, and monitor course reviews and ratings submitted by enrolled students across all curriculum offerings.
-            </p>
-        </div>
-    </div>
+ <div class="admin-header-row mb-4">
+ <div>
+ <span class="admin-pretitle">QUALITY & REPUTATION MANAGEMENT</span>
+ <h1 class="admin-page-title d-flex align-items-center gap-2">
+ Student Feedbacks & Ratings
+ </h1>
+ <p class="text-muted small mb-0">
+ View, filter, and monitor course reviews and ratings submitted by enrolled students across all curriculum offerings.
+ </p>
+ </div>
+ </div>
 
-    <div class="row g-3 mb-4">
-        <div class="col-sm-6 col-xl-3">
-            <div class="admin-metric-card" style="background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem;">
-                <div class="d-flex align-items-center justify-content-between mb-2">
-                    <span class="text-muted small fw-semibold text-uppercase">Total Reviews</span>
-                </div>
-                <div class="fs-3 fw-bold text-dark">{{ total_feedbacks }}</div>
-                <div class="small text-muted mt-1">Submitted by learners</div>
-            </div>
-        </div>
+ <div class="row g-3 mb-4">
+ <div class="col-sm-6 col-xl-3">
+ <div class="admin-metric-card" style="background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem;">
+ <div class="d-flex align-items-center justify-content-between mb-2">
+ <span class="text-muted small fw-semibold text-uppercase">Total Reviews</span>
+ </div>
+ <div class="fs-3 fw-bold text-dark">{{ total_feedbacks }}</div>
+ <div class="small text-muted mt-1">Submitted by learners</div>
+ </div>
+ </div>
 
-        <div class="col-sm-6 col-xl-3">
-            <div class="admin-metric-card" style="background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem;">
-                <div class="d-flex align-items-center justify-content-between mb-2">
-                    <span class="text-muted small fw-semibold text-uppercase">Platform Avg Rating</span>
-                </div>
-                <div class="fs-3 fw-bold text-dark">{{ avg_rating_display }} <span class="fs-6 text-muted fw-normal">/ 5.0</span></div>
-                <div class="small text-muted mt-1">Across all courses</div>
-            </div>
-        </div>
+ <div class="col-sm-6 col-xl-3">
+ <div class="admin-metric-card" style="background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem;">
+ <div class="d-flex align-items-center justify-content-between mb-2">
+ <span class="text-muted small fw-semibold text-uppercase">Platform Avg Rating</span>
+ </div>
+ <div class="fs-3 fw-bold text-dark">{{ avg_rating_display }} <span class="fs-6 text-muted fw-normal">/ 5.0</span></div>
+ <div class="small text-muted mt-1">Across all courses</div>
+ </div>
+ </div>
 
-        <div class="col-sm-6 col-xl-3">
-            <div class="admin-metric-card" style="background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem;">
-                <div class="d-flex align-items-center justify-content-between mb-2">
-                    <span class="text-muted small fw-semibold text-uppercase">5-Star Excellence</span>
-                </div>
-                <div class="fs-3 fw-bold text-success">{{ five_star_count }}</div>
-                <div class="small text-muted mt-1">Top satisfaction reviews</div>
-            </div>
-        </div>
+ <div class="col-sm-6 col-xl-3">
+ <div class="admin-metric-card" style="background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem;">
+ <div class="d-flex align-items-center justify-content-between mb-2">
+ <span class="text-muted small fw-semibold text-uppercase">5-Star Excellence</span>
+ </div>
+ <div class="fs-3 fw-bold text-success">{{ five_star_count }}</div>
+ <div class="small text-muted mt-1">Top satisfaction reviews</div>
+ </div>
+ </div>
 
-        <div class="col-sm-6 col-xl-3">
-            <div class="admin-metric-card" style="background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem;">
-                <div class="d-flex align-items-center justify-content-between mb-2">
-                    <span class="text-muted small fw-semibold text-uppercase">4-Star Reviews</span>
-                </div>
-                <div class="fs-3 fw-bold text-primary">{{ four_star_count }}</div>
-                <div class="small text-muted mt-1">Positive learner evaluations</div>
-            </div>
-        </div>
-    </div>
+ <div class="col-sm-6 col-xl-3">
+ <div class="admin-metric-card" style="background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem;">
+ <div class="d-flex align-items-center justify-content-between mb-2">
+ <span class="text-muted small fw-semibold text-uppercase">4-Star Reviews</span>
+ </div>
+ <div class="fs-3 fw-bold text-primary">{{ four_star_count }}</div>
+ <div class="small text-muted mt-1">Positive learner evaluations</div>
+ </div>
+ </div>
+ </div>
 
-    <div class="admin-toolbar-box bg-white p-3 rounded-3 border mb-4">
-        <form method="get" class="d-flex align-items-center justify-content-between flex-wrap gap-3">
-            <div class="input-group" style="flex: 1 1 280px; max-width: 420px;">
-                <span class="input-group-text bg-white border-end-0 text-muted ps-3">
-                    <i class="bi bi-search"></i>
-                </span>
-                <input type="text" name="q" class="form-control border-start-0 ps-0" placeholder="Search by student, email, course, comment..." value="{{ q }}">
-                {% if q or rating_filter != 'all' %}
-                    <a href="{% url 'admin_feedbacks' %}" class="btn btn-outline-secondary" title="Clear Filters">Clear</a>
-                {% endif %}
-            </div>
+ <div class="admin-toolbar-box bg-white p-3 rounded-3 border mb-4">
+ <form method="get" class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+ <div class="input-group" style="flex: 1 1 280px; max-width: 420px;">
+ 
+ <input type="text" name="q" class="form-control border-start-0 ps-0" placeholder="Search by student, email, course, comment..." value="{{ q }}">
+ {% if q or rating_filter != 'all' %}
+ <a href="{% url 'admin_feedbacks' %}" class="btn btn-outline-secondary" title="Clear Filters">Clear</a>
+ {% endif %}
+ </div>
 
-            <div class="d-flex align-items-center gap-2 flex-wrap">
-                <label class="text-muted small fw-semibold text-nowrap"><i class="bi bi-funnel me-1"></i>Rating:</label>
-                <select name="rating" class="form-select form-select-sm rounded-pill border" style="min-width: 140px;" onchange="this.form.submit()">
-                    <option value="all" {% if rating_filter == 'all' or not rating_filter %}selected{% endif %}>All Ratings ({{ total_feedbacks }})</option>
-                    <option value="5" {% if rating_filter == '5' %}selected{% endif %}>⭐⭐⭐⭐⭐ 5 Stars</option>
-                    <option value="4" {% if rating_filter == '4' %}selected{% endif %}>⭐⭐⭐⭐ 4 Stars</option>
-                    <option value="3" {% if rating_filter == '3' %}selected{% endif %}>⭐⭐⭐ 3 Stars</option>
-                    <option value="2" {% if rating_filter == '2' %}selected{% endif %}>⭐⭐ 2 Stars</option>
-                    <option value="1" {% if rating_filter == '1' %}selected{% endif %}>⭐ 1 Star</option>
-                </select>
-            </div>
-        </form>
-    </div>
+ <div class="d-flex align-items-center gap-2 flex-wrap">
+ <label class="text-muted small fw-semibold text-nowrap">Rating:</label>
+ <select name="rating" class="form-select form-select-sm rounded-pill border" style="min-width: 140px;" onchange="this.form.submit()">
+ <option value="all" {% if rating_filter == 'all' or not rating_filter %}selected{% endif %}>All Ratings ({{ total_feedbacks }})</option>
+ <option value="5" {% if rating_filter == '5' %}selected{% endif %}>5 Stars</option>
+ <option value="4" {% if rating_filter == '4' %}selected{% endif %}>4 Stars</option>
+ <option value="3" {% if rating_filter == '3' %}selected{% endif %}>3 Stars</option>
+ <option value="2" {% if rating_filter == '2' %}selected{% endif %}>2 Stars</option>
+ <option value="1" {% if rating_filter == '1' %}selected{% endif %}>1 Star</option>
+ </select>
+ </div>
+ </form>
+ </div>
 
-    <div class="card border rounded-3 overflow-hidden shadow-sm">
-        <div class="card-header bg-white py-3 border-bottom d-flex align-items-center justify-content-between">
-            <div class="fw-bold text-dark d-flex align-items-center gap-2">
-                <i class="bi bi-chat-square-quote-fill text-primary"></i>
-                <span>Student Feedback Records ({{ feedbacks.count }})</span>
-            </div>
-        </div>
+ <div class="card border rounded-3 overflow-hidden shadow-sm">
+ <div class="card-header bg-white py-3 border-bottom d-flex align-items-center justify-content-between">
+ <div class="fw-bold text-dark d-flex align-items-center gap-2">
+ <span>Student Feedback Records ({{ feedbacks.count }})</span>
+ </div>
+ </div>
 
-        {% if feedbacks %}
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0" style="font-size: 0.92rem;">
-                    <thead class="table-light text-uppercase small text-muted" style="letter-spacing: 0.03em;">
-                        <tr>
-                            <th style="padding-left: 1.25rem;">Student</th>
-                            <th>Course</th>
-                            <th>Rating</th>
-                            <th>Comment</th>
-                            <th>Submitted On</th>
-                            <th class="text-end" style="padding-right: 1.25rem;">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for fb in feedbacks %}
-                            <tr>
-                                <td style="padding-left: 1.25rem;">
-                                    <div class="d-flex align-items-center gap-2.5">
-                                        <div style="width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.95rem; flex-shrink: 0;">
-                                            {{ fb.student.first_name|first|upper }}
-                                        </div>
-                                        <div>
-                                            <a href="{% url 'student_profile_detail' fb.student.student_id %}" class="fw-bold text-dark text-decoration-none">
-                                                {{ fb.student.full_name }}
-                                            </a>
-                                            <div class="text-muted small">{{ fb.student.email }}</div>
-                                        </div>
-                                    </div>
-                                </td>
+ {% if feedbacks %}
+ <div class="table-responsive">
+ <table class="table table-hover align-middle mb-0" style="font-size: 0.92rem;">
+ <thead class="table-light text-uppercase small text-muted" style="letter-spacing: 0.03em;">
+ <tr>
+ <th style="padding-left: 1.25rem;">Student</th>
+ <th>Course</th>
+ <th>Rating</th>
+ <th>Comment</th>
+ <th>Submitted On</th>
+ <th class="text-end" style="padding-right: 1.25rem;">Actions</th>
+ </tr>
+ </thead>
+ <tbody>
+ {% for fb in feedbacks %}
+ <tr>
+ <td style="padding-left: 1.25rem;">
+ <div class="d-flex align-items-center gap-2.5">
+ <div style="width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.95rem; flex-shrink: 0;">
+ {{ fb.student.first_name|first|upper }}
+ </div>
+ <div>
+ <a href="{% url 'student_profile_detail' fb.student.student_id %}" class="fw-bold text-dark text-decoration-none">
+ {{ fb.student.full_name }}
+ </a>
+ <div class="text-muted small">{{ fb.student.email }}</div>
+ </div>
+ </div>
+ </td>
 
-                                <td>
-                                    <a href="{% url 'course_detail' fb.course.course_id %}" class="fw-bold text-primary text-decoration-none">
-                                        {{ fb.course.title }}
-                                    </a>
-                                    <div class="text-muted small">
-                                        {% if fb.course.instructor %}
-                                            Instructor: {{ fb.course.instructor.full_name }}
-                                        {% else %}
-                                            EduLearn Faculty
-                                        {% endif %}
-                                    </div>
-                                </td>
+ <td>
+ <a href="{% url 'course_detail' fb.course.course_id %}" class="fw-bold text-primary text-decoration-none">
+ {{ fb.course.title }}
+ </a>
+ <div class="text-muted small">
+ {% if fb.course.instructor %}
+ Instructor: {{ fb.course.instructor.full_name }}
+ {% else %}
+ EduLearn Faculty
+ {% endif %}
+ </div>
+ </td>
 
-                                <td>
-                                    <div class="d-flex align-items-center gap-1.5">
-                                        <span class="text-warning fw-bold">
-                                            {% if fb.rating == 5 %}⭐⭐⭐⭐⭐
-                                            {% elif fb.rating == 4 %}⭐⭐⭐⭐
-                                            {% elif fb.rating == 3 %}⭐⭐⭐
-                                            {% elif fb.rating == 2 %}⭐⭐
-                                            {% else %}⭐{% endif %}
-                                        </span>
-                                        <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill px-2 py-0.5 small fw-bold">
-                                            {{ fb.rating }}.0
-                                        </span>
-                                    </div>
-                                </td>
+ <td>
+ <div class="d-flex align-items-center gap-1.5">
+ <span class="text-warning fw-bold">
+ {% if fb.rating == 5 %}5.0
+ {% elif fb.rating == 4 %}4.0
+ {% elif fb.rating == 3 %}3.0
+ {% elif fb.rating == 2 %}2.0
+ {% else %}{% endif %}
+ </span>
+ <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill px-2 py-0.5 small fw-bold">
+ {{ fb.rating }}.0
+ </span>
+ </div>
+ </td>
 
-                                <td style="max-width: 320px;">
-                                    {% if fb.comment %}
-                                        <div class="text-dark" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.45;">
-                                            "{{ fb.comment }}"
-                                        </div>
-                                    {% else %}
-                                        <div class="text-muted fst-italic">No written comment provided</div>
-                                    {% endif %}
+ <td style="max-width: 320px;">
+ {% if fb.comment %}
+ <div class="text-dark" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.45;">
+ "{{ fb.comment }}"
+ </div>
+ {% else %}
+ <div class="text-muted fst-italic">No written comment provided</div>
+ {% endif %}
 
-                                    {% if fb.reply_text %}
-                                        <div class="mt-2 p-2 rounded" style="background: #f1f5f9; border-left: 3px solid #3b82f6; font-size: 0.8rem;">
-                                            <div class="fw-bold text-primary mb-0.5 d-flex align-items-center gap-1">
-                                                <i class="bi bi-reply-fill"></i> Faculty Reply:
-                                                {% if fb.replied_at %}<span class="text-muted fw-normal" style="font-size: 0.72rem;">({{ fb.replied_at|date:"d M Y" }})</span>{% endif %}
-                                            </div>
-                                            <div class="text-secondary" style="line-height: 1.4;">"{{ fb.reply_text }}"</div>
-                                        </div>
-                                    {% endif %}
-                                </td>
+ {% if fb.reply_text %}
+ <div class="mt-2 p-2 rounded" style="background: #f1f5f9; border-left: 3px solid #3b82f6; font-size: 0.8rem;">
+ <div class="fw-bold text-primary mb-0.5 d-flex align-items-center gap-1">
+ Faculty Reply:
+ {% if fb.replied_at %}<span class="text-muted fw-normal" style="font-size: 0.72rem;">({{ fb.replied_at|date:"d M Y" }})</span>{% endif %}
+ </div>
+ <div class="text-secondary" style="line-height: 1.4;">"{{ fb.reply_text }}"</div>
+ </div>
+ {% endif %}
+ </td>
 
-                                <td>
-                                    <span class="text-muted small">{{ fb.created_at|date:"d M Y, h:i A" }}</span>
-                                </td>
+ <td>
+ <span class="text-muted small">{{ fb.created_at|date:"d M Y, h:i A" }}</span>
+ </td>
 
-                                <td class="text-end text-nowrap" style="padding-right: 1.25rem;">
-                                    <button type="button" class="btn btn-sm {% if fb.is_replied %}btn-outline-success{% else %}btn-outline-primary{% endif %} rounded-pill px-2.5 me-1" data-bs-toggle="modal" data-bs-target="#replyModal{{ fb.feedback_id }}" title="{% if fb.is_replied %}Edit Reply{% else %}Reply to Feedback{% endif %}">
-                                        <i class="bi bi-reply-fill"></i> {% if fb.is_replied %}Edit Reply{% else %}Reply{% endif %}
+ <td class="text-end text-nowrap" style="padding-right: 1.25rem;">
+                            <div class="d-inline-flex align-items-center gap-2">
+                                <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-2.5 py-1 text-nowrap fw-medium shadow-sm" data-bs-toggle="modal" data-bs-target="#replyModal{{ fb.feedback_id }}" title="{% if fb.is_replied %}Edit Reply{% else %}Reply to Feedback{% endif %}">
+                                    {% if fb.is_replied %}Edit Reply{% else %}Reply{% endif %}
+                                </button>
+                                <form method="post" action="{% url 'admin_feedback_delete' fb.feedback_id %}" onsubmit="return confirm('Are you sure you want to delete this feedback from {{ fb.student.full_name }}?');" class="d-inline m-0">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-2.5 py-1 text-nowrap fw-medium shadow-sm" title="Delete Feedback">
+                                        Delete
                                     </button>
-                                    <form method="post" action="{% url 'admin_feedback_delete' fb.feedback_id %}" onsubmit="return confirm('Are you sure you want to delete this feedback from {{ fb.student.full_name }}?');" class="d-inline">
-                                        {% csrf_token %}
-                                        <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-2.5" title="Remove Feedback">
-                                            <i class="bi bi-trash"></i>
-                                        </button>
-                                    </form>
+                                </form>
+                            </div>
 
-                                    <div class="modal fade text-start" id="replyModal{{ fb.feedback_id }}" tabindex="-1" aria-labelledby="replyModalLabel{{ fb.feedback_id }}" aria-hidden="true">
-                                        <div class="modal-dialog modal-dialog-centered">
-                                            <div class="modal-content border-0 shadow">
-                                                <div class="modal-header bg-light">
-                                                    <h5 class="modal-title fs-6 fw-bold text-dark d-flex align-items-center gap-2" id="replyModalLabel{{ fb.feedback_id }}">
-                                                        <i class="bi bi-reply-fill text-primary"></i> Reply to {{ fb.student.full_name }}
-                                                    </h5>
-                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                                </div>
-                                                <form method="post" action="{% url 'admin_feedback_reply' fb.feedback_id %}">
-                                                    {% csrf_token %}
-                                                    <div class="modal-body p-3.5">
-                                                        <div class="mb-3 p-3 bg-light rounded border">
-                                                            <div class="d-flex justify-content-between align-items-center mb-1">
-                                                                <strong class="text-dark small">{{ fb.course.title }}</strong>
-                                                                <span class="text-warning small">
-                                                                    {% if fb.rating == 5 %}⭐⭐⭐⭐⭐{% elif fb.rating == 4 %}⭐⭐⭐⭐{% elif fb.rating == 3 %}⭐⭐⭐{% elif fb.rating == 2 %}⭐⭐{% else %}⭐{% endif %}
-                                                                </span>
-                                                            </div>
-                                                            <p class="text-muted small mb-0 fst-italic">"{{ fb.comment|default:'No comment provided' }}"</p>
-                                                        </div>
+ <div class="modal fade text-start" id="replyModal{{ fb.feedback_id }}" tabindex="-1" aria-labelledby="replyModalLabel{{ fb.feedback_id }}" aria-hidden="true">
+ <div class="modal-dialog modal-dialog-centered">
+ <div class="modal-content border-0 shadow">
+ <div class="modal-header bg-light">
+ <h5 class="modal-title fs-6 fw-bold text-dark d-flex align-items-center gap-2" id="replyModalLabel{{ fb.feedback_id }}">
+ Reply to {{ fb.student.full_name }}
+ </h5>
+ <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+ </div>
+ <form method="post" action="{% url 'admin_feedback_reply' fb.feedback_id %}">
+ {% csrf_token %}
+ <div class="modal-body p-3.5">
+ <div class="mb-3 p-3 bg-light rounded border">
+ <div class="d-flex justify-content-between align-items-center mb-1">
+ <strong class="text-dark small">{{ fb.course.title }}</strong>
+ <span class="text-warning small">
+ {% if fb.rating == 5 %}5.0{% elif fb.rating == 4 %}4.0{% elif fb.rating == 3 %}3.0{% elif fb.rating == 2 %}2.0{% else %}{% endif %}
+ </span>
+ </div>
+ <p class="text-muted small mb-0 fst-italic">"{{ fb.comment|default:'No comment provided' }}"</p>
+ </div>
 
-                                                        <div class="mb-2">
-                                                            <label class="form-label fw-bold small text-dark">Your Official Response / Reply:</label>
-                                                            <textarea name="reply_text" rows="4" class="form-control" placeholder="Write an encouraging response or address student feedback..." required>{{ fb.reply_text }}</textarea>
-                                                            <div class="form-text small text-muted">This response will be visible on the public course detail page below the student's review.</div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="modal-footer bg-light py-2">
-                                                        {% if fb.is_replied %}
-                                                            <button type="submit" name="action" value="delete" class="btn btn-outline-danger btn-sm me-auto" onclick="return confirm('Remove your reply?');">
-                                                                Remove Reply
-                                                            </button>
-                                                        {% endif %}
-                                                        <button type="button" class="btn btn-secondary btn-sm rounded-pill" data-bs-dismiss="modal">Cancel</button>
-                                                        <button type="submit" name="action" value="save" class="btn btn-primary btn-sm rounded-pill px-3">
-                                                            {% if fb.is_replied %}Update Reply{% else %}Send Reply{% endif %}
-                                                        </button>
-                                                    </div>
-                                                </form>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-        {% else %}
-            <div class="text-center py-5 text-muted">
-                <h5>No Feedbacks Found</h5>
-                <p class="small text-muted mb-0">No student reviews match the current filter criteria.</p>
-            </div>
-        {% endif %}
-    </div>
+ <div class="mb-2">
+ <label class="form-label fw-bold small text-dark">Your Official Response / Reply:</label>
+ <textarea name="reply_text" rows="4" class="form-control" placeholder="Write an encouraging response or address student feedback..." required>{{ fb.reply_text }}</textarea>
+ <div class="form-text small text-muted">This response will be visible on the public course detail page below the student's review.</div>
+ </div>
+ </div>
+ <div class="modal-footer bg-light py-2">
+ {% if fb.is_replied %}
+ <button type="submit" name="action" value="delete" class="btn btn-outline-danger btn-sm me-auto" onclick="return confirm('Remove your reply?');">
+ Remove Reply
+ </button>
+ {% endif %}
+ <button type="button" class="btn btn-secondary btn-sm rounded-pill" data-bs-dismiss="modal">Cancel</button>
+ <button type="submit" name="action" value="save" class="btn btn-primary btn-sm rounded-pill px-3">
+ {% if fb.is_replied %}Update Reply{% else %}Send Reply{% endif %}
+ </button>
+ </div>
+ </form>
+ </div>
+ </div>
+ </div>
+ </td>
+ </tr>
+ {% endfor %}
+ </tbody>
+ </table>
+ </div>
+ {% else %}
+ <div class="text-center py-5 text-muted">
+ <h5>No Feedbacks Found</h5>
+ <p class="small text-muted mb-0">No student reviews match the current filter criteria.</p>
+ </div>
+ {% endif %}
+ </div>
 
 </div>
 {% endblock %}

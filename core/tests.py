@@ -1310,7 +1310,7 @@ class StudentModelAndProfileTests(TestCase):
         self.assertContains(response, 'id="previewImg"')
         self.assertContains(response, 'id="previewFallback"')
         self.assertContains(response, 'id="pictureDropzone"')
-        self.assertContains(response, "📷 Profile Picture")
+        self.assertContains(response, "Profile Picture")
 
     def test_student_can_upload_valid_profile_picture(self):
         """Student can upload a valid image file, which is saved to Student.profile_picture."""
@@ -3590,3 +3590,82 @@ class CourseCompletionViewTests(TestCase):
         fb.refresh_from_db()
         self.assertEqual(fb.rating, 5)
         self.assertEqual(fb.comment, "Updated review")
+
+
+class HomeViewTests(TestCase):
+    def setUp(self):
+        self.client = Client()
+        self.instructor = Instructor.objects.create(
+            first_name="Asha",
+            last_name="Patel",
+            email="asha.home@edulearn.test",
+            specialization="Data Science",
+        )
+        self.s1 = Student.objects.create(first_name="S1", last_name="One", email="s1@edulearn.test")
+        self.s2 = Student.objects.create(first_name="S2", last_name="Two", email="s2@edulearn.test")
+
+        self.c_newest_low = Course.objects.create(
+            title="Newest Unenrolled Course",
+            category="programming",
+            price=Decimal("499.00"),
+            description="Brand new course with zero enrollments.",
+            duration="4 hours",
+            instructor=self.instructor,
+            is_active=True,
+        )
+        self.c_rated_one = Course.objects.create(
+            title="Top Rated Course",
+            category="web_development",
+            price=Decimal("999.00"),
+            description="Popular course with high rating.",
+            duration="6 hours",
+            instructor=self.instructor,
+            is_active=True,
+        )
+        self.c_most_enrolled = Course.objects.create(
+            title="Most Enrolled Course",
+            category="data_science",
+            price=Decimal("1499.00"),
+            description="Course with highest student enrollment.",
+            duration="10 hours",
+            instructor=self.instructor,
+            is_active=True,
+        )
+        self.c_draft = Course.objects.create(
+            title="Hidden Draft Course",
+            category="design",
+            price=Decimal("799.00"),
+            description="Should not appear on homepage.",
+            duration="3 hours",
+            instructor=self.instructor,
+            is_active=False,
+        )
+
+        # 2 active/completed enrollments on c_most_enrolled, 1 cancelled (excluded)
+        Enrollment.objects.create(student=self.s1, course=self.c_most_enrolled, status="active")
+        Enrollment.objects.create(student=self.s2, course=self.c_most_enrolled, status="completed")
+
+        # 1 enrollment + 5.0 rating on c_rated_one
+        Enrollment.objects.create(student=self.s1, course=self.c_rated_one, status="active")
+        Feedback.objects.create(student=self.s1, course=self.c_rated_one, rating=5, comment="Great!")
+
+        # Cancelled enrollment should not count toward top_enrolled_count
+        Enrollment.objects.create(student=self.s2, course=self.c_newest_low, status="cancelled")
+
+    def test_homepage_renders_bootstrap_layout_and_top_courses_order(self):
+        response = self.client.get(reverse("home"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "bootstrap@5.3.3/dist/css/bootstrap.min.css")
+        self.assertContains(response, "Most Popular Courses")
+        self.assertNotContains(response, "Hidden Draft Course")
+
+        courses = list(response.context["courses"])
+        titles = [c.title for c in courses]
+        self.assertEqual(
+            titles,
+            ["Most Enrolled Course", "Top Rated Course", "Newest Unenrolled Course"],
+        )
+        self.assertEqual(courses[0].top_enrolled_count, 2)
+        self.assertEqual(courses[1].top_enrolled_count, 1)
+        self.assertEqual(courses[1].top_avg_rating, 5.0)
+        self.assertEqual(courses[2].top_enrolled_count, 0)

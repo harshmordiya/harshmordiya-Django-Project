@@ -12,7 +12,7 @@ from django.contrib.auth.models import User
 from django.core.mail import send_mail
 from django.utils import timezone
 from functools import wraps
-from django.db.models import Q, Count, Sum, Value, DecimalField, Max, Avg
+from django.db.models import Q, Count, Sum, Value, DecimalField, FloatField, IntegerField, Max, Avg, OuterRef, Subquery
 from django.db import models, IntegrityError
 from django.db.models.functions import Coalesce
 from django.core.paginator import Paginator
@@ -88,7 +88,42 @@ razorpay_client = razorpay.Client(
 )
 
 def home_view(request):
-    courses = Course.objects.filter(is_active=True).select_related("instructor").order_by("-created_at")[:6]
+    enrollment_count_sq = (
+        Enrollment.objects.filter(course=OuterRef("pk"), status__in=["active", "completed"])
+        .values("course")
+        .annotate(cnt=Count("pk"))
+        .values("cnt")[:1]
+    )
+    avg_rating_sq = (
+        Feedback.objects.filter(course=OuterRef("pk"))
+        .values("course")
+        .annotate(avg=Avg("rating"))
+        .values("avg")[:1]
+    )
+    feedback_count_sq = (
+        Feedback.objects.filter(course=OuterRef("pk"))
+        .values("course")
+        .annotate(cnt=Count("pk"))
+        .values("cnt")[:1]
+    )
+    lessons_count_sq = (
+        CourseContent.objects.filter(course=OuterRef("pk"))
+        .values("course")
+        .annotate(cnt=Count("pk"))
+        .values("cnt")[:1]
+    )
+
+    courses = (
+        Course.objects.filter(is_active=True)
+        .select_related("instructor")
+        .annotate(
+            top_enrolled_count=Coalesce(Subquery(enrollment_count_sq, output_field=IntegerField()), Value(0)),
+            top_avg_rating=Coalesce(Subquery(avg_rating_sq, output_field=FloatField()), Value(0.0)),
+            top_feedback_count=Coalesce(Subquery(feedback_count_sq, output_field=IntegerField()), Value(0)),
+            top_lessons_count=Coalesce(Subquery(lessons_count_sq, output_field=IntegerField()), Value(0)),
+        )
+        .order_by("-top_enrolled_count", "-top_avg_rating", "-created_at")[:6]
+    )
     categories = Course.CATEGORY_CHOICES
     total_courses = Course.objects.filter(is_active=True).count()
     total_students = Student.objects.count()

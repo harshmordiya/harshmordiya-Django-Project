@@ -7,1152 +7,1124 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <script>
 document.addEventListener("DOMContentLoaded", function() {
-    Chart.defaults.font.family = "'Inter', system-ui, -apple-system, sans-serif";
-    Chart.defaults.color = "#64748b";
+ Chart.defaults.font.family = "'Inter', system-ui, -apple-system, sans-serif";
+ Chart.defaults.color = "#64748b";
 
-    const ctxProgress = document.getElementById("studentProgressChart");
-    if (ctxProgress) {
-        const progressLabels = {{ chart_student_status_labels|default:"[]"|safe }};
-        const progressData = {{ chart_student_status_data|default:"[]"|safe }};
+ const ctxProgress = document.getElementById("studentProgressChart");
+ if (ctxProgress) {
+ const progressLabels = {{ chart_student_status_labels|default:"[]"|safe }};
+ const progressData = {{ chart_student_status_data|default:"[]"|safe }};
 
-        new Chart(ctxProgress, {
-            type: "doughnut",
-            data: {
-                labels: progressLabels,
-                datasets: [{
-                    data: progressData,
-                    backgroundColor: ["#3b82f6", "#10b981"],
-                    borderWidth: 2,
-                    borderColor: "#ffffff",
-                    hoverOffset: 4
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                cutout: "65%",
-                plugins: {
-                    legend: {
-                        position: "bottom",
-                        labels: {
-                            usePointStyle: true,
-                            boxWidth: 8,
-                            font: { size: 11, weight: 600 }
-                        }
-                    },
-                    tooltip: {
-                        callbacks: {
-                            label: function(context) {
-                                return context.label + ": " + context.raw + " courses";
-                            }
-                        }
-                    }
-                }
-            }
-        });
-    }
+ new Chart(ctxProgress, {
+ type: "doughnut",
+ data: {
+ labels: progressLabels,
+ datasets: [{
+ data: progressData,
+ backgroundColor: ["#3b82f6", "#10b981"],
+ borderWidth: 2,
+ borderColor: "#ffffff",
+ hoverOffset: 4
+ }]
+ },
+ options: {
+ responsive: true,
+ maintainAspectRatio: false,
+ cutout: "65%",
+ plugins: {
+ legend: {
+ position: "bottom",
+ labels: {
+ usePointStyle: true,
+ boxWidth: 8,
+ font: { size: 11, weight: 600 }
+ }
+ },
+ tooltip: {
+ callbacks: {
+ label: function(context) {
+ return context.label + ": " + context.raw + " courses";
+ }
+ }
+ }
+ }
+ }
+ });
+ }
 
-    const ctxCat = document.getElementById("studentCategoryChart");
-    if (ctxCat) {
-        const catLabels = {{ chart_student_cat_labels|default:"[]"|safe }};
-        const catData = {{ chart_student_cat_data|default:"[]"|safe }};
+ const ctxCat = document.getElementById("studentCategoryChart");
+ if (ctxCat) {
+ const catLabels = {{ chart_student_cat_labels|default:"[]"|safe }};
+ const catData = {{ chart_student_cat_data|default:"[]"|safe }};
 
-        new Chart(ctxCat, {
-            type: "doughnut",
-            data: {
-                labels: catLabels,
-                datasets: [{
-                    data: catData,
-                    backgroundColor: ["#4f46e5", "#06b6d4", "#10b981", "#f59e0b", "#ec4899", "#8b5cf6"],
-                    borderWidth: 2,
-                    borderColor: "#ffffff",
-                    hoverOffset: 4
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                cutout: "65%",
-                plugins: {
-                    legend: {
-                        position: "bottom",
-                        labels: {
-                            usePointStyle: true,
-                            boxWidth: 8,
-                            font: { size: 11, weight: 600 }
-                        }
-                    },
-                    tooltip: {
-                        callbacks: {
-                            label: function(context) {
-                                return context.label + ": " + context.raw + " enrolled";
-                            }
-                        }
-                    }
-                }
-            }
-        });
-    }
+ new Chart(ctxCat, {
+ type: "doughnut",
+ data: {
+ labels: catLabels,
+ datasets: [{
+ data: catData,
+ backgroundColor: ["#4f46e5", "#06b6d4", "#10b981", "#f59e0b", "#ec4899", "#8b5cf6"],
+ borderWidth: 2,
+ borderColor: "#ffffff",
+ hoverOffset: 4
+ }]
+ },
+ options: {
+ responsive: true,
+ maintainAspectRatio: false,
+ cutout: "65%",
+ plugins: {
+ legend: {
+ position: "bottom",
+ labels: {
+ usePointStyle: true,
+ boxWidth: 8,
+ font: { size: 11, weight: 600 }
+ }
+ },
+ tooltip: {
+ callbacks: {
+ label: function(context) {
+ return context.label + ": " + context.raw + " enrolled";
+ }
+ }
+ }
+ }
+ }
+ });
+ }
 });
 </script>
 {% endblock %}
 
 {% block content %}
 <div class="container">
-    <div class="dashboard-card-modern">
-        <div class="dashboard-hero">
-            <div style="display: flex; align-items: center; gap: 1.5rem;">
-                <div class="user-avatar" style="overflow: hidden;">
-                    {% if student and student.profile_picture %}
-                        <img src="{{ student.profile_picture.url }}" alt="{{ request.user.username }}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
-                    {% else %}
-                        {{ request.user.username|first|upper }}
-                    {% endif %}
-                </div>
-                <div>
-                    <h1 style="font-size: 1.85rem; margin-bottom: 0.35rem; color: var(--slate-900);">
-                        Welcome back, {{ request.user.username }}!
-                    </h1>
-                    <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-                        {% if is_admin or user_role == 'admin' or profile.role == 'admin' %}
-                            <span class="badge-category" style="background: #fee2e2; color: #b91c1c; font-weight: 700; border: 1px solid #fecaca;">
-                                🛡️ Role: Administrator
-                            </span>
-                        {% elif user_role == 'instructor' or profile.role == 'instructor' %}
-                            <span class="badge-category" style="background: #e0e7ff; color: #3730a3; font-weight: 700;">
-                                👨‍🏫 Role: Instructor
-                            </span>
-                        {% else %}
-                            <span class="badge-category" style="background: var(--primary-light); color: var(--primary-dark);">
-                                🎓 Role: Student
-                            </span>
-                        {% endif %}
-                        <span style="color: var(--slate-500); font-size: 0.92rem;">
-                            📧 {{ request.user.email|default:request.user.username }}
-                        </span>
-                    </div>
-                </div>
-            </div>
+ <div class="dashboard-card-modern">
+ <div class="dashboard-hero">
+ <div style="display: flex; align-items: center; gap: 1.5rem;">
+ <div class="user-avatar" style="overflow: hidden;">
+ {% if student and student.profile_picture %}
+ <img src="{{ student.profile_picture.url }}" alt="{{ request.user.username }}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+ {% else %}
+ {{ request.user.username|first|upper }}
+ {% endif %}
+ </div>
+ <div>
+ <h1 style="font-size: 1.85rem; margin-bottom: 0.35rem; color: var(--slate-900);">
+ Welcome back, {{ request.user.username }}!
+ </h1>
+ <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+ {% if is_admin or user_role == 'admin' or profile.role == 'admin' %}
+ <span class="badge-category" style="background: #fee2e2; color: #b91c1c; font-weight: 700; border: 1px solid #fecaca;">
+ Role: Administrator
+ </span>
+ {% elif user_role == 'instructor' or profile.role == 'instructor' %}
+ <span class="badge-category" style="background: #e0e7ff; color: #3730a3; font-weight: 700;">
+ Role: Instructor
+ </span>
+ {% else %}
+ <span class="badge-category" style="background: var(--primary-light); color: var(--primary-dark);">
+ Role: Student
+ </span>
+ {% endif %}
+ <span style="color: var(--slate-500); font-size: 0.92rem;">
+ {{ request.user.email|default:request.user.username }}
+ </span>
+ </div>
+ </div>
+ </div>
 
-            <div>
-                <a href="{% url 'logout' %}" class="btn btn-secondary btn-sm">Log Out</a>
-            </div>
-        </div>
+ <div>
+ <a href="{% url 'logout' %}" class="btn btn-secondary btn-sm">Log Out</a>
+ </div>
+ </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin-bottom: 2rem;">
-            {% if is_admin or user_role == 'admin' or profile.role == 'admin' %}
-                <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.25rem; display: flex; align-items: center; gap: 1rem;">
-                    <div style="width: 48px; height: 48px; border-radius: 12px; background: #e0e7ff; color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">📚</div>
-                    <div>
-                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900); line-height: 1.1;">{{ site_total_courses }}</div>
-                        <div style="font-size: 0.85rem; color: var(--slate-500); font-weight: 500;">Academy Courses</div>
-                    </div>
-                </div>
-                <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.25rem; display: flex; align-items: center; gap: 1rem;">
-                    <div style="width: 48px; height: 48px; border-radius: 12px; background: #fef3c7; color: #d97706; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">❓</div>
-                    <div>
-                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900); line-height: 1.1;">{{ site_total_quizzes }}</div>
-                        <div style="font-size: 0.85rem; color: var(--slate-500); font-weight: 500;">Live Quizzes</div>
-                    </div>
-                </div>
-                <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.25rem; display: flex; align-items: center; gap: 1rem;">
-                    <div style="width: 48px; height: 48px; border-radius: 12px; background: #dcfce7; color: #16a34a; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">👥</div>
-                    <div>
-                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900); line-height: 1.1;">{{ site_total_enrolled_students }}</div>
-                        <div style="font-size: 0.85rem; color: var(--slate-500); font-weight: 500;">Enrolled Students</div>
-                    </div>
-                </div>
-            {% elif user_role == 'instructor' or profile.role == 'instructor' %}
-                <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.25rem; display: flex; align-items: center; gap: 1rem;">
-                    <div style="width: 48px; height: 48px; border-radius: 12px; background: #e0e7ff; color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">📚</div>
-                    <div>
-                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900); line-height: 1.1;">{{ total_authored }}</div>
-                        <div style="font-size: 0.85rem; color: var(--slate-500); font-weight: 500;">Courses Taught</div>
-                    </div>
-                </div>
-                <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.25rem; display: flex; align-items: center; gap: 1rem;">
-                    <div style="width: 48px; height: 48px; border-radius: 12px; background: #fef3c7; color: #d97706; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">❓</div>
-                    <div>
-                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900); line-height: 1.1;">{{ instructor_quizzes_count }}</div>
-                        <div style="font-size: 0.85rem; color: var(--slate-500); font-weight: 500;">Quizzes Created</div>
-                    </div>
-                </div>
-                <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.25rem; display: flex; align-items: center; gap: 1rem;">
-                    <div style="width: 48px; height: 48px; border-radius: 12px; background: #dcfce7; color: #16a34a; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">👥</div>
-                    <div>
-                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900); line-height: 1.1;">{{ instructor_students_count }}</div>
-                        <div style="font-size: 0.85rem; color: var(--slate-500); font-weight: 500;">Enrolled Students</div>
-                    </div>
-                </div>
-            {% else %}
-                <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.25rem; display: flex; align-items: center; gap: 1rem;">
-                    <div style="width: 48px; height: 48px; border-radius: 12px; background: #e0e7ff; color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">📚</div>
-                    <div>
-                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900); line-height: 1.1;">{{ total_enrolled }}</div>
-                        <div style="font-size: 0.85rem; color: var(--slate-500); font-weight: 500;">Courses Enrolled</div>
-                    </div>
-                </div>
-                <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.25rem; display: flex; align-items: center; gap: 1rem;">
-                    <div style="width: 48px; height: 48px; border-radius: 12px; background: #fef3c7; color: #d97706; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">❓</div>
-                    <div>
-                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900); line-height: 1.1;">{{ total_student_quizzes }}</div>
-                        <div style="font-size: 0.85rem; color: var(--slate-500); font-weight: 500;">Available Quizzes</div>
-                    </div>
-                </div>
-                <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.25rem; display: flex; align-items: center; gap: 1rem;">
-                    <div style="width: 48px; height: 48px; border-radius: 12px; background: #dcfce7; color: #16a34a; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">🎓</div>
-                    <div>
-                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900); line-height: 1.1;">{{ completed_courses_count }}</div>
-                        <div style="font-size: 0.85rem; color: var(--slate-500); font-weight: 500;">Completed Courses</div>
-                    </div>
-                </div>
-            {% endif %}
-        </div>
+ <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin-bottom: 2rem;">
+ {% if is_admin or user_role == 'admin' or profile.role == 'admin' %}
+ <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.25rem; display: flex; align-items: center; gap: 1rem;">
+ 
+ <div>
+ <div style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900); line-height: 1.1;">{{ site_total_courses }}</div>
+ <div style="font-size: 0.85rem; color: var(--slate-500); font-weight: 500;">Academy Courses</div>
+ </div>
+ </div>
+ <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.25rem; display: flex; align-items: center; gap: 1rem;">
+ 
+ <div>
+ <div style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900); line-height: 1.1;">{{ site_total_quizzes }}</div>
+ <div style="font-size: 0.85rem; color: var(--slate-500); font-weight: 500;">Live Quizzes</div>
+ </div>
+ </div>
+ <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.25rem; display: flex; align-items: center; gap: 1rem;">
+ 
+ <div>
+ <div style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900); line-height: 1.1;">{{ site_total_enrolled_students }}</div>
+ <div style="font-size: 0.85rem; color: var(--slate-500); font-weight: 500;">Enrolled Students</div>
+ </div>
+ </div>
+ {% elif user_role == 'instructor' or profile.role == 'instructor' %}
+ <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.25rem; display: flex; align-items: center; gap: 1rem;">
+ 
+ <div>
+ <div style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900); line-height: 1.1;">{{ total_authored }}</div>
+ <div style="font-size: 0.85rem; color: var(--slate-500); font-weight: 500;">Courses Taught</div>
+ </div>
+ </div>
+ <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.25rem; display: flex; align-items: center; gap: 1rem;">
+ 
+ <div>
+ <div style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900); line-height: 1.1;">{{ instructor_quizzes_count }}</div>
+ <div style="font-size: 0.85rem; color: var(--slate-500); font-weight: 500;">Quizzes Created</div>
+ </div>
+ </div>
+ <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.25rem; display: flex; align-items: center; gap: 1rem;">
+ 
+ <div>
+ <div style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900); line-height: 1.1;">{{ instructor_students_count }}</div>
+ <div style="font-size: 0.85rem; color: var(--slate-500); font-weight: 500;">Enrolled Students</div>
+ </div>
+ </div>
+ {% else %}
+ <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.25rem; display: flex; align-items: center; gap: 1rem; box-shadow: var(--shadow-xs);">
+ 
+ <div>
+ <div style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900); line-height: 1.1;">{{ total_enrolled }}</div>
+ <div style="font-size: 0.85rem; color: var(--slate-500); font-weight: 500;">Courses Enrolled</div>
+ </div>
+ </div>
+ <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.25rem; display: flex; align-items: center; gap: 1rem; box-shadow: var(--shadow-xs);">
+ 
+ <div>
+ <div style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900); line-height: 1.1;">{{ total_student_quizzes }}</div>
+ <div style="font-size: 0.85rem; color: var(--slate-500); font-weight: 500;">Available Quizzes</div>
+ </div>
+ </div>
+ <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.25rem; display: flex; align-items: center; gap: 1rem; box-shadow: var(--shadow-xs);">
+ 
+ <div>
+ <div style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900); line-height: 1.1;">{{ completed_courses_count }}</div>
+ <div style="font-size: 0.85rem; color: var(--slate-500); font-weight: 500;">Completed Courses</div>
+ </div>
+ </div>
+ {% endif %}
+ </div>
 
-        <div>
-            <h2 style="font-size: 1.25rem; margin-bottom: 1.25rem; color: var(--slate-900);">Quick Actions</h2>
+ <div>
+ <h2 style="font-size: 1.25rem; margin-bottom: 1.25rem; color: var(--slate-900);">Quick Actions</h2>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem;">
-                <a href="{% url 'course_list' %}" class="feature-box" style="padding: 1.5rem; text-decoration: none;">
-                    <div class="feature-box-icon" style="margin-bottom: 0.75rem;">📚</div>
-                    <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">Explore Catalog</h3>
-                    <p style="font-size: 0.85rem; margin: 0;">Browse our full selection of live courses.</p>
-                </a>
+ <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem;">
+ <a href="{% url 'course_list' %}" class="feature-box" style="padding: 1.5rem; text-decoration: none;">
+ <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">Explore Catalog</h3>
+ <p style="font-size: 0.85rem; margin: 0;">Browse our full selection of live courses.</p>
+ </a>
 
-                {% if is_admin or user_role == 'admin' or profile.role == 'admin' %}
-                    <a href="{% url 'admin_dashboard' %}" class="feature-box" style="padding: 1.5rem; text-decoration: none; border-left: 4px solid var(--primary);">
-                        <div class="feature-box-icon" style="margin-bottom: 0.75rem;">🛡️</div>
-                        <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">EduLearn Admin Operations</h3>
-                        <p style="font-size: 0.85rem; margin: 0;">Metrics, students, instructors, payments & revenue.</p>
-                    </a>
-                    <a href="{% url 'admin_courses' %}" class="feature-box" style="padding: 1.5rem; text-decoration: none; border-left: 4px solid #10b981;">
-                        <div class="feature-box-icon" style="margin-bottom: 0.75rem;">📚</div>
-                        <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">Manage Academy Courses</h3>
-                        <p style="font-size: 0.85rem; margin: 0;">Publish courses, edit lessons, upload notes & documents.</p>
-                    </a>
-                {% elif user_role == 'instructor' or profile.role == 'instructor' %}
-                    <a href="{% url 'instructor_profile' %}" class="feature-box" style="padding: 1.5rem; text-decoration: none; border-left: 4px solid #4f46e5;">
-                        <div class="feature-box-icon" style="margin-bottom: 0.75rem;">👤</div>
-                        <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">My Faculty Profile</h3>
-                        <p style="font-size: 0.85rem; margin: 0;">View & edit your bio, photo, specialization, and credentials.</p>
-                    </a>
-                    <a href="{% url 'instructor_courses' %}" class="feature-box" style="padding: 1.5rem; text-decoration: none;">
-                        <div class="feature-box-icon" style="margin-bottom: 0.75rem;">👨‍🏫</div>
-                        <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">Instructor Portal</h3>
-                        <p style="font-size: 0.85rem; margin: 0;">Manage your published courses and materials.</p>
-                    </a>
-                {% else %}
-                    <a href="{% url 'student_profile' %}" class="feature-box" style="padding: 1.5rem; text-decoration: none;">
-                        <div class="feature-box-icon" style="margin-bottom: 0.75rem;">👤</div>
-                        <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">My Student Profile</h3>
-                        <p style="font-size: 0.85rem; margin: 0;">View & update your bio, personal details, and learning stats.</p>
-                    </a>
-                    <a href="{% url 'cart' %}" class="feature-box" style="padding: 1.5rem; text-decoration: none;">
-                        <div class="feature-box-icon" style="margin-bottom: 0.75rem;">🛒</div>
-                        <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">My Shopping Cart</h3>
-                        <p style="font-size: 0.85rem; margin: 0;">Review courses queued for enrollment.</p>
-                    </a>
-                    <a href="?tab=messages" onclick="switchDashboardTab(event, 'messages'); const t = document.getElementById('student-dashboard-tabs'); if (t) t.scrollIntoView({behavior: 'smooth'});" class="feature-box" style="padding: 1.5rem; text-decoration: none; border-left: 4px solid var(--primary);">
-                        <div class="feature-box-icon" style="margin-bottom: 0.75rem;">💬</div>
-                        <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">Instructor Inquiries</h3>
-                        <p style="font-size: 0.85rem; margin: 0;">{{ sent_messages_count }} {{ sent_messages_count|pluralize:"Inquiry,Inquiries" }} sent ({% if replied_messages_count > 0 %}{{ replied_messages_count }} replied{% else %}Pending{% endif %}).</p>
-                    </a>
-                {% endif %}
-            </div>
-        </div>
+ {% if is_admin or user_role == 'admin' or profile.role == 'admin' %}
+ <a href="{% url 'admin_dashboard' %}" class="feature-box" style="padding: 1.5rem; text-decoration: none; border-left: 4px solid var(--primary);">
+ <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">EduLearn Admin Operations</h3>
+ <p style="font-size: 0.85rem; margin: 0;">Metrics, students, instructors, payments & revenue.</p>
+ </a>
+ <a href="{% url 'admin_courses' %}" class="feature-box" style="padding: 1.5rem; text-decoration: none; border-left: 4px solid #10b981;">
+ <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">Manage Academy Courses</h3>
+ <p style="font-size: 0.85rem; margin: 0;">Publish courses, edit lessons, upload notes & documents.</p>
+ </a>
+ {% elif user_role == 'instructor' or profile.role == 'instructor' %}
+ <a href="{% url 'instructor_profile' %}" class="feature-box" style="padding: 1.5rem; text-decoration: none; border-left: 4px solid #4f46e5;">
+ <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">My Faculty Profile</h3>
+ <p style="font-size: 0.85rem; margin: 0;">View & edit your bio, photo, specialization, and credentials.</p>
+ </a>
+ <a href="{% url 'instructor_courses' %}" class="feature-box" style="padding: 1.5rem; text-decoration: none;">
+ <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">Instructor Portal</h3>
+ <p style="font-size: 0.85rem; margin: 0;">Manage your published courses and materials.</p>
+ </a>
+ {% else %}
+ <a href="{% url 'student_profile' %}" class="feature-box" style="padding: 1.5rem; text-decoration: none;">
+ <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">My Student Profile</h3>
+ <p style="font-size: 0.85rem; margin: 0;">View & update your bio, personal details, and learning stats.</p>
+ </a>
+ <a href="{% url 'cart' %}" class="feature-box" style="padding: 1.5rem; text-decoration: none;">
+ <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">My Shopping Cart</h3>
+ <p style="font-size: 0.85rem; margin: 0;">Review courses queued for enrollment.</p>
+ </a>
+ <a href="?tab=messages" onclick="switchDashboardTab(event, 'messages'); const t = document.getElementById('student-dashboard-tabs'); if (t) t.scrollIntoView({behavior: 'smooth'});" class="feature-box" style="padding: 1.5rem; text-decoration: none; border-left: 4px solid var(--primary);">
+ <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">Instructor Inquiries</h3>
+ <p style="font-size: 0.85rem; margin: 0;">{{ sent_messages_count }} {{ sent_messages_count|pluralize:"Inquiry,Inquiries" }} sent ({% if replied_messages_count > 0 %}{{ replied_messages_count }} replied{% else %}Pending{% endif %}).</p>
+ </a>
+ {% endif %}
+ </div>
+ </div>
 
-        {% if profile.role == 'instructor' %}
-        <div style="margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--slate-100);">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.75rem; margin-bottom: 2.5rem;">
-                
-                <!-- Recent Student Activity -->
-                <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 1.5rem; display: flex; flex-direction: column;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--slate-100);">
-                        <div>
-                            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--slate-900); margin: 0; display: flex; align-items: center; gap: 0.5rem;">
-                                <span>⚡</span> Recent Student Activity
-                            </h3>
-                            <div style="font-size: 0.82rem; color: var(--slate-500); margin-top: 0.2rem;">
-                                Latest student enrollments across your courses
-                            </div>
-                        </div>
-                        <a href="{% url 'instructor_courses' %}" class="btn btn-secondary btn-sm" style="font-size: 0.78rem;">
-                            View All
-                        </a>
-                    </div>
+ {% if profile.role == 'instructor' %}
+ <div style="margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--slate-100);">
+ <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.75rem; margin-bottom: 2.5rem;">
+ 
+ <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 1.5rem; display: flex; flex-direction: column;">
+ <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--slate-100);">
+ <div>
+ <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--slate-900); margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+ Recent Student Activity
+ </h3>
+ <div style="font-size: 0.82rem; color: var(--slate-500); margin-top: 0.2rem;">
+ Latest student enrollments across your courses
+ </div>
+ </div>
+ <a href="{% url 'instructor_courses' %}" class="btn btn-secondary btn-sm" style="font-size: 0.78rem;">
+ View All
+ </a>
+ </div>
 
-                    {% if instructor_recent_activity %}
-                        <div style="display: flex; flex-direction: column; gap: 0.85rem;">
-                            {% for act in instructor_recent_activity %}
-                                <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.75rem; background: var(--slate-50); border-radius: var(--radius-md); border: 1px solid var(--slate-100);">
-                                    <div style="display: flex; align-items: center; gap: 0.75rem; min-width: 0;">
-                                        <div style="width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), #8b5cf6); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.95rem; flex-shrink: 0;">
-                                            {{ act.student.first_name|first|upper }}
-                                        </div>
-                                        <div style="min-width: 0;">
-                                            <div style="font-weight: 700; font-size: 0.92rem; color: var(--slate-900); text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">
-                                                {{ act.student.full_name }}
-                                            </div>
-                                            <div style="font-size: 0.8rem; color: var(--slate-500); text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">
-                                                Enrolled in <strong style="color: var(--slate-700);">{{ act.course.title }}</strong>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem; flex-shrink: 0;">
-                                        <span class="badge-status status-{{ act.status }}" style="font-size: 0.72rem; padding: 0.2rem 0.55rem;">
-                                            {{ act.get_status_display }}
-                                        </span>
-                                        <span style="font-size: 0.75rem; color: var(--slate-400);">
-                                            {{ act.enrollment_date|date:"d M Y" }}
-                                        </span>
-                                    </div>
-                                </div>
-                            {% endfor %}
-                        </div>
-                    {% else %}
-                        <div style="text-align: center; padding: 2.5rem 1rem; color: var(--slate-400);">
-                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">👥</div>
-                            <p style="margin: 0; font-size: 0.9rem;">No student activity recorded yet.</p>
-                        </div>
-                    {% endif %}
-                </div>
+ {% if instructor_recent_activity %}
+ <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+ {% for act in instructor_recent_activity %}
+ <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.75rem; background: var(--slate-50); border-radius: var(--radius-md); border: 1px solid var(--slate-100);">
+ <div style="display: flex; align-items: center; gap: 0.75rem; min-width: 0;">
+ <div style="width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), #8b5cf6); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.95rem; flex-shrink: 0;">
+ {{ act.student.first_name|first|upper }}
+ </div>
+ <div style="min-width: 0;">
+ <div style="font-weight: 700; font-size: 0.92rem; color: var(--slate-900); text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">
+ {{ act.student.full_name }}
+ </div>
+ <div style="font-size: 0.8rem; color: var(--slate-500); text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">
+ Enrolled in <strong style="color: var(--slate-700);">{{ act.course.title }}</strong>
+ </div>
+ </div>
+ </div>
+ <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem; flex-shrink: 0;">
+ <span class="badge-status status-{{ act.status }}" style="font-size: 0.72rem; padding: 0.2rem 0.55rem;">
+ {{ act.get_status_display }}
+ </span>
+ <span style="font-size: 0.75rem; color: var(--slate-400);">
+ {{ act.enrollment_date|date:"d M Y" }}
+ </span>
+ </div>
+ </div>
+ {% endfor %}
+ </div>
+ {% else %}
+ <div style="text-align: center; padding: 2.5rem 1rem; color: var(--slate-400);">
+ 
+ <p style="margin: 0; font-size: 0.9rem;">No student activity recorded yet.</p>
+ </div>
+ {% endif %}
+ </div>
 
-                <!-- Recent Messages from Students -->
-                <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 1.5rem; display: flex; flex-direction: column;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--slate-100);">
-                        <div>
-                            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--slate-900); margin: 0; display: flex; align-items: center; gap: 0.5rem;">
-                                <span>💬</span> Recent Messages from Students
-                            </h3>
-                            <div style="font-size: 0.82rem; color: var(--slate-500); margin-top: 0.2rem;">
-                                Inquiries and questions sent by your learners
-                            </div>
-                        </div>
-                        <div style="display: flex; align-items: center; gap: 0.5rem;">
-                            {% if instructor_unread_messages_count > 0 %}
-                                <span class="badge" style="background: #ef4444; color: white; border-radius: 9999px; font-size: 0.72rem; padding: 0.25rem 0.6rem;">
-                                    {{ instructor_unread_messages_count }} New
-                                </span>
-                            {% endif %}
-                            <a href="{% url 'instructor_messages' %}" class="btn btn-secondary btn-sm" style="font-size: 0.78rem;">
-                                Inbox →
-                            </a>
-                        </div>
-                    </div>
+ <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 1.5rem; display: flex; flex-direction: column;">
+ <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--slate-100);">
+ <div>
+ <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--slate-900); margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+ Recent Messages from Students
+ </h3>
+ <div style="font-size: 0.82rem; color: var(--slate-500); margin-top: 0.2rem;">
+ Inquiries and questions sent by your learners
+ </div>
+ </div>
+ <div style="display: flex; align-items: center; gap: 0.5rem;">
+ {% if instructor_unread_messages_count > 0 %}
+ <span class="badge" style="background: #ef4444; color: white; border-radius: 9999px; font-size: 0.72rem; padding: 0.25rem 0.6rem;">
+ {{ instructor_unread_messages_count }} New
+ </span>
+ {% endif %}
+ <a href="{% url 'instructor_messages' %}" class="btn btn-secondary btn-sm" style="font-size: 0.78rem;">
+ Inbox →
+ </a>
+ </div>
+ </div>
 
-                    {% if instructor_recent_messages %}
-                        <div style="display: flex; flex-direction: column; gap: 0.85rem;">
-                            {% for msg in instructor_recent_messages %}
-                                <div style="display: flex; flex-direction: column; gap: 0.4rem; padding: 0.85rem; background: var(--slate-50); border-radius: var(--radius-md); border: 1px solid var(--slate-100);">
-                                    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
-                                        <div style="display: flex; align-items: center; gap: 0.5rem; min-width: 0;">
-                                            <span style="font-weight: 700; font-size: 0.92rem; color: var(--slate-900);">
-                                                {{ msg.sender_name }}
-                                            </span>
-                                            {% if msg.course %}
-                                                <span class="badge-category" style="font-size: 0.68rem; padding: 0.15rem 0.5rem;">
-                                                    {{ msg.course.title|truncatechars:20 }}
-                                                </span>
-                                            {% endif %}
-                                        </div>
-                                        <div style="display: flex; align-items: center; gap: 0.35rem; flex-shrink: 0;">
-                                            {% if msg.is_replied %}
-                                                <span class="badge" style="background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; font-size: 0.7rem; padding: 0.2rem 0.5rem; border-radius: 9999px;">
-                                                    ✓ Replied
-                                                </span>
-                                            {% elif not msg.is_read %}
-                                                <span class="badge" style="background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; font-size: 0.7rem; padding: 0.2rem 0.5rem; border-radius: 9999px;">
-                                                    ● Unread
-                                                </span>
-                                            {% else %}
-                                                <span class="badge" style="background: #f1f5f9; color: #475569; font-size: 0.7rem; padding: 0.2rem 0.5rem; border-radius: 9999px;">
-                                                    Read
-                                                </span>
-                                            {% endif %}
-                                        </div>
-                                    </div>
-                                    <div style="font-size: 0.88rem; font-weight: 600; color: var(--slate-800);">
-                                        {{ msg.subject }}
-                                    </div>
-                                    <div style="font-size: 0.82rem; color: var(--slate-600); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
-                                        {{ msg.message }}
-                                    </div>
-                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.35rem; pt-1 border-top: 1px dashed var(--slate-200);">
-                                        <span style="font-size: 0.75rem; color: var(--slate-400);">
-                                            📅 {{ msg.created_at|date:"d M, H:i" }}
-                                        </span>
-                                        <a href="{% url 'instructor_messages' %}" class="btn btn-outline btn-sm" style="font-size: 0.75rem; padding: 0.2rem 0.6rem;">
-                                            {% if msg.is_replied %}View Thread{% else %}Reply →{% endif %}
-                                        </a>
-                                    </div>
-                                </div>
-                            {% endfor %}
-                        </div>
-                    {% else %}
-                        <div style="text-align: center; padding: 2.5rem 1rem; color: var(--slate-400);">
-                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">📬</div>
-                            <p style="margin: 0; font-size: 0.9rem;">No messages from students yet.</p>
-                        </div>
-                    {% endif %}
-                </div>
+ {% if instructor_recent_messages %}
+ <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+ {% for msg in instructor_recent_messages %}
+ <div style="display: flex; flex-direction: column; gap: 0.4rem; padding: 0.85rem; background: var(--slate-50); border-radius: var(--radius-md); border: 1px solid var(--slate-100);">
+ <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
+ <div style="display: flex; align-items: center; gap: 0.5rem; min-width: 0;">
+ <span style="font-weight: 700; font-size: 0.92rem; color: var(--slate-900);">
+ {{ msg.sender_name }}
+ </span>
+ {% if msg.course %}
+ <span class="badge-category" style="font-size: 0.68rem; padding: 0.15rem 0.5rem;">
+ {{ msg.course.title|truncatechars:20 }}
+ </span>
+ {% endif %}
+ </div>
+ <div style="display: flex; align-items: center; gap: 0.35rem; flex-shrink: 0;">
+ {% if msg.is_replied %}
+ <span class="badge" style="background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; font-size: 0.7rem; padding: 0.2rem 0.5rem; border-radius: 9999px;">
+ Replied
+ </span>
+ {% elif not msg.is_read %}
+ <span class="badge" style="background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; font-size: 0.7rem; padding: 0.2rem 0.5rem; border-radius: 9999px;">
+ Unread
+ </span>
+ {% else %}
+ <span class="badge" style="background: #f1f5f9; color: #475569; font-size: 0.7rem; padding: 0.2rem 0.5rem; border-radius: 9999px;">
+ Read
+ </span>
+ {% endif %}
+ </div>
+ </div>
+ <div style="font-size: 0.88rem; font-weight: 600; color: var(--slate-800);">
+ {{ msg.subject }}
+ </div>
+ <div style="font-size: 0.82rem; color: var(--slate-600); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+ {{ msg.message }}
+ </div>
+ <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.35rem; pt-1 border-top: 1px dashed var(--slate-200);">
+ <span style="font-size: 0.75rem; color: var(--slate-400);">
+ {{ msg.created_at|date:"d M, H:i" }}
+ </span>
+ <a href="{% url 'instructor_messages' %}" class="btn btn-outline btn-sm" style="font-size: 0.75rem; padding: 0.2rem 0.6rem;">
+ {% if msg.is_replied %}View Thread{% else %}Reply →{% endif %}
+ </a>
+ </div>
+ </div>
+ {% endfor %}
+ </div>
+ {% else %}
+ <div style="text-align: center; padding: 2.5rem 1rem; color: var(--slate-400);">
+ 
+ <p style="margin: 0; font-size: 0.9rem;">No messages from students yet.</p>
+ </div>
+ {% endif %}
+ </div>
 
-            </div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.75rem;">
-                <div>
-                    <span class="section-tag" style="font-size: 0.78rem; margin-bottom: 0.2rem;">Teaching Hub</span>
-                    <h2 style="font-size: 1.35rem; margin-bottom: 0.25rem; color: var(--slate-900);">My Authored Courses</h2>
-                    <p style="color: var(--slate-500); font-size: 0.9rem; margin: 0;">
-                        Manage syllabus, update curriculum materials, and track enrolled students.
-                    </p>
-                </div>
-                <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-                    <span class="badge-category" style="background: var(--primary-light); color: var(--primary-dark); font-size: 0.8rem;">
-                        {{ total_authored }} {{ total_authored|pluralize:"Course,Courses" }} Created
-                    </span>
-                    <a href="{% url 'instructor_course_create' %}" class="btn btn-primary btn-sm">
-                        ➕ Add Course
-                    </a>
-                </div>
-            </div>
+ </div>
+ <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.75rem;">
+ <div>
+ <span class="section-tag" style="font-size: 0.78rem; margin-bottom: 0.2rem;">Teaching Hub</span>
+ <h2 style="font-size: 1.35rem; margin-bottom: 0.25rem; color: var(--slate-900);">My Authored Courses</h2>
+ <p style="color: var(--slate-500); font-size: 0.9rem; margin: 0;">
+ Manage syllabus, update curriculum materials, and track enrolled students.
+ </p>
+ </div>
+ <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+ <span class="badge-category" style="background: var(--primary-light); color: var(--primary-dark); font-size: 0.8rem;">
+ {{ total_authored }} {{ total_authored|pluralize:"Course,Courses" }} Created
+ </span>
+ <a href="{% url 'instructor_course_create' %}" class="btn btn-primary btn-sm">
+ Add Course
+ </a>
+ </div>
+ </div>
 
-            {% if authored_courses %}
-                <div class="course-grid">
-                    {% for course in authored_courses %}
-                        <div class="course-card">
-                            <div class="course-card-top bg-{{ course.category }}">
-                                <span class="badge-category">{{ course.get_category_display }}</span>
-                                {% if course.is_active %}
-                                    <span class="badge-status status-active">● Active</span>
-                                {% else %}
-                                    <span class="badge-status status-cancelled">○ Draft</span>
-                                {% endif %}
-                            </div>
+ {% if authored_courses %}
+ <div class="course-grid">
+ {% for course in authored_courses %}
+ <div class="course-card">
+ <div class="course-card-top bg-{{ course.category }}">
+ <span class="badge-category">{{ course.get_category_display }}</span>
+ {% if course.is_active %}
+ <span class="badge-status status-active">Active</span>
+ {% else %}
+ <span class="badge-status status-cancelled">Draft</span>
+ {% endif %}
+ </div>
 
-                            <div class="course-card-body">
-                                <h3 class="course-title">
-                                    <a href="{% url 'course_detail' course.course_id %}">
-                                        {{ course.title }}
-                                    </a>
-                                </h3>
+ <div class="course-card-body">
+ <h3 class="course-title">
+ <a href="{% url 'course_detail' course.course_id %}">
+ {{ course.title }}
+ </a>
+ </h3>
 
-                                <p class="course-description">
-                                    {{ course.description }}
-                                </p>
+ <p class="course-description">
+ {{ course.description }}
+ </p>
 
-                                <div style="display: flex; flex-direction: column; gap: 0.6rem; padding: 0.85rem 0; margin-top: auto; border-top: 1px solid var(--slate-100); font-size: 0.86rem;">
-                                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-                                        <div style="font-weight: 800; font-family: var(--font-heading); color: var(--slate-900); font-size: 1.15rem;">
-                                            ₹{{ course.price }}
-                                        </div>
-                                        <div style="color: var(--slate-600); display: flex; align-items: center; gap: 0.35rem; font-size: 0.84rem;">
-                                            <span>⏱️</span>
-                                            <span>{{ course.duration }}</span>
-                                        </div>
-                                    </div>
+ <div style="display: flex; flex-direction: column; gap: 0.6rem; padding: 0.85rem 0; margin-top: auto; border-top: 1px solid var(--slate-100); font-size: 0.86rem;">
+ <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+ <div style="font-weight: 800; font-family: var(--font-heading); color: var(--slate-900); font-size: 1.15rem;">
+ ₹{{ course.price }}
+ </div>
+ <div style="color: var(--slate-600); display: flex; align-items: center; gap: 0.35rem; font-size: 0.84rem;">
+ <span>{{ course.duration }}</span>
+ </div>
+ </div>
 
-                                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; padding-top: 0.25rem;">
-                                        <div style="color: var(--slate-500); font-size: 0.82rem;">
-                                            📅 Created: <strong style="color: var(--slate-700);">{{ course.created_at|date:"d M Y" }}</strong>
-                                        </div>
-                                        <div>
-                                            <span style="display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700; color: #065f46; background: #ecfdf5; padding: 0.2rem 0.65rem; border-radius: var(--radius-full); border: 1px solid #a7f3d0; font-size: 0.8rem;">
-                                                👨‍🎓 {{ course.active_enrollments|default:"0" }} Enrolled
-                                            </span>
-                                        </div>
-                                    </div>
-                                </div>
+ <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; padding-top: 0.25rem;">
+ <div style="color: var(--slate-500); font-size: 0.82rem;">
+ Created: <strong style="color: var(--slate-700);">{{ course.created_at|date:"d M Y" }}</strong>
+ </div>
+ <div>
+ <span style="display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700; color: #065f46; background: #ecfdf5; padding: 0.2rem 0.65rem; border-radius: var(--radius-full); border: 1px solid #a7f3d0; font-size: 0.8rem;">
+ {{ course.active_enrollments|default:"0" }} Enrolled
+ </span>
+ </div>
+ </div>
+ </div>
 
-                                <div class="course-card-footer" style="padding-top: 0.85rem; border-top: 1px solid var(--slate-100); display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
-                                    <div style="display: flex; gap: 0.4rem; flex-wrap: wrap; width: 100%;">
-                                        <a href="{% url 'course_content_manage' course.course_id %}" class="btn btn-secondary btn-sm" style="flex: 1; text-align: center;" title="Curriculum & Notes">
-                                            📚 Lessons
-                                        </a>
-                                        <a href="{% url 'instructor_course_edit' course.course_id %}" class="btn btn-primary btn-sm" style="flex: 1; text-align: center;" title="Edit Course Details">
-                                            ✏️ Edit
-                                        </a>
-                                        <a href="{% url 'course_detail' course.course_id %}" class="btn btn-outline btn-sm" style="flex: 1; text-align: center;" title="Public Preview">
-                                            👁️ View
-                                        </a>
-                                        <a href="{% url 'instructor_course_delete' course.course_id %}" class="btn btn-danger btn-sm" title="Delete Course">
-                                            🗑️
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    {% endfor %}
-                </div>
-            {% else %}
-                <div class="empty-state" style="margin: 1rem auto 0; max-width: 580px; padding: 3rem 2rem;">
-                    <div class="empty-state-icon">📚</div>
-                    <h3 style="font-size: 1.35rem; color: var(--slate-900); margin-bottom: 0.5rem;">No Courses Created Yet</h3>
-                    <p style="color: var(--slate-500); max-width: 440px; margin: 0 auto 1.5rem; font-size: 0.95rem; line-height: 1.6;">
-                        You haven't published any courses yet. Share your expertise and start teaching eager learners today!
-                    </p>
-                    <a href="{% url 'instructor_course_create' %}" class="btn btn-primary">
-                        ➕ Create Your First Course
-                    </a>
-                </div>
-            {% endif %}
-        </div>
+ <div class="course-card-footer" style="padding-top: 0.85rem; border-top: 1px solid var(--slate-100); display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
+ <div style="display: flex; gap: 0.4rem; flex-wrap: wrap; width: 100%;">
+ <a href="{% url 'course_content_manage' course.course_id %}" class="btn btn-secondary btn-sm" style="flex: 1; text-align: center;" title="Curriculum & Notes">
+ Lessons
+ </a>
+ <a href="{% url 'instructor_course_edit' course.course_id %}" class="btn btn-primary btn-sm" style="flex: 1; text-align: center;" title="Edit Course Details">
+ Edit
+ </a>
+ <a href="{% url 'course_detail' course.course_id %}" class="btn btn-outline btn-sm" style="flex: 1; text-align: center;" title="Public Preview">
+ View
+ </a>
+ <a href="{% url 'instructor_course_delete' course.course_id %}" class="btn btn-outline-danger btn-sm" style="flex: 1; text-align: center;" title="Delete Course" onclick="return confirm('Are you sure you want to delete course {{ course.title }}?');">Delete</a>
+ </div>
+ </div>
+ </div>
+ </div>
+ {% endfor %}
+ </div>
+ {% else %}
+ <div class="empty-state" style="margin: 1rem auto 0; max-width: 580px; padding: 3rem 2rem;">
+ <h3 style="font-size: 1.35rem; color: var(--slate-900); margin-bottom: 0.5rem;">No Courses Created Yet</h3>
+ <p style="color: var(--slate-500); max-width: 440px; margin: 0 auto 1.5rem; font-size: 0.95rem; line-height: 1.6;">
+ You haven't published any courses yet. Share your expertise and start teaching eager learners today!
+ </p>
+ <a href="{% url 'instructor_course_create' %}" class="btn btn-primary">
+ Create Your First Course
+ </a>
+ </div>
+ {% endif %}
+ </div>
 
-        {% if enrollments %}
-        <div style="margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--slate-100);">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.75rem;">
-                <div>
-                    <span class="section-tag" style="font-size: 0.78rem; margin-bottom: 0.2rem;">Learning</span>
-                    <h2 style="font-size: 1.35rem; margin-bottom: 0.25rem; color: var(--slate-900);">My Enrolled Courses</h2>
-                    <p style="color: var(--slate-500); font-size: 0.9rem; margin: 0;">
-                        Courses you are studying as a student.
-                    </p>
-                </div>
-                <span class="badge-category" style="background: var(--primary-light); color: var(--primary-dark); font-size: 0.8rem;">
-                    {{ total_enrolled }} {{ total_enrolled|pluralize:"Course,Courses" }} Enrolled
-                </span>
-            </div>
+ {% if enrollments %}
+ <div style="margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--slate-100);">
+ <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.75rem;">
+ <div>
+ <span class="section-tag" style="font-size: 0.78rem; margin-bottom: 0.2rem;">Learning</span>
+ <h2 style="font-size: 1.35rem; margin-bottom: 0.25rem; color: var(--slate-900);">My Enrolled Courses</h2>
+ <p style="color: var(--slate-500); font-size: 0.9rem; margin: 0;">
+ Courses you are studying as a student.
+ </p>
+ </div>
+ <span class="badge-category" style="background: var(--primary-light); color: var(--primary-dark); font-size: 0.8rem;">
+ {{ total_enrolled }} {{ total_enrolled|pluralize:"Course,Courses" }} Enrolled
+ </span>
+ </div>
 
-            <div class="course-grid">
-                {% for enrollment in enrollments %}
-                    <div class="course-card">
-                        <div class="course-card-top bg-{{ enrollment.course.category }}">
-                            <span class="badge-category">{{ enrollment.course.get_category_display }}</span>
-                            <span class="badge-status status-{{ enrollment.status }}">
-                                {% if enrollment.status == 'active' %}
-                                    ● Active
-                                {% elif enrollment.status == 'completed' %}
-                                    ✓ Completed
-                                {% else %}
-                                    {{ enrollment.get_status_display }}
-                                {% endif %}
-                            </span>
-                        </div>
+ <div class="course-grid">
+ {% for enrollment in enrollments %}
+ <div class="course-card">
+ <div class="course-card-top bg-{{ enrollment.course.category }}">
+ <span class="badge-category">{{ enrollment.course.get_category_display }}</span>
+ <span class="badge-status status-{{ enrollment.status }}">
+ {% if enrollment.status == 'active' %}
+ Active
+ {% elif enrollment.status == 'completed' %}
+ Completed
+ {% else %}
+ {{ enrollment.get_status_display }}
+ {% endif %}
+ </span>
+ </div>
 
-                        <div class="course-card-body">
-                            <h3 class="course-title">
-                                <a href="{% url 'course_detail' enrollment.course.course_id %}">
-                                    {{ enrollment.course.title }}
-                                </a>
-                            </h3>
+ <div class="course-card-body">
+ <h3 class="course-title">
+ <a href="{% url 'course_detail' enrollment.course.course_id %}">
+ {{ enrollment.course.title }}
+ </a>
+ </h3>
 
-                            <p class="course-description">
-                                {{ enrollment.course.description }}
-                            </p>
+ <p class="course-description">
+ {{ enrollment.course.description }}
+ </p>
 
-                            <div style="display: flex; flex-direction: column; gap: 0.6rem; padding: 0.85rem 0; margin-top: auto; border-top: 1px solid var(--slate-100); font-size: 0.86rem;">
-                                <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-                                    <div class="course-instructor">
-                                        <span>👨‍🏫</span>
-                                        <span>
-                                            {% if enrollment.course.instructor %}
-                                                {{ enrollment.course.instructor.first_name }} {{ enrollment.course.instructor.last_name }}
-                                            {% else %}
-                                                Staff Instructor
-                                            {% endif %}
-                                        </span>
-                                    </div>
-                                    <div style="color: var(--slate-600); display: flex; align-items: center; gap: 0.35rem; font-size: 0.84rem;">
-                                        <span>⏱️</span>
-                                        <span>{{ enrollment.course.duration }}</span>
-                                    </div>
-                                </div>
+ <div style="display: flex; flex-direction: column; gap: 0.6rem; padding: 0.85rem 0; margin-top: auto; border-top: 1px solid var(--slate-100); font-size: 0.86rem;">
+ <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+ <div class="course-instructor">
+ <span>
+ {% if enrollment.course.instructor %}
+ {{ enrollment.course.instructor.first_name }} {{ enrollment.course.instructor.last_name }}
+ {% else %}
+ Staff Instructor
+ {% endif %}
+ </span>
+ </div>
+ <div style="color: var(--slate-600); display: flex; align-items: center; gap: 0.35rem; font-size: 0.84rem;">
+ <span>{{ enrollment.course.duration }}</span>
+ </div>
+ </div>
 
-                                <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; color: var(--slate-500); font-size: 0.82rem; padding-top: 0.25rem;">
-                                    <div>
-                                        <span>📅 Enrolled:</span>
-                                        <strong style="color: var(--slate-700);">{{ enrollment.enrollment_date|date:"d M Y" }}</strong>
-                                    </div>
-                                    <div>
-                                        <span>Status:</span>
-                                        <strong style="text-transform: capitalize; color: {% if enrollment.status == 'active' %}#059669{% else %}#4f46e5{% endif %};">
-                                            {{ enrollment.get_status_display }}
-                                        </strong>
-                                    </div>
-                                </div>
-                            </div>
+ <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; color: var(--slate-500); font-size: 0.82rem; padding-top: 0.25rem;">
+ <div>
+ 
+ <strong style="color: var(--slate-700);">{{ enrollment.enrollment_date|date:"d M Y" }}</strong>
+ </div>
+ <div>
+ <span>Status:</span>
+ <strong style="text-transform: capitalize; color: {% if enrollment.status == 'active' %}#059669{% else %}#4f46e5{% endif %};">
+ {{ enrollment.get_status_display }}
+ </strong>
+ </div>
+ </div>
+ </div>
 
-                            <div class="course-card-footer" style="padding-top: 0.85rem; border-top: 1px solid var(--slate-100);">
-                                <a href="{% url 'course_detail' enrollment.course.course_id %}" class="btn btn-primary btn-block" style="text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
-                                    <span>Continue Learning</span>
-                                    <span>→</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                {% endfor %}
-            </div>
+ <div class="course-card-footer" style="padding-top: 0.85rem; border-top: 1px solid var(--slate-100);">
+ <a href="{% url 'course_detail' enrollment.course.course_id %}" class="btn btn-primary btn-block" style="text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+ <span>Continue Learning</span>
+ <span>→</span>
+ </a>
+ </div>
+ </div>
+ </div>
+ {% endfor %}
+ </div>
 
-            {% if student_recent_quiz_attempts %}
-                <div style="margin-top: 2rem; background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow-sm);">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
-                        <div>
-                            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--slate-900); margin: 0; display: flex; align-items: center; gap: 0.5rem;">
-                                <span>📝</span>
-                                <span>My Quiz Assessments & Scores</span>
-                            </h3>
-                            <p style="color: var(--slate-500); font-size: 0.85rem; margin: 0.2rem 0 0 0;">
-                                Track your assessment performance, review answers, and retake quizzes.
-                            </p>
-                        </div>
-                        <span class="badge" style="background: #e0e7ff; color: #4338ca; font-weight: 700; font-size: 0.8rem; padding: 0.35rem 0.75rem; border-radius: 9999px;">
-                            {{ student_recent_quiz_attempts|length }} Attempt{{ student_recent_quiz_attempts|length|pluralize }}
-                        </span>
-                    </div>
+ {% if student_recent_quiz_attempts %}
+ <div style="margin-top: 2rem; background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow-sm);">
+ <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+ <div>
+ <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--slate-900); margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+ <span>My Quiz Assessments & Scores</span>
+ </h3>
+ <p style="color: var(--slate-500); font-size: 0.85rem; margin: 0.2rem 0 0 0;">
+ Track your assessment performance, review answers, and retake quizzes.
+ </p>
+ </div>
+ <span class="badge" style="background: #e0e7ff; color: #4338ca; font-weight: 700; font-size: 0.8rem; padding: 0.35rem 0.75rem; border-radius: 9999px;">
+ {{ student_recent_quiz_attempts|length }} Attempt{{ student_recent_quiz_attempts|length|pluralize }}
+ </span>
+ </div>
 
-                    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-                        {% for att in student_recent_quiz_attempts %}
-                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 1.15rem; border: 1px solid #e2e8f0; border-radius: var(--radius-md); background: #f8fafc; flex-wrap: wrap; gap: 0.75rem;">
-                                <div>
-                                    <div style="font-weight: 700; color: var(--slate-900); font-size: 0.98rem; display: flex; align-items: center; gap: 0.4rem;">
-                                        <span>🎯</span>
-                                        <span>{{ att.quiz.title }}</span>
-                                    </div>
-                                    <div style="font-size: 0.82rem; color: var(--slate-500); margin-top: 0.15rem;">
-                                        Course: <strong>{{ att.quiz.course.title }}</strong> &bull; Completed {{ att.completed_at|date:"d M Y, H:i" }}
-                                    </div>
-                                </div>
-                                <div style="display: flex; align-items: center; gap: 0.75rem;">
-                                    <span style="font-weight: 800; font-size: 1.15rem; color: {% if att.passed %}#16a34a{% else %}#dc2626{% endif %};">
-                                        {{ att.percentage|floatformat:0 }}%
-                                    </span>
-                                    {% if att.passed %}
-                                        <span class="badge" style="background: #dcfce7; color: #15803d; font-size: 0.75rem; padding: 0.25rem 0.65rem; border-radius: 9999px;">✓ Passed</span>
-                                    {% else %}
-                                        <span class="badge" style="background: #fee2e2; color: #b91c1c; font-size: 0.75rem; padding: 0.25rem 0.65rem; border-radius: 9999px;">✗ Retake Needed</span>
-                                    {% endif %}
-                                    <a href="{% url 'quiz_result' att.attempt_id %}" class="btn btn-outline btn-sm" style="font-size: 0.8rem; padding: 0.3rem 0.75rem;">
-                                        Review Answers →
-                                    </a>
-                                </div>
-                            </div>
-                        {% endfor %}
-                    </div>
-                </div>
-            {% endif %}
-        </div>
-        {% endif %}
+ <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+ {% for att in student_recent_quiz_attempts %}
+ <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 1.15rem; border: 1px solid #e2e8f0; border-radius: var(--radius-md); background: #f8fafc; flex-wrap: wrap; gap: 0.75rem;">
+ <div>
+ <div style="font-weight: 700; color: var(--slate-900); font-size: 0.98rem; display: flex; align-items: center; gap: 0.4rem;">
+ <span>{{ att.quiz.title }}</span>
+ </div>
+ <div style="font-size: 0.82rem; color: var(--slate-500); margin-top: 0.15rem;">
+ Course: <strong>{{ att.quiz.course.title }}</strong> &bull; Completed {{ att.completed_at|date:"d M Y, H:i" }}
+ </div>
+ </div>
+ <div style="display: flex; align-items: center; gap: 0.75rem;">
+ <span style="font-weight: 800; font-size: 1.15rem; color: {% if att.passed %}#16a34a{% else %}#dc2626{% endif %};">
+ {{ att.percentage|floatformat:0 }}%
+ </span>
+ {% if att.passed %}
+ <span class="badge" style="background: #dcfce7; color: #15803d; font-size: 0.75rem; padding: 0.25rem 0.65rem; border-radius: 9999px;"> Passed</span>
+ {% else %}
+ <span class="badge" style="background: #fee2e2; color: #b91c1c; font-size: 0.75rem; padding: 0.25rem 0.65rem; border-radius: 9999px;"> Retake Needed</span>
+ {% endif %}
+ <a href="{% url 'quiz_result' att.attempt_id %}" class="btn btn-outline btn-sm" style="font-size: 0.8rem; padding: 0.3rem 0.75rem;">
+ Review Answers →
+ </a>
+ </div>
+ </div>
+ {% endfor %}
+ </div>
+ </div>
+ {% endif %}
+ </div>
+ {% endif %}
 
-        {% elif is_admin or user_role == 'admin' or profile.role == 'admin' %}
-        <div style="margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--slate-100);">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.75rem;">
-                <div>
-                    <span class="section-tag" style="font-size: 0.78rem; margin-bottom: 0.2rem; background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca;">Administrator Hub</span>
-                    <h2 style="font-size: 1.35rem; margin-bottom: 0.25rem; color: var(--slate-900);">Course Management & Platform Control</h2>
-                    <p style="color: var(--slate-500); font-size: 0.9rem; margin: 0;">
-                        As an administrator, you manage and supervise all courses, curricula, instructors, and enrollments across the entire academy.
-                    </p>
-                </div>
-                <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-                    <a href="{% url 'admin_courses' %}" class="btn btn-secondary btn-sm" style="display: flex; align-items: center; gap: 0.35rem;">
-                        <span>📚</span>
-                        <span>All Courses</span>
-                    </a>
-                </div>
-            </div>
+ {% elif is_admin or user_role == 'admin' or profile.role == 'admin' %}
+ <div style="margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--slate-100);">
+ <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.75rem;">
+ <div>
+ <span class="section-tag" style="font-size: 0.78rem; margin-bottom: 0.2rem; background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca;">Administrator Hub</span>
+ <h2 style="font-size: 1.35rem; margin-bottom: 0.25rem; color: var(--slate-900);">Course Management & Platform Control</h2>
+ <p style="color: var(--slate-500); font-size: 0.9rem; margin: 0;">
+ As an administrator, you manage and supervise all courses, curricula, instructors, and enrollments across the entire academy.
+ </p>
+ </div>
+ <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+ <a href="{% url 'admin_courses' %}" class="btn btn-secondary btn-sm" style="display: flex; align-items: center; gap: 0.35rem;">
+ <span>All Courses</span>
+ </a>
+ </div>
+ </div>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-bottom: 2rem;">
-                <div style="background: #f8fafc; border: 1px solid var(--slate-200); border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between;">
-                    <div>
-                        <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">📚</div>
-                        <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--slate-800); margin-bottom: 0.35rem;">Academy Course Catalog</h3>
-                        <p style="font-size: 0.85rem; color: var(--slate-600); line-height: 1.5; margin: 0 0 1rem 0;">
-                            View, edit, publish/unpublish, or delete courses. Manage curriculum sections, lessons, videos, and document notes.
-                        </p>
-                    </div>
-                    <a href="{% url 'admin_courses' %}" class="btn btn-secondary btn-sm" style="text-align: center; justify-content: center;">
-                        Manage Courses →
-                    </a>
-                </div>
+ <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-bottom: 2rem;">
+ <div style="background: #f8fafc; border: 1px solid var(--slate-200); border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between;">
+ <div>
+ 
+ <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--slate-800); margin-bottom: 0.35rem;">Academy Course Catalog</h3>
+ <p style="font-size: 0.85rem; color: var(--slate-600); line-height: 1.5; margin: 0 0 1rem 0;">
+ View, edit, publish/unpublish, or delete courses. Manage curriculum sections, lessons, videos, and document notes.
+ </p>
+ </div>
+ <a href="{% url 'admin_courses' %}" class="btn btn-secondary btn-sm" style="text-align: center; justify-content: center;">
+ Manage Courses →
+ </a>
+ </div>
 
-                <div style="background: #f8fafc; border: 1px solid var(--slate-200); border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between;">
-                    <div>
-                        <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">👥</div>
-                        <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--slate-800); margin-bottom: 0.35rem;">Student Enrollments</h3>
-                        <p style="font-size: 0.85rem; color: var(--slate-600); line-height: 1.5; margin: 0 0 1rem 0;">
-                            Track which students are enrolled in which courses, monitor completion statuses, and view enrollment timelines.
-                        </p>
-                    </div>
-                    <a href="{% url 'admin_enrollments' %}" class="btn btn-secondary btn-sm" style="text-align: center; justify-content: center;">
-                        View Enrollments →
-                    </a>
-                </div>
+ <div style="background: #f8fafc; border: 1px solid var(--slate-200); border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between;">
+ <div>
+ 
+ <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--slate-800); margin-bottom: 0.35rem;">Student Enrollments</h3>
+ <p style="font-size: 0.85rem; color: var(--slate-600); line-height: 1.5; margin: 0 0 1rem 0;">
+ Track which students are enrolled in which courses, monitor completion statuses, and view enrollment timelines.
+ </p>
+ </div>
+ <a href="{% url 'admin_enrollments' %}" class="btn btn-secondary btn-sm" style="text-align: center; justify-content: center;">
+ View Enrollments →
+ </a>
+ </div>
 
-                <div style="background: #f8fafc; border: 1px solid var(--slate-200); border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between;">
-                    <div>
-                        <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">👨‍🏫</div>
-                        <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--slate-800); margin-bottom: 0.35rem;">Instructor Directory</h3>
-                        <p style="font-size: 0.85rem; color: var(--slate-600); line-height: 1.5; margin: 0 0 1rem 0;">
-                            Manage faculty members, assign instructors to courses, and verify teaching credentials and profiles.
-                        </p>
-                    </div>
-                    <a href="{% url 'admin_instructors' %}" class="btn btn-secondary btn-sm" style="text-align: center; justify-content: center;">
-                        Manage Instructors →
-                    </a>
-                </div>
+ <div style="background: #f8fafc; border: 1px solid var(--slate-200); border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between;">
+ <div>
+ <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">‍</div>
+ <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--slate-800); margin-bottom: 0.35rem;">Instructor Directory</h3>
+ <p style="font-size: 0.85rem; color: var(--slate-600); line-height: 1.5; margin: 0 0 1rem 0;">
+ Manage faculty members, assign instructors to courses, and verify teaching credentials and profiles.
+ </p>
+ </div>
+ <a href="{% url 'admin_instructors' %}" class="btn btn-secondary btn-sm" style="text-align: center; justify-content: center;">
+ Manage Instructors →
+ </a>
+ </div>
 
-                <div style="background: #f8fafc; border: 1px solid var(--slate-200); border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between;">
-                    <div>
-                        <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">💳</div>
-                        <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--slate-800); margin-bottom: 0.35rem;">Payments & Revenue</h3>
-                        <p style="font-size: 0.85rem; color: var(--slate-600); line-height: 1.5; margin: 0 0 1rem 0;">
-                            Review successful student invoices, track platform revenue, and inspect financial transaction history.
-                        </p>
-                    </div>
-                    <a href="{% url 'admin_payments' %}" class="btn btn-secondary btn-sm" style="text-align: center; justify-content: center;">
-                        View Invoices →
-                    </a>
-                </div>
-            </div>
+ <div style="background: #f8fafc; border: 1px solid var(--slate-200); border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between;">
+ <div>
+ 
+ <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--slate-800); margin-bottom: 0.35rem;">Payments & Revenue</h3>
+ <p style="font-size: 0.85rem; color: var(--slate-600); line-height: 1.5; margin: 0 0 1rem 0;">
+ Review successful student invoices, track platform revenue, and inspect financial transaction history.
+ </p>
+ </div>
+ <a href="{% url 'admin_payments' %}" class="btn btn-secondary btn-sm" style="text-align: center; justify-content: center;">
+ View Invoices →
+ </a>
+ </div>
+ </div>
 
-            {% if enrollments %}
-                <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px dashed var(--slate-200);">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                        <h3 style="font-size: 1.15rem; color: var(--slate-800); margin: 0;">
-                            🎓 My Personal Enrolled Courses (Learner Preview)
-                        </h3>
-                        <span class="badge-category" style="background: var(--primary-light); color: var(--primary-dark); font-size: 0.8rem;">
-                            {{ total_enrolled }} {{ total_enrolled|pluralize:"Course,Courses" }} Enrolled
-                        </span>
-                    </div>
-                    <div class="course-grid">
-                        {% for enrollment in enrollments %}
-                            <div class="course-card">
-                                <div class="course-card-top bg-{{ enrollment.course.category }}">
-                                    <span class="badge-category">{{ enrollment.course.get_category_display }}</span>
-                                    <span class="badge-status status-{{ enrollment.status }}">
-                                        {{ enrollment.get_status_display }}
-                                    </span>
-                                </div>
-                                <div class="course-card-body">
-                                    <h3 class="course-title">
-                                        <a href="{% url 'course_detail' enrollment.course.course_id %}">
-                                            {{ enrollment.course.title }}
-                                        </a>
-                                    </h3>
-                                    <p class="course-description">{{ enrollment.course.description }}</p>
-                                    <div class="course-card-footer" style="padding-top: 0.85rem; border-top: 1px solid var(--slate-100); margin-top: auto;">
-                                        <a href="{% url 'course_detail' enrollment.course.course_id %}" class="btn btn-primary btn-block" style="text-align: center; text-decoration: none;">
-                                            <span>Continue Learning →</span>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        {% endfor %}
-                    </div>
-                </div>
-            {% else %}
-                <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 1.25rem 1.5rem; display: flex; align-items: flex-start; gap: 1rem;">
-                    <div style="font-size: 1.5rem; line-height: 1;">💡</div>
-                    <div>
-                        <strong style="color: #1e40af; font-size: 0.95rem; display: block; margin-bottom: 0.25rem;">
-                            How Courses Work on the Admin Side
-                        </strong>
-                        <p style="color: #1e3a8a; font-size: 0.88rem; line-height: 1.5; margin: 0;">
-                            As an <strong>Administrator</strong>, you oversee courses across the entire academy via the <strong>Course Catalog</strong> instead of personal enrollment. If you want to preview lesson content or test the student learning experience, you can explore the course catalog and enroll at any time.
-                        </p>
-                    </div>
-                </div>
-            {% endif %}
-        </div>
+ {% if enrollments %}
+ <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px dashed var(--slate-200);">
+ <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+ <h3 style="font-size: 1.15rem; color: var(--slate-800); margin: 0;">
+ My Personal Enrolled Courses (Learner Preview)
+ </h3>
+ <span class="badge-category" style="background: var(--primary-light); color: var(--primary-dark); font-size: 0.8rem;">
+ {{ total_enrolled }} {{ total_enrolled|pluralize:"Course,Courses" }} Enrolled
+ </span>
+ </div>
+ <div class="course-grid">
+ {% for enrollment in enrollments %}
+ <div class="course-card">
+ <div class="course-card-top bg-{{ enrollment.course.category }}">
+ <span class="badge-category">{{ enrollment.course.get_category_display }}</span>
+ <span class="badge-status status-{{ enrollment.status }}">
+ {{ enrollment.get_status_display }}
+ </span>
+ </div>
+ <div class="course-card-body">
+ <h3 class="course-title">
+ <a href="{% url 'course_detail' enrollment.course.course_id %}">
+ {{ enrollment.course.title }}
+ </a>
+ </h3>
+ <p class="course-description">{{ enrollment.course.description }}</p>
+ <div class="course-card-footer" style="padding-top: 0.85rem; border-top: 1px solid var(--slate-100); margin-top: auto;">
+ <a href="{% url 'course_detail' enrollment.course.course_id %}" class="btn btn-primary btn-block" style="text-align: center; text-decoration: none;">
+ <span>Continue Learning →</span>
+ </a>
+ </div>
+ </div>
+ </div>
+ {% endfor %}
+ </div>
+ </div>
+ {% else %}
+ <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 1.25rem 1.5rem; display: flex; align-items: flex-start; gap: 1rem;">
+ 
+ <div>
+ <strong style="color: #1e40af; font-size: 0.95rem; display: block; margin-bottom: 0.25rem;">
+ How Courses Work on the Admin Side
+ </strong>
+ <p style="color: #1e3a8a; font-size: 0.88rem; line-height: 1.5; margin: 0;">
+ As an <strong>Administrator</strong>, you oversee courses across the entire academy via the <strong>Course Catalog</strong> instead of personal enrollment. If you want to preview lesson content or test the student learning experience, you can explore the course catalog and enroll at any time.
+ </p>
+ </div>
+ </div>
+ {% endif %}
+ </div>
 
-        {% else %}
-        <div id="student-dashboard-tabs" style="margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--slate-100);">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.75rem; flex-wrap: wrap; gap: 1rem; border-bottom: 2px solid var(--slate-200); padding-bottom: 0.75rem;">
-                <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
-                    <button type="button" class="dashboard-tab-btn {% if active_tab == 'courses' %}active{% endif %}" id="tab-btn-courses" onclick="switchDashboardTab(event, 'courses')">
-                        <span>📚 My Enrolled Courses</span>
-                        <span class="tab-badge">{{ total_enrolled }}</span>
-                    </button>
-                    <button type="button" class="dashboard-tab-btn {% if active_tab == 'messages' %}active{% endif %}" id="tab-btn-messages" onclick="switchDashboardTab(event, 'messages')">
-                        <span>💬 Sent Inquiries & Messages</span>
-                        <span class="tab-badge">{{ sent_messages_count }}</span>
-                        {% if replied_messages_count > 0 %}
-                            <span class="tab-subbadge" title="{{ replied_messages_count }} replied inquiry">{{ replied_messages_count }} Replied</span>
-                        {% endif %}
-                    </button>
-                </div>
-            </div>
+ {% else %}
+ <div id="student-dashboard-tabs" style="margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--slate-100);">
+ <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.75rem; flex-wrap: wrap; gap: 1rem; border-bottom: 2px solid var(--slate-200); padding-bottom: 0.75rem;">
+ <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+ <button type="button" class="dashboard-tab-btn {% if active_tab == 'courses' %}active{% endif %}" id="tab-btn-courses" onclick="switchDashboardTab(event, 'courses')">
+ <span>My Enrolled Courses</span>
+ <span class="tab-badge">{{ total_enrolled }}</span>
+ </button>
+ <button type="button" class="dashboard-tab-btn {% if active_tab == 'messages' %}active{% endif %}" id="tab-btn-messages" onclick="switchDashboardTab(event, 'messages')">
+ <span>Sent Inquiries & Messages</span>
+ <span class="tab-badge">{{ sent_messages_count }}</span>
+ {% if replied_messages_count > 0 %}
+ <span class="tab-subbadge" title="{{ replied_messages_count }} replied inquiry">{{ replied_messages_count }} Replied</span>
+ {% endif %}
+ </button>
+ </div>
+ </div>
 
-            <div id="tab-content-courses" class="dashboard-tab-content {% if active_tab == 'courses' %}active{% endif %}" style="display: {% if active_tab == 'courses' %}block{% else %}none{% endif %};">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.75rem;">
-                    <div>
-                        <h2 style="font-size: 1.35rem; margin-bottom: 0.25rem; color: var(--slate-900);">My Enrolled Courses</h2>
-                        <p style="color: var(--slate-500); font-size: 0.9rem; margin: 0;">
-                            Access syllabus, video lessons, and learning materials for all your enrolled courses.
-                        </p>
-                    </div>
-                    {% if enrollments %}
-                        <span class="badge-category" style="background: var(--primary-light); color: var(--primary-dark); font-size: 0.8rem;">
-                            {{ total_enrolled }} {{ total_enrolled|pluralize:"Course,Courses" }} Enrolled
-                        </span>
-                    {% endif %}
-                </div>
+ <div id="tab-content-courses" class="dashboard-tab-content {% if active_tab == 'courses' %}active{% endif %}" style="display: {% if active_tab == 'courses' %}block{% else %}none{% endif %};">
+ <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.75rem;">
+ <div>
+ <h2 style="font-size: 1.35rem; margin-bottom: 0.25rem; color: var(--slate-900);">My Enrolled Courses</h2>
+ <p style="color: var(--slate-500); font-size: 0.9rem; margin: 0;">
+ Access syllabus, video lessons, and learning materials for all your enrolled courses.
+ </p>
+ </div>
+ {% if enrollments %}
+ <span class="badge-category" style="background: var(--primary-light); color: var(--primary-dark); font-size: 0.8rem;">
+ {{ total_enrolled }} {{ total_enrolled|pluralize:"Course,Courses" }} Enrolled
+ </span>
+ {% endif %}
+ </div>
 
-                {% if enrollments %}
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-bottom: 2rem;">
-                        <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.25rem;">
-                            <div style="font-size: 0.95rem; font-weight: 700; color: var(--slate-900); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.4rem;">
-                                <span>🎯</span> Learning Progress Ratio
-                            </div>
-                            <div style="position: relative; height: 190px; width: 100%;">
-                                <canvas id="studentProgressChart"></canvas>
-                            </div>
-                        </div>
+ {% if enrollments %}
+ <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-bottom: 2rem;">
+ <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.25rem;">
+ <div style="font-size: 0.95rem; font-weight: 700; color: var(--slate-900); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.4rem;">
+ Learning Progress Ratio
+ </div>
+ <div style="position: relative; height: 190px; width: 100%;">
+ <canvas id="studentProgressChart"></canvas>
+ </div>
+ </div>
 
-                        <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.25rem;">
-                            <div style="font-size: 0.95rem; font-weight: 700; color: var(--slate-900); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.4rem;">
-                                <span>📚</span> Studies by Discipline
-                            </div>
-                            <div style="position: relative; height: 190px; width: 100%;">
-                                <canvas id="studentCategoryChart"></canvas>
-                            </div>
-                        </div>
-                    </div>
+ <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.25rem;">
+ <div style="font-size: 0.95rem; font-weight: 700; color: var(--slate-900); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.4rem;">
+ Studies by Discipline
+ </div>
+ <div style="position: relative; height: 190px; width: 100%;">
+ <canvas id="studentCategoryChart"></canvas>
+ </div>
+ </div>
+ </div>
 
-                    <div class="course-grid">
-                        {% for enrollment in enrollments %}
-                            <div class="course-card">
-                                <div class="course-card-top bg-{{ enrollment.course.category }}">
-                                    <span class="badge-category">{{ enrollment.course.get_category_display }}</span>
-                                    <span class="badge-status status-{{ enrollment.status }}">
-                                        {% if enrollment.status == 'active' %}
-                                            ● Active
-                                        {% elif enrollment.status == 'completed' %}
-                                            ✓ Completed
-                                        {% else %}
-                                            {{ enrollment.get_status_display }}
-                                        {% endif %}
-                                    </span>
-                                </div>
+ <div class="course-grid">
+ {% for enrollment in enrollments %}
+ <div class="course-card">
+ <div class="course-card-top bg-{{ enrollment.course.category }}">
+ <span class="badge-category">{{ enrollment.course.get_category_display }}</span>
+ <span class="badge-status status-{{ enrollment.status }}">
+ {% if enrollment.status == 'active' %}
+ Active
+ {% elif enrollment.status == 'completed' %}
+ Completed
+ {% else %}
+ {{ enrollment.get_status_display }}
+ {% endif %}
+ </span>
+ </div>
 
-                                <div class="course-card-body">
-                                    <h3 class="course-title">
-                                        <a href="{% url 'course_detail' enrollment.course.course_id %}">
-                                            {{ enrollment.course.title }}
-                                        </a>
-                                    </h3>
+ <div class="course-card-body">
+ <h3 class="course-title">
+ <a href="{% url 'course_detail' enrollment.course.course_id %}">
+ {{ enrollment.course.title }}
+ </a>
+ </h3>
 
-                                    <p class="course-description">
-                                        {{ enrollment.course.description }}
-                                    </p>
+ <p class="course-description">
+ {{ enrollment.course.description }}
+ </p>
 
-                                    <div style="display: flex; flex-direction: column; gap: 0.6rem; padding: 0.85rem 0; margin-top: auto; border-top: 1px solid var(--slate-100); font-size: 0.86rem;">
-                                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-                                            <div class="course-instructor">
-                                                <span>👨‍🏫</span>
-                                                <span>
-                                                    {% if enrollment.course.instructor %}
-                                                        {{ enrollment.course.instructor.first_name }} {{ enrollment.course.instructor.last_name }}
-                                                    {% else %}
-                                                        Staff Instructor
-                                                    {% endif %}
-                                                </span>
-                                            </div>
-                                            <div style="color: var(--slate-600); display: flex; align-items: center; gap: 0.35rem; font-size: 0.84rem;">
-                                                <span>⏱️</span>
-                                                <span>{{ enrollment.course.duration }}</span>
-                                            </div>
-                                        </div>
+ <div style="display: flex; flex-direction: column; gap: 0.6rem; padding: 0.85rem 0; margin-top: auto; border-top: 1px solid var(--slate-100); font-size: 0.86rem;">
+ <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+ <div class="course-instructor">
+ <span>
+ {% if enrollment.course.instructor %}
+ {{ enrollment.course.instructor.first_name }} {{ enrollment.course.instructor.last_name }}
+ {% else %}
+ Staff Instructor
+ {% endif %}
+ </span>
+ </div>
+ <div style="color: var(--slate-600); display: flex; align-items: center; gap: 0.35rem; font-size: 0.84rem;">
+ <span>{{ enrollment.course.duration }}</span>
+ </div>
+ </div>
 
-                                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; color: var(--slate-500); font-size: 0.82rem; padding-top: 0.25rem;">
-                                            <div>
-                                                <span>📅 Enrolled:</span>
-                                                <strong style="color: var(--slate-700);">{{ enrollment.enrollment_date|date:"d M Y" }}</strong>
-                                            </div>
-                                            <div>
-                                                <span>Status:</span>
-                                                <strong style="text-transform: capitalize; color: {% if enrollment.status == 'active' %}#059669{% else %}#4f46e5{% endif %};">
-                                                    {{ enrollment.get_status_display }}
-                                                </strong>
-                                            </div>
-                                        </div>
-                                    </div>
+ <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; color: var(--slate-500); font-size: 0.82rem; padding-top: 0.25rem;">
+ <div>
+ <strong style="color: var(--slate-700);">{{ enrollment.enrollment_date|date:"d M Y" }}</strong>
+ </div>
+ <div>
+ <span>Status:</span>
+ <strong style="text-transform: capitalize; color: {% if enrollment.status == 'active' %}#059669{% else %}#4f46e5{% endif %};">
+ {{ enrollment.get_status_display }}
+ </strong>
+ </div>
+ </div>
+ </div>
 
-                                    <div class="course-card-footer" style="padding-top: 0.85rem; border-top: 1px solid var(--slate-100); display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                                        <a href="{% url 'course_detail' enrollment.course.course_id %}" class="btn btn-primary" style="flex: 1 1 140px; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.35rem; font-size: 0.88rem;">
-                                            <span>Continue Learning</span>
-                                            <span>→</span>
-                                        </a>
-                                        {% if enrollment.status == 'completed' %}
-                                            <a href="{% url 'course_completion' enrollment.course.course_id %}" class="btn btn-success" style="background: linear-gradient(135deg, #10b981, #059669); border: none; font-weight: 700; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.35rem; font-size: 0.88rem; padding: 0.5rem 0.85rem; color: white;">
-                                                <span>🏆 Certificate</span>
-                                            </a>
-                                        {% endif %}
-                                    </div>
+ <div class="course-card-footer" style="padding-top: 0.85rem; border-top: 1px solid var(--slate-100); display: flex; gap: 0.5rem; flex-wrap: wrap;">
+ <a href="{% url 'course_detail' enrollment.course.course_id %}" class="btn btn-primary" style="flex: 1 1 140px; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.35rem; font-size: 0.88rem;">
+ <span>Continue Learning</span>
+ <span>→</span>
+ </a>
+ {% if enrollment.status == 'completed' %}
+ <a href="{% url 'course_completion' enrollment.course.course_id %}" class="btn btn-success" style="background: linear-gradient(135deg, #10b981, #059669); border: none; font-weight: 700; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.35rem; font-size: 0.88rem; padding: 0.5rem 0.85rem; color: white;">
+ <span>Certificate</span>
+ </a>
+ {% endif %}
+ </div>
 
-                                    <!-- Course Feedback Form -->
-                                    <div style="margin-top: 1rem; padding: 1rem; background: #f8fafc; border: 1px solid var(--slate-200); border-radius: 10px;">
-                                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
-                                            <h4 style="font-size: 1rem; margin: 0; color: var(--slate-900);">
-                                                {% if enrollment.feedback %}
-                                                    ⭐ Your Feedback ({{ enrollment.feedback.rating }}/5)
-                                                {% else %}
-                                                    ⭐ Share Your Feedback
-                                                {% endif %}
-                                            </h4>
-                                            {% if enrollment.feedback %}
-                                                <span style="font-size: 0.78rem; color: #16a34a; font-weight: 600; background: #dcfce7; padding: 0.2rem 0.55rem; border-radius: 6px;">Submitted</span>
-                                            {% endif %}
-                                        </div>
+ <div style="margin-top: 1rem; padding: 1rem; background: #f8fafc; border: 1px solid var(--slate-200); border-radius: 10px;">
+ <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+ <h4 style="font-size: 1rem; margin: 0; color: var(--slate-900);">
+ {% if enrollment.feedback %}
+ Your Feedback ({{ enrollment.feedback.rating }}/5)
+ {% else %}
+ Share Your Feedback
+ {% endif %}
+ </h4>
+ {% if enrollment.feedback %}
+ <span style="font-size: 0.78rem; color: #16a34a; font-weight: 600; background: #dcfce7; padding: 0.2rem 0.55rem; border-radius: 6px;">Submitted</span>
+ {% endif %}
+ </div>
 
-                                        {% if enrollment.feedback and enrollment.feedback.reply_text %}
-                                            <div style="margin-bottom: 0.85rem; padding: 0.75rem 0.85rem; background: #f0fdf4; border-radius: 8px; border: 1px solid #dcfce7; border-left: 3.5px solid #10b981;">
-                                                <div style="font-weight: 700; font-size: 0.8rem; color: #065f46; margin-bottom: 0.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.35rem;">
-                                                    <span style="display: flex; align-items: center; gap: 0.35rem;">
-                                                        <span>💬</span> Faculty Response:
-                                                    </span>
-                                                    {% if enrollment.feedback.replied_at %}
-                                                        <span style="font-weight: 400; font-size: 0.72rem; color: #059669;">
-                                                            {{ enrollment.feedback.replied_at|date:"d M Y" }}
-                                                        </span>
-                                                    {% endif %}
-                                                </div>
-                                                <p style="margin: 0; font-size: 0.85rem; color: #064e3b; line-height: 1.45;">
-                                                    "{{ enrollment.feedback.reply_text }}"
-                                                </p>
-                                            </div>
-                                        {% endif %}
+ {% if enrollment.feedback and enrollment.feedback.reply_text %}
+ <div style="margin-bottom: 0.85rem; padding: 0.75rem 0.85rem; background: #f0fdf4; border-radius: 8px; border: 1px solid #dcfce7; border-left: 3.5px solid #10b981;">
+ <div style="font-weight: 700; font-size: 0.8rem; color: #065f46; margin-bottom: 0.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.35rem;">
+ <span style="display: flex; align-items: center; gap: 0.35rem;">
+ Faculty Response:
+ </span>
+ {% if enrollment.feedback.replied_at %}
+ <span style="font-weight: 400; font-size: 0.72rem; color: #059669;">
+ {{ enrollment.feedback.replied_at|date:"d M Y" }}
+ </span>
+ {% endif %}
+ </div>
+ <p style="margin: 0; font-size: 0.85rem; color: #064e3b; line-height: 1.45;">
+ "{{ enrollment.feedback.reply_text }}"
+ </p>
+ </div>
+ {% endif %}
 
-                                        <form method="POST" action="{% url 'submit_feedback' enrollment.course.course_id %}">
-                                            {% csrf_token %}
-                                            <label for="rating-{{ enrollment.course.course_id }}" style="display: block; margin-bottom: 0.4rem; font-size: 0.88rem; font-weight: 600;">Your Rating</label>
-                                            <select name="rating" id="rating-{{ enrollment.course.course_id }}" required style="width: 100%; padding: 0.7rem; border: 1px solid #cbd5e1; border-radius: 7px; margin-bottom: 0.8rem; background: #fff;">
-                                                <option value="">Select Rating</option>
-                                                <option value="1" {% if enrollment.feedback and enrollment.feedback.rating == 1 %}selected{% endif %}>⭐ 1 - Poor</option>
-                                                <option value="2" {% if enrollment.feedback and enrollment.feedback.rating == 2 %}selected{% endif %}>⭐⭐ 2 - Fair</option>
-                                                <option value="3" {% if enrollment.feedback and enrollment.feedback.rating == 3 %}selected{% endif %}>⭐⭐⭐ 3 - Good</option>
-                                                <option value="4" {% if enrollment.feedback and enrollment.feedback.rating == 4 %}selected{% endif %}>⭐⭐⭐⭐ 4 - Very Good</option>
-                                                <option value="5" {% if enrollment.feedback and enrollment.feedback.rating == 5 %}selected{% endif %}>⭐⭐⭐⭐⭐ 5 - Excellent</option>
-                                            </select>
-                                            <label for="comment-{{ enrollment.course.course_id }}" style="display: block; margin-bottom: 0.4rem; font-size: 0.88rem; font-weight: 600;">Your Comment</label>
-                                            <textarea name="comment" id="comment-{{ enrollment.course.course_id }}" rows="3" maxlength="2000" placeholder="Write your feedback about this course..." style="width: 100%; box-sizing: border-box; padding: 0.7rem; border: 1px solid #cbd5e1; border-radius: 7px; resize: vertical;">{{ enrollment.feedback.comment|default:"" }}</textarea>
-                                            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.75rem;">
-                                                {% if enrollment.feedback %}Update Feedback{% else %}Submit Feedback{% endif %}
-                                            </button>
-                                        </form>
-                                    </div>
-                                </div>
-                            </div>
-                        {% endfor %}
-                    </div>
-                {% else %}
-                    <div class="empty-state" style="margin: 1rem auto 0; max-width: 580px; padding: 3rem 2rem;">
-                        <div class="empty-state-icon">🎓</div>
-                        <h3 style="font-size: 1.35rem; color: var(--slate-900); margin-bottom: 0.5rem;">No Enrolled Courses Yet</h3>
-                        <p style="color: var(--slate-500); max-width: 440px; margin: 0 auto 1.5rem; font-size: 0.95rem; line-height: 1.6;">
-                            You have not enrolled in any courses yet. Browse our curated catalog of industry-focused courses and start learning today!
-                        </p>
-                        <a href="{% url 'course_list' %}" class="btn btn-primary">
-                            Explore Course Catalog
-                        </a>
-                    </div>
-                {% endif %}
-            </div>
+ <form method="POST" action="{% url 'submit_feedback' enrollment.course.course_id %}">
+ {% csrf_token %}
+ <label for="rating-{{ enrollment.course.course_id }}" style="display: block; margin-bottom: 0.4rem; font-size: 0.88rem; font-weight: 600;">Your Rating</label>
+ <select name="rating" id="rating-{{ enrollment.course.course_id }}" required style="width: 100%; padding: 0.7rem; border: 1px solid #cbd5e1; border-radius: 7px; margin-bottom: 0.8rem; background: #fff;">
+ <option value="">Select Rating</option>
+ <option value="1" {% if enrollment.feedback and enrollment.feedback.rating == 1 %}selected{% endif %}> 1 - Poor</option>
+ <option value="2" {% if enrollment.feedback and enrollment.feedback.rating == 2 %}selected{% endif %}>2.0 2 - Fair</option>
+ <option value="3" {% if enrollment.feedback and enrollment.feedback.rating == 3 %}selected{% endif %}>3.0 3 - Good</option>
+ <option value="4" {% if enrollment.feedback and enrollment.feedback.rating == 4 %}selected{% endif %}>4.0 4 - Very Good</option>
+ <option value="5" {% if enrollment.feedback and enrollment.feedback.rating == 5 %}selected{% endif %}>5.0 5 - Excellent</option>
+ </select>
+ <label for="comment-{{ enrollment.course.course_id }}" style="display: block; margin-bottom: 0.4rem; font-size: 0.88rem; font-weight: 600;">Your Comment</label>
+ <textarea name="comment" id="comment-{{ enrollment.course.course_id }}" rows="3" maxlength="2000" placeholder="Write your feedback about this course..." style="width: 100%; box-sizing: border-box; padding: 0.7rem; border: 1px solid #cbd5e1; border-radius: 7px; resize: vertical;">{{ enrollment.feedback.comment|default:"" }}</textarea>
+ <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.75rem;">
+ {% if enrollment.feedback %}Update Feedback{% else %}Submit Feedback{% endif %}
+ </button>
+ </form>
+ </div>
+ </div>
+ </div>
+ {% endfor %}
+ </div>
+ {% else %}
+ <div class="empty-state" style="margin: 1rem auto 0; max-width: 580px; padding: 3rem 2rem;">
+ <h3 style="font-size: 1.35rem; color: var(--slate-900); margin-bottom: 0.5rem;">No Enrolled Courses Yet</h3>
+ <p style="color: var(--slate-500); max-width: 440px; margin: 0 auto 1.5rem; font-size: 0.95rem; line-height: 1.6;">
+ You have not enrolled in any courses yet. Browse our curated catalog of industry-focused courses and start learning today!
+ </p>
+ <a href="{% url 'course_list' %}" class="btn btn-primary">
+ Explore Course Catalog
+ </a>
+ </div>
+ {% endif %}
+ </div>
 
-            <div id="tab-content-messages" class="dashboard-tab-content {% if active_tab == 'messages' %}active{% endif %}" style="display: {% if active_tab == 'messages' %}block{% else %}none{% endif %};">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.75rem;">
-                    <div>
-                        <h2 style="font-size: 1.35rem; margin-bottom: 0.25rem; color: var(--slate-900);">My Sent Inquiries</h2>
-                        <p style="color: var(--slate-500); font-size: 0.9rem; margin: 0;">
-                            Track questions and inquiries you have sent to instructors, along with their responses.
-                        </p>
-                    </div>
-                    {% if sent_messages %}
-                        <div style="display: flex; align-items: center; gap: 0.5rem;">
-                            <span class="badge-category" style="background: var(--slate-100); color: var(--slate-700); font-size: 0.8rem;">
-                                {{ sent_messages_count }} {{ sent_messages_count|pluralize:"Message,Messages" }}
-                            </span>
-                            {% if replied_messages_count > 0 %}
-                                <span class="tab-subbadge" style="font-size: 0.8rem; padding: 0.25rem 0.65rem;">
-                                    ✓ {{ replied_messages_count }} Replied
-                                </span>
-                            {% endif %}
-                        </div>
-                    {% endif %}
-                </div>
+ <div id="tab-content-messages" class="dashboard-tab-content {% if active_tab == 'messages' %}active{% endif %}" style="display: {% if active_tab == 'messages' %}block{% else %}none{% endif %};">
+ <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.75rem;">
+ <div>
+ <h2 style="font-size: 1.35rem; margin-bottom: 0.25rem; color: var(--slate-900);">My Sent Inquiries</h2>
+ <p style="color: var(--slate-500); font-size: 0.9rem; margin: 0;">
+ Track questions and inquiries you have sent to instructors, along with their responses.
+ </p>
+ </div>
+ {% if sent_messages %}
+ <div style="display: flex; align-items: center; gap: 0.5rem;">
+ <span class="badge-category" style="background: var(--slate-100); color: var(--slate-700); font-size: 0.8rem;">
+ {{ sent_messages_count }} {{ sent_messages_count|pluralize:"Message,Messages" }}
+ </span>
+ {% if replied_messages_count > 0 %}
+ <span class="tab-subbadge" style="font-size: 0.8rem; padding: 0.25rem 0.65rem;">
+ {{ replied_messages_count }} Replied
+ </span>
+ {% endif %}
+ </div>
+ {% endif %}
+ </div>
 
-                {% if sent_messages %}
-                    <div style="display: flex; flex-direction: column; gap: 1.25rem;">
-                        {% for msg in sent_messages %}
-                            <div style="background: #ffffff; border: 1px solid var(--slate-200); border-radius: 12px; padding: 1.35rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04); transition: border-color 0.2s ease;">
-                                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; padding-bottom: 0.85rem; border-bottom: 1px solid var(--slate-100);">
-                                    <div style="display: flex; flex-direction: column; gap: 0.25rem;">
-                                        <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-                                            <span style="font-weight: 700; color: var(--slate-900); font-size: 0.98rem; display: flex; align-items: center; gap: 0.35rem;">
-                                                <span>👨‍🏫</span> To: {{ msg.instructor.full_name }}
-                                            </span>
-                                            {% if msg.course %}
-                                                <span class="badge-category" style="font-size: 0.75rem; padding: 0.15rem 0.55rem; background: #e0e7ff; color: #3730a3;">
-                                                    📚 {{ msg.course.title }}
-                                                </span>
-                                            {% else %}
-                                                <span class="badge-category" style="font-size: 0.75rem; padding: 0.15rem 0.55rem; background: var(--slate-100); color: var(--slate-600);">
-                                                    General Inquiry
-                                                </span>
-                                            {% endif %}
-                                        </div>
-                                        <div style="color: var(--slate-500); font-size: 0.82rem; display: flex; align-items: center; gap: 0.35rem;">
-                                            <span>📅 Sent on:</span>
-                                            <strong>{{ msg.created_at|date:"d M Y, h:i A" }}</strong>
-                                        </div>
-                                    </div>
+ {% if sent_messages %}
+ <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+ {% for msg in sent_messages %}
+ <div style="background: #ffffff; border: 1px solid var(--slate-200); border-radius: 12px; padding: 1.35rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04); transition: border-color 0.2s ease;">
+ <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; padding-bottom: 0.85rem; border-bottom: 1px solid var(--slate-100);">
+ <div style="display: flex; flex-direction: column; gap: 0.25rem;">
+ <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+ <span style="font-weight: 700; color: var(--slate-900); font-size: 0.98rem; display: flex; align-items: center; gap: 0.35rem;">
+ To: {{ msg.instructor.full_name }}
+ </span>
+ {% if msg.course %}
+ <span class="badge-category" style="font-size: 0.75rem; padding: 0.15rem 0.55rem; background: #e0e7ff; color: #3730a3;">
+ {{ msg.course.title }}
+ </span>
+ {% else %}
+ <span class="badge-category" style="font-size: 0.75rem; padding: 0.15rem 0.55rem; background: var(--slate-100); color: var(--slate-600);">
+ General Inquiry
+ </span>
+ {% endif %}
+ </div>
+ <div style="color: var(--slate-500); font-size: 0.82rem; display: flex; align-items: center; gap: 0.35rem;">
+ <span>Sent on:</span>
+ <strong>{{ msg.created_at|date:"d M Y, h:i A" }}</strong>
+ </div>
+ </div>
 
-                                    <div>
-                                        {% if msg.reply_text %}
-                                            <span style="background: #dcfce7; color: #166534; font-weight: 700; padding: 0.3rem 0.75rem; border-radius: 9999px; font-size: 0.8rem; display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid #86efac;">
-                                                <span>✓</span> Replied
-                                            </span>
-                                        {% elif msg.is_read %}
-                                            <span style="background: #e0f2fe; color: #0369a1; font-weight: 700; padding: 0.3rem 0.75rem; border-radius: 9999px; font-size: 0.8rem; display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid #bae6fd;">
-                                                <span>👁️</span> Read by Instructor
-                                            </span>
-                                        {% else %}
-                                            <span style="background: #fef3c7; color: #92400e; font-weight: 700; padding: 0.3rem 0.75rem; border-radius: 9999px; font-size: 0.8rem; display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid #fde68a;">
-                                                <span>⏳</span> Delivered (Unread)
-                                            </span>
-                                        {% endif %}
-                                    </div>
-                                </div>
+ <div>
+ {% if msg.reply_text %}
+ <span style="background: #dcfce7; color: #166534; font-weight: 700; padding: 0.3rem 0.75rem; border-radius: 9999px; font-size: 0.8rem; display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid #86efac;">
+ Replied
+ </span>
+ {% elif msg.is_read %}
+ <span style="background: #e0f2fe; color: #0369a1; font-weight: 700; padding: 0.3rem 0.75rem; border-radius: 9999px; font-size: 0.8rem; display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid #bae6fd;">
+ Read by Instructor
+ </span>
+ {% else %}
+ <span style="background: #fef3c7; color: #92400e; font-weight: 700; padding: 0.3rem 0.75rem; border-radius: 9999px; font-size: 0.8rem; display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid #fde68a;">
+ Delivered (Unread)
+ </span>
+ {% endif %}
+ </div>
+ </div>
 
-                                <div style="margin-top: 0.85rem;">
-                                    <h4 style="font-size: 1.05rem; font-weight: 700; color: var(--slate-800); margin: 0 0 0.45rem 0;">
-                                        {{ msg.subject }}
-                                    </h4>
-                                    <div style="background: #f8fafc; border: 1px solid var(--slate-200); border-radius: 8px; padding: 0.85rem 1rem; color: var(--slate-700); font-size: 0.9rem; line-height: 1.55; white-space: pre-line;">
-                                        {{ msg.message }}
-                                    </div>
-                                </div>
+ <div style="margin-top: 0.85rem;">
+ <h4 style="font-size: 1.05rem; font-weight: 700; color: var(--slate-800); margin: 0 0 0.45rem 0;">
+ {{ msg.subject }}
+ </h4>
+ <div style="background: #f8fafc; border: 1px solid var(--slate-200); border-radius: 8px; padding: 0.85rem 1rem; color: var(--slate-700); font-size: 0.9rem; line-height: 1.55; white-space: pre-line;">
+ {{ msg.message }}
+ </div>
+ </div>
 
-                                {% if msg.reply_text %}
-                                    <div style="margin-top: 1rem; background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #16a34a; border-radius: 8px; padding: 1rem 1.15rem;">
-                                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
-                                            <div style="font-weight: 700; color: #166534; font-size: 0.92rem; display: flex; align-items: center; gap: 0.4rem;">
-                                                <span>👨‍🏫</span>
-                                                <span>Instructor Response:</span>
-                                            </div>
-                                            {% if msg.replied_at %}
-                                                <div style="color: #15803d; font-size: 0.8rem;">
-                                                    <span>🕒 {{ msg.replied_at|date:"d M Y, h:i A" }}</span>
-                                                </div>
-                                            {% endif %}
-                                        </div>
-                                        <div style="color: #14532d; font-size: 0.92rem; line-height: 1.6; white-space: pre-line;">
-                                            {{ msg.reply_text }}
-                                        </div>
-                                    </div>
-                                {% elif msg.is_read %}
-                                    <div style="margin-top: 0.85rem; padding: 0.65rem 0.85rem; background: #f0f9ff; border: 1px dashed #bae6fd; border-radius: 6px; color: #0369a1; font-size: 0.84rem; display: flex; align-items: center; gap: 0.4rem;">
-                                        <span>👁️</span>
-                                        <span>Instructor <strong>{{ msg.instructor.full_name }}</strong> has opened and read your message. They are preparing a response.</span>
-                                    </div>
-                                {% else %}
-                                    <div style="margin-top: 0.85rem; padding: 0.65rem 0.85rem; background: #fffbeb; border: 1px dashed #fde68a; border-radius: 6px; color: #92400e; font-size: 0.84rem; display: flex; align-items: center; gap: 0.4rem;">
-                                        <span>⏳</span>
-                                        <span>Delivered to Instructor <strong>{{ msg.instructor.full_name }}</strong>'s inbox. Waiting for instructor to open.</span>
-                                    </div>
-                                {% endif %}
-                            </div>
-                        {% endfor %}
-                    </div>
-                {% else %}
-                    <div class="empty-state" style="margin: 1rem auto 0; max-width: 580px; padding: 3rem 2rem;">
-                        <div class="empty-state-icon">💬</div>
-                        <h3 style="font-size: 1.35rem; color: var(--slate-900); margin-bottom: 0.5rem;">No Sent Inquiries Yet</h3>
-                        <p style="color: var(--slate-500); max-width: 440px; margin: 0 auto 1.5rem; font-size: 0.95rem; line-height: 1.6;">
-                            Have a question regarding any course or syllabus? You can message instructors directly from their course pages.
-                        </p>
-                        <a href="{% url 'course_list' %}" class="btn btn-primary">
-                            Explore Courses
-                        </a>
-                    </div>
-                {% endif %}
-            </div>
-        </div>
-        {% endif %}
+ {% if msg.reply_text %}
+ <div style="margin-top: 1rem; background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #16a34a; border-radius: 8px; padding: 1rem 1.15rem;">
+ <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
+ <div style="font-weight: 700; color: #166534; font-size: 0.92rem; display: flex; align-items: center; gap: 0.4rem;">
+ <span>Instructor Response:</span>
+ </div>
+ {% if msg.replied_at %}
+ <div style="color: #15803d; font-size: 0.8rem;">
+ <span> {{ msg.replied_at|date:"d M Y, h:i A" }}</span>
+ </div>
+ {% endif %}
+ </div>
+ <div style="color: #14532d; font-size: 0.92rem; line-height: 1.6; white-space: pre-line;">
+ {{ msg.reply_text }}
+ </div>
+ </div>
+ {% elif msg.is_read %}
+ <div style="margin-top: 0.85rem; padding: 0.65rem 0.85rem; background: #f0f9ff; border: 1px dashed #bae6fd; border-radius: 6px; color: #0369a1; font-size: 0.84rem; display: flex; align-items: center; gap: 0.4rem;">
+ <span>Instructor <strong>{{ msg.instructor.full_name }}</strong> has opened and read your message. They are preparing a response.</span>
+ </div>
+ {% else %}
+ <div style="margin-top: 0.85rem; padding: 0.65rem 0.85rem; background: #fffbeb; border: 1px dashed #fde68a; border-radius: 6px; color: #92400e; font-size: 0.84rem; display: flex; align-items: center; gap: 0.4rem;">
+ <span>Delivered to Instructor <strong>{{ msg.instructor.full_name }}</strong>'s inbox. Waiting for instructor to open.</span>
+ </div>
+ {% endif %}
+ </div>
+ {% endfor %}
+ </div>
+ {% else %}
+ <div class="empty-state" style="margin: 1rem auto 0; max-width: 580px; padding: 3rem 2rem;">
+ <h3 style="font-size: 1.35rem; color: var(--slate-900); margin-bottom: 0.5rem;">No Sent Inquiries Yet</h3>
+ <p style="color: var(--slate-500); max-width: 440px; margin: 0 auto 1.5rem; font-size: 0.95rem; line-height: 1.6;">
+ Have a question regarding any course or syllabus? You can message instructors directly from their course pages.
+ </p>
+ <a href="{% url 'course_list' %}" class="btn btn-primary">
+ Explore Courses
+ </a>
+ </div>
+ {% endif %}
+ </div>
+ </div>
+ {% endif %}
 
-        <style>
-            .dashboard-tab-btn {
-                display: inline-flex;
-                align-items: center;
-                gap: 0.55rem;
-                padding: 0.65rem 1.25rem;
-                border-radius: 8px 8px 0 0;
-                font-weight: 600;
-                font-size: 0.94rem;
-                color: var(--slate-600);
-                text-decoration: none;
-                background: transparent;
-                border: 1px solid transparent;
-                border-bottom: none;
-                cursor: pointer;
-                transition: all 0.15s ease;
-                margin-bottom: -0.85rem;
-                font-family: inherit;
-            }
-            .dashboard-tab-btn:hover {
-                color: var(--primary);
-                background: var(--slate-50);
-            }
-            .dashboard-tab-btn.active {
-                color: var(--primary);
-                background: #ffffff;
-                border-color: var(--slate-200);
-                border-bottom: 2px solid #ffffff;
-                font-weight: 700;
-            }
-            .tab-badge {
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                background: var(--slate-100);
-                color: var(--slate-700);
-                padding: 0.15rem 0.5rem;
-                border-radius: 9999px;
-                font-size: 0.78rem;
-                font-weight: 700;
-            }
-            .dashboard-tab-btn.active .tab-badge {
-                background: var(--primary-light);
-                color: var(--primary-dark);
-            }
-            .tab-subbadge {
-                display: inline-flex;
-                align-items: center;
-                background: #dcfce7;
-                color: #166534;
-                padding: 0.15rem 0.5rem;
-                border-radius: 9999px;
-                font-size: 0.72rem;
-                font-weight: 700;
-                border: 1px solid #bbf7d0;
-            }
-        </style>
+ <style>
+ .dashboard-tab-btn {
+ display: inline-flex;
+ align-items: center;
+ gap: 0.55rem;
+ padding: 0.65rem 1.25rem;
+ border-radius: 8px 8px 0 0;
+ font-weight: 600;
+ font-size: 0.94rem;
+ color: var(--slate-600);
+ text-decoration: none;
+ background: transparent;
+ border: 1px solid transparent;
+ border-bottom: none;
+ cursor: pointer;
+ transition: all 0.15s ease;
+ margin-bottom: -0.85rem;
+ font-family: inherit;
+ }
+ .dashboard-tab-btn:hover {
+ color: var(--primary);
+ background: var(--slate-50);
+ }
+ .dashboard-tab-btn.active {
+ color: var(--primary);
+ background: #ffffff;
+ border-color: var(--slate-200);
+ border-bottom: 2px solid #ffffff;
+ font-weight: 700;
+ }
+ .tab-badge {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ background: var(--slate-100);
+ color: var(--slate-700);
+ padding: 0.15rem 0.5rem;
+ border-radius: 9999px;
+ font-size: 0.78rem;
+ font-weight: 700;
+ }
+ .dashboard-tab-btn.active .tab-badge {
+ background: var(--primary-light);
+ color: var(--primary-dark);
+ }
+ .tab-subbadge {
+ display: inline-flex;
+ align-items: center;
+ background: #dcfce7;
+ color: #166534;
+ padding: 0.15rem 0.5rem;
+ border-radius: 9999px;
+ font-size: 0.72rem;
+ font-weight: 700;
+ border: 1px solid #bbf7d0;
+ }
+ </style>
 
-        <script>
-            function switchDashboardTab(event, tabName) {
-                if (event) {
-                    event.preventDefault();
-                }
-                document.querySelectorAll('.dashboard-tab-btn').forEach(btn => btn.classList.remove('active'));
-                const activeBtn = document.getElementById('tab-btn-' + tabName);
-                if (activeBtn) activeBtn.classList.add('active');
+ <script>
+ function switchDashboardTab(event, tabName) {
+ if (event) {
+ event.preventDefault();
+ }
+ document.querySelectorAll('.dashboard-tab-btn').forEach(btn => btn.classList.remove('active'));
+ const activeBtn = document.getElementById('tab-btn-' + tabName);
+ if (activeBtn) activeBtn.classList.add('active');
 
-                document.querySelectorAll('.dashboard-tab-content').forEach(content => {
-                    content.style.display = 'none';
-                    content.classList.remove('active');
-                });
-                const activeContent = document.getElementById('tab-content-' + tabName);
-                if (activeContent) {
-                    activeContent.style.display = 'block';
-                    activeContent.classList.add('active');
-                }
+ document.querySelectorAll('.dashboard-tab-content').forEach(content => {
+ content.style.display = 'none';
+ content.classList.remove('active');
+ });
+ const activeContent = document.getElementById('tab-content-' + tabName);
+ if (activeContent) {
+ activeContent.style.display = 'block';
+ activeContent.classList.add('active');
+ }
 
-                if (window.history && window.history.replaceState) {
-                    const url = new URL(window.location);
-                    url.searchParams.set('tab', tabName);
-                    window.history.replaceState({}, '', url);
-                }
-            }
-        </script>
-    </div>
+ if (window.history && window.history.replaceState) {
+ const url = new URL(window.location);
+ url.searchParams.set('tab', tabName);
+ window.history.replaceState({}, '', url);
+ }
+ }
+ </script>
+ </div>
 </div>
 {% endblock %}

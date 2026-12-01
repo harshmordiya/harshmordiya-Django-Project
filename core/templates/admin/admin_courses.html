@@ -6,266 +6,244 @@
 {% block admin_content %}
 <div class="mb-4">
 
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-        <div>
-            <h1 class="h3 fw-bold text-dark mb-1">
-                Course Catalog Management
-            </h1>
-            <p class="text-muted small mb-0">
-                Manage pricing, curriculum, and lesson contents, track student enrollment volumes, and control course availability.
-            </p>
-        </div>
-    </div>
+ <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+ <div>
+ <h1 class="h3 fw-bold text-dark mb-1">
+ Course Catalog Management
+ </h1>
+ <p class="text-muted small mb-0">
+ Manage pricing, curriculum, and lesson contents, track student enrollment volumes, and control course availability.
+ </p>
+ </div>
+ </div>
 
-    <div class="admin-toolbar-box">
-        <form method="get" class="d-flex align-items-center justify-content-between flex-wrap gap-3">
-            <div class="input-group" style="flex: 1 1 260px; max-width: 380px;">
-                <span class="input-group-text bg-white border-end-0 text-muted ps-3">
-                    <i class="bi bi-search"></i>
-                </span>
-                <input type="text" name="q" value="{{ search_query }}" class="form-control border-start-0 ps-1" placeholder="Search title, category, instructor..." aria-label="Search courses">
-            </div>
+ <div class="admin-toolbar-box">
+ <form method="get" class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+ <div class="input-group" style="flex: 1 1 260px; max-width: 380px;">
+ 
+ <input type="text" name="q" value="{{ search_query }}" class="form-control rounded-pill px-3 py-1.5" placeholder="Search title, category, instructor..." aria-label="Search courses">
+ </div>
 
-            <div class="d-flex align-items-center gap-2 flex-wrap">
-                <div class="d-flex align-items-center gap-1.5">
-                    <label class="text-muted small fw-semibold text-nowrap d-none d-xl-inline">
-                        <i class="bi bi-funnel me-1"></i>Status:
-                    </label>
-                    <select name="status" class="form-select form-select-sm rounded-pill border" style="min-width: 140px;" onchange="this.form.submit()" title="Filter by Course Status">
-                        <option value="all" {% if status_filter == 'all' %}selected{% endif %}>All Courses ({{ total_count }})</option>
-                        <option value="active" {% if status_filter == 'active' %}selected{% endif %}>Active ({{ active_courses_count }})</option>
-                        <option value="inactive" {% if status_filter == 'inactive' %}selected{% endif %}>Drafts ({{ inactive_courses_count }})</option>
-                    </select>
-                </div>
+ <div class="d-flex align-items-center gap-2 flex-wrap">
+ <div class="d-flex align-items-center gap-1.5">
+ <label class="text-muted small fw-semibold text-nowrap d-none d-xl-inline">
+ Status:
+ </label>
+ <select name="status" class="form-select form-select-sm rounded-pill border" style="min-width: 140px;" onchange="this.form.submit()" title="Filter by Course Status">
+ <option value="all" {% if status_filter == 'all' %}selected{% endif %}>All Courses ({{ total_count }})</option>
+ <option value="active" {% if status_filter == 'active' %}selected{% endif %}>Active ({{ active_courses_count }})</option>
+ <option value="inactive" {% if status_filter == 'inactive' %}selected{% endif %}>Drafts ({{ inactive_courses_count }})</option>
+ </select>
+ </div>
 
-                <div class="d-flex align-items-center gap-1.5">
-                    <label class="text-muted small fw-semibold text-nowrap d-none d-xl-inline">
-                        <i class="bi bi-tag me-1"></i>Category:
-                    </label>
-                    <select name="category" class="form-select form-select-sm rounded-pill border" style="min-width: 140px;" onchange="this.form.submit()" title="Filter by Category">
-                        <option value="all" {% if category_filter == 'all' %}selected{% endif %}>All Categories</option>
-                        {% for cat_val, cat_label in categories %}
-                            <option value="{{ cat_val }}" {% if category_filter == cat_val %}selected{% endif %}>{{ cat_label }}</option>
-                        {% endfor %}
-                    </select>
-                </div>
+ <div class="d-flex align-items-center gap-1.5">
+ <label class="text-muted small fw-semibold text-nowrap d-none d-xl-inline">
+ Category:
+ </label>
+ <select name="category" class="form-select form-select-sm rounded-pill border" style="min-width: 140px;" onchange="this.form.submit()" title="Filter by Category">
+ <option value="all" {% if category_filter == 'all' %}selected{% endif %}>All Categories</option>
+ {% for cat_val, cat_label in categories %}
+ <option value="{{ cat_val }}" {% if category_filter == cat_val %}selected{% endif %}>{{ cat_label }}</option>
+ {% endfor %}
+ </select>
+ </div>
 
-                <div class="d-flex align-items-center gap-1.5">
-                    <label class="text-muted small fw-semibold text-nowrap d-none d-xl-inline">
-                        <i class="bi bi-arrow-down-up me-1"></i>Sort:
-                    </label>
-                    <select name="sort" class="form-select form-select-sm rounded-pill border" style="min-width: 145px;" onchange="this.form.submit()" title="Sort order">
-                        <option value="recent" {% if sort_by == 'recent' %}selected{% endif %}>Newest First</option>
-                        <option value="oldest" {% if sort_by == 'oldest' %}selected{% endif %}>Oldest First</option>
-                        <option value="title_asc" {% if sort_by == 'title_asc' %}selected{% endif %}>Title (A-Z)</option>
-                        <option value="price_asc" {% if sort_by == 'price_asc' %}selected{% endif %}>Price: Low → High</option>
-                        <option value="price_desc" {% if sort_by == 'price_desc' %}selected{% endif %}>Price: High → Low</option>
-                        <option value="enrollments_desc" {% if sort_by == 'enrollments_desc' %}selected{% endif %}>Most Enrolled</option>
-                    </select>
-                </div>
+ <div class="d-flex align-items-center gap-1.5">
+ <label class="text-muted small fw-semibold text-nowrap d-none d-xl-inline">
+ Sort:
+ </label>
+ <select name="sort" class="form-select form-select-sm rounded-pill border" style="min-width: 145px;" onchange="this.form.submit()" title="Sort order">
+ <option value="recent" {% if sort_by == 'recent' %}selected{% endif %}>Newest First</option>
+ <option value="oldest" {% if sort_by == 'oldest' %}selected{% endif %}>Oldest First</option>
+ <option value="title_asc" {% if sort_by == 'title_asc' %}selected{% endif %}>Title (A-Z)</option>
+ <option value="price_asc" {% if sort_by == 'price_asc' %}selected{% endif %}>Price: Low → High</option>
+ <option value="price_desc" {% if sort_by == 'price_desc' %}selected{% endif %}>Price: High → Low</option>
+ <option value="enrollments_desc" {% if sort_by == 'enrollments_desc' %}selected{% endif %}>Most Enrolled</option>
+ </select>
+ </div>
 
-                <button type="submit" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold">
-                    Search
-                </button>
-                {% if search_query or status_filter != 'all' or category_filter != 'all' or sort_by != 'recent' %}
-                    <a href="{% url 'admin_courses' %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3" title="Clear Filters & Search">
-                        <i class="bi bi-arrow-counterclockwise me-1"></i> Reset
-                    </a>
-                {% endif %}
-            </div>
-        </form>
-    </div>
+ <button type="submit" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold">
+ Search
+ </button>
+ {% if search_query or status_filter != 'all' or category_filter != 'all' or sort_by != 'recent' %}
+ <a href="{% url 'admin_courses' %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3" title="Clear Filters & Search">
+ Reset
+ </a>
+ {% endif %}
+ </div>
+ </form>
+ </div>
 
-    <div class="admin-card">
-        <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
-            <div class="fw-bold text-dark d-flex align-items-center gap-2">
-                <i class="bi bi-journal-bookmark-fill text-primary"></i>
-                <span>Course Directory</span>
-                <span class="badge bg-light text-muted border rounded-pill">{{ courses|length }} displaying</span>
-            </div>
-            <div class="text-muted small">
-                Showing live catalog courses from database
-            </div>
-        </div>
+ <div class="admin-card">
+ <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
+ <div class="fw-bold text-dark d-flex align-items-center gap-2">
+ <span>Course Directory</span>
+ <span class="badge bg-light text-muted border rounded-pill">{{ courses|length }} displaying</span>
+ </div>
+ <div class="text-muted small">
+ Showing live catalog courses from database
+ </div>
+ </div>
 
-        <div class="table-responsive">
-            <table class="table admin-table mb-0 align-middle">
-                <thead>
-                    <tr>
-                        <th style="width: 60px;">
-                            <a href="{% url 'admin_courses' %}?sort={% if sort_by == 'oldest' %}recent{% else %}oldest{% endif %}{% if search_query %}&q={{ search_query }}{% endif %}{% if status_filter != 'all' %}&status={{ status_filter }}{% endif %}{% if category_filter != 'all' %}&category={{ category_filter }}{% endif %}" class="text-dark text-decoration-none d-inline-flex align-items-center gap-1" title="Sort by Course ID">
-                                ID <i class="bi bi-arrow-down-up small text-muted"></i>
-                            </a>
-                        </th>
-                        <th style="min-width: 190px;">
-                            <a href="{% url 'admin_courses' %}?sort={% if sort_by == 'title_asc' %}recent{% else %}title_asc{% endif %}{% if search_query %}&q={{ search_query }}{% endif %}{% if status_filter != 'all' %}&status={{ status_filter }}{% endif %}{% if category_filter != 'all' %}&category={{ category_filter }}{% endif %}" class="text-dark text-decoration-none d-inline-flex align-items-center gap-1" title="Sort by Course Title">
-                                Course Details <i class="bi bi-arrow-down-up small text-muted"></i>
-                            </a>
-                        </th>
-                        <th style="min-width: 140px;">Instructor</th>
-                        <th style="width: 85px;">
-                            <a href="{% url 'admin_courses' %}?sort={% if sort_by == 'price_asc' %}price_desc{% else %}price_asc{% endif %}{% if search_query %}&q={{ search_query }}{% endif %}{% if status_filter != 'all' %}&status={{ status_filter }}{% endif %}{% if category_filter != 'all' %}&category={{ category_filter }}{% endif %}" class="text-dark text-decoration-none d-inline-flex align-items-center gap-1" title="Sort by Price">
-                                Price <i class="bi bi-arrow-down-up small text-muted"></i>
-                            </a>
-                        </th>
-                        <th style="width: 110px;">Curriculum</th>
-                        <th style="width: 110px;">
-                            <a href="{% url 'admin_courses' %}?sort=enrollments_desc{% if search_query %}&q={{ search_query }}{% endif %}{% if status_filter != 'all' %}&status={{ status_filter }}{% endif %}{% if category_filter != 'all' %}&category={{ category_filter }}{% endif %}" class="text-dark text-decoration-none d-inline-flex align-items-center gap-1" title="Sort by Enrolled Students">
-                                Enrollment <i class="bi bi-arrow-down-up small text-muted"></i>
-                            </a>
-                        </th>
-                        <th style="width: 90px;">Status</th>
-                        <th class="text-end text-nowrap" style="width: 175px;">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for course in courses %}
-                        <tr>
-                            <td>
-                                <span class="badge bg-light text-secondary border rounded-pill px-2 py-1">
-                                    #{{ course.course_id }}
-                                </span>
-                            </td>
+ <div class="table-responsive">
+ <table class="table admin-table mb-0 align-middle">
+ <thead>
+ <tr>
+ <th style="width: 60px;">
+ <a href="{% url 'admin_courses' %}?sort={% if sort_by == 'oldest' %}recent{% else %}oldest{% endif %}{% if search_query %}&q={{ search_query }}{% endif %}{% if status_filter != 'all' %}&status={{ status_filter }}{% endif %}{% if category_filter != 'all' %}&category={{ category_filter }}{% endif %}" class="text-dark text-decoration-none d-inline-flex align-items-center gap-1" title="Sort by Course ID">
+ ID </a>
+ </th>
+ <th style="min-width: 190px;">
+ <a href="{% url 'admin_courses' %}?sort={% if sort_by == 'title_asc' %}recent{% else %}title_asc{% endif %}{% if search_query %}&q={{ search_query }}{% endif %}{% if status_filter != 'all' %}&status={{ status_filter }}{% endif %}{% if category_filter != 'all' %}&category={{ category_filter }}{% endif %}" class="text-dark text-decoration-none d-inline-flex align-items-center gap-1" title="Sort by Course Title">
+ Course Details </a>
+ </th>
+ <th style="min-width: 140px;">Instructor</th>
+ <th style="width: 85px;">
+ <a href="{% url 'admin_courses' %}?sort={% if sort_by == 'price_asc' %}price_desc{% else %}price_asc{% endif %}{% if search_query %}&q={{ search_query }}{% endif %}{% if status_filter != 'all' %}&status={{ status_filter }}{% endif %}{% if category_filter != 'all' %}&category={{ category_filter }}{% endif %}" class="text-dark text-decoration-none d-inline-flex align-items-center gap-1" title="Sort by Price">
+ Price </a>
+ </th>
+ <th style="width: 110px;">Curriculum</th>
+ <th style="width: 110px;">
+ <a href="{% url 'admin_courses' %}?sort=enrollments_desc{% if search_query %}&q={{ search_query }}{% endif %}{% if status_filter != 'all' %}&status={{ status_filter }}{% endif %}{% if category_filter != 'all' %}&category={{ category_filter }}{% endif %}" class="text-dark text-decoration-none d-inline-flex align-items-center gap-1" title="Sort by Enrolled Students">
+ Enrollment </a>
+ </th>
+ <th style="width: 90px;">Status</th>
+ <th class="text-end text-nowrap" style="width: 230px;">Actions</th>
+ </tr>
+ </thead>
+ <tbody>
+ {% for course in courses %}
+ <tr>
+ <td>
+ <span class="badge bg-light text-secondary border rounded-pill px-2 py-1">
+ #{{ course.course_id }}
+ </span>
+ </td>
 
-                            <td>
-                                <div class="fw-bold text-dark fs-6 mb-0.5">{{ course.title }}</div>
-                                <div class="d-flex align-items-center gap-1.5 flex-wrap">
-                                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2 py-0.5" style="font-size: 0.72rem;">
-                                        {{ course.get_category_display }}
-                                    </span>
-                                    {% if course.duration %}
-                                        <span class="text-muted small" style="font-size: 0.75rem;">
-                                            <i class="bi bi-clock me-0.5"></i>{{ course.duration }}
-                                        </span>
-                                    {% endif %}
-                                    {% if course.feedback_count > 0 %}
-                                        <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill px-2 py-0.5 fw-bold" style="font-size: 0.72rem;">
-                                            ⭐ {{ course.average_rating }} ({{ course.feedback_count }})
-                                        </span>
-                                    {% endif %}
-                                </div>
-                            </td>
+ <td>
+ <a href="{% url 'course_detail' course.course_id %}" target="_blank" class="fw-bold text-dark text-decoration-none fs-6 mb-0.5 d-inline-block hover-primary" title="Click to view public course page">{{ course.title }}</a>
+ <div class="d-flex align-items-center gap-1.5 flex-wrap">
+ <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2 py-0.5" style="font-size: 0.72rem;">
+ {{ course.get_category_display }}
+ </span>
+ {% if course.duration %}
+ <span class="text-muted small" style="font-size: 0.75rem;">
+ {{ course.duration }}
+ </span>
+ {% endif %}
+ {% if course.feedback_count > 0 %}
+ <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill px-2 py-0.5 fw-bold" style="font-size: 0.72rem;">
+ {{ course.average_rating }} ({{ course.feedback_count }})
+ </span>
+ {% endif %}
+ </div>
+ </td>
 
-                            <td>
-                                {% if course.instructor %}
-                                    <div class="fw-semibold text-dark">{{ course.instructor.first_name }} {{ course.instructor.last_name }}</div>
-                                    <div class="text-muted small" style="font-size: 0.78rem;">{{ course.instructor.email }}</div>
-                                {% else %}
-                                    <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill px-2 py-0.5">
-                                        Unassigned
-                                    </span>
-                                {% endif %}
-                            </td>
+ <td>
+ {% if course.instructor %}
+ <div class="fw-semibold text-dark">{{ course.instructor.first_name }} {{ course.instructor.last_name }}</div>
+ <div class="text-muted small" style="font-size: 0.78rem;">{{ course.instructor.email }}</div>
+ {% else %}
+ <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill px-2 py-0.5">
+ Unassigned
+ </span>
+ {% endif %}
+ </td>
 
-                            <td>
-                                <span class="fw-bold text-dark fs-6">₹{{ course.price }}</span>
-                            </td>
+ <td>
+ <span class="fw-bold text-dark fs-6">₹{{ course.price }}</span>
+ </td>
 
-                            <td>
-                                <a href="{% url 'course_content_manage' course.course_id %}" class="btn btn-outline-primary btn-sm rounded-pill px-2.5 py-1 text-decoration-none" title="Manage Lessons and Materials">
-                                    <i class="bi bi-collection-play me-1"></i>{{ course.lessons_count }} Lessons
+ <td>
+ <a href="{% url 'course_content_manage' course.course_id %}" class="btn btn-outline-primary btn-sm rounded-pill px-2.5 py-1 text-decoration-none" title="Manage Lessons and Materials">
+ {{ course.lessons_count }} Lessons
+ </a>
+ </td>
+
+ <td>
+ <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2.5 py-1 fw-bold">
+ {{ course.active_enrollments }} Enrolled
+ </span>
+ </td>
+
+ <td>
+ {% if course.is_active %}
+ <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2.5 py-1 fw-semibold">
+ Active
+ </span>
+ {% else %}
+ <span class="badge bg-secondary-subtle text-secondary border rounded-pill px-2.5 py-1">
+ Draft
+ </span>
+ {% endif %}
+ </td>
+
+ <td class="text-end text-nowrap">
+                            <div class="d-inline-flex align-items-center gap-2 justify-content-end">
+                                <a href="{% url 'course_edit' course.course_id %}" class="btn btn-outline-primary btn-sm rounded-pill px-2.5 py-1 text-nowrap fw-medium shadow-sm" title="Edit Course Details">
+                                    Edit
                                 </a>
-                            </td>
-
-                            <td>
-                                <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2.5 py-1 fw-bold">
-                                    {{ course.active_enrollments }} Enrolled
-                                </span>
-                            </td>
-
-                            <td>
                                 {% if course.is_active %}
-                                    <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2.5 py-1 fw-semibold">
-                                        ● Active
-                                    </span>
-                                {% else %}
-                                    <span class="badge bg-secondary-subtle text-secondary border rounded-pill px-2.5 py-1">
-                                        ○ Draft
-                                    </span>
-                                {% endif %}
-                            </td>
-
-                            <td class="text-end">
-                                <div class="btn-group btn-group-sm" role="group">
-                                    <a href="{% url 'course_detail' course.course_id %}" target="_blank" class="btn btn-outline-secondary" title="View Public Course Page">
-                                        <i class="bi bi-eye"></i>
-                                    </a>
-
-                                    <a href="{% url 'course_edit' course.course_id %}" class="btn btn-outline-primary" title="Edit Course Details">
-                                        <i class="bi bi-pencil"></i>
-                                    </a>
-
-                                    <a href="{% url 'course_content_manage' course.course_id %}" class="btn btn-outline-secondary" title="Manage Lessons & Uploads">
-                                        <i class="bi bi-list-check"></i>
-                                    </a>
-
-                                    <a href="{% url 'admin_course_toggle_status' course.course_id %}" 
-                                       class="btn {% if course.is_active %}btn-outline-warning text-dark{% else %}btn-outline-success{% endif %}" 
-                                       title="{% if course.is_active %}Unpublish to Draft{% else %}Publish Course Active{% endif %}">
-                                        {% if course.is_active %}
-                                            <i class="bi bi-pause-circle"></i>
-                                        {% else %}
-                                            <i class="bi bi-play-circle"></i>
-                                        {% endif %}
-                                    </a>
-
-                                    <button type="button" 
-                                            class="btn btn-outline-danger" 
-                                            data-bs-toggle="modal" 
-                                            data-bs-target="#deleteCourseModal{{ course.course_id }}" 
-                                            title="Delete Course">
-                                        <i class="bi bi-trash3"></i>
-                                    </button>
-                                </div>
-
-                                <div class="modal fade text-start" id="deleteCourseModal{{ course.course_id }}" tabindex="-1" aria-labelledby="deleteModalLabel{{ course.course_id }}" aria-hidden="true">
-                                    <div class="modal-dialog modal-dialog-centered">
-                                        <div class="modal-content rounded-4 border-0 shadow">
-                                            <div class="modal-header border-bottom py-3 px-4">
-                                                <h5 class="modal-title fw-bold text-danger d-flex align-items-center gap-2" id="deleteModalLabel{{ course.course_id }}">
-                                                    <i class="bi bi-exclamation-triangle-fill"></i> Delete Course?
-                                                </h5>
-                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                            </div>
-                                            <div class="modal-body p-4">
-                                                <p class="mb-2">
-                                                    Are you sure you want to permanently delete course <strong>"{{ course.title }}"</strong>?
-                                                </p>
-                                                <div class="alert alert-danger py-2 px-3 rounded-3 small mb-0">
-                                                    <i class="bi bi-shield-exclamation me-1"></i>
-                                                    This will also remove associated syllabus lessons and materials. This action cannot be reversed.
-                                                </div>
-                                            </div>
-                                            <div class="modal-footer border-top py-2.5 px-4 bg-light">
-                                                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3" data-bs-dismiss="modal">Cancel</button>
-                                                <form method="post" action="{% url 'course_delete' course.course_id %}" class="d-inline">
-                                                    {% csrf_token %}
-                                                    <button type="submit" class="btn btn-danger btn-sm rounded-pill px-3">
-                                                        <i class="bi bi-trash3-fill me-1"></i> Permanently Delete
-                                                    </button>
-                                                </form>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>
-                    {% empty %}
-                        <tr>
-                            <td colspan="8" class="text-center py-5 text-muted">
-                                <div class="fs-1 mb-2">📚</div>
-                                <h5 class="fw-bold text-dark">No courses found</h5>
-                                <p class="small mb-3">No course offerings match the active filter or search query.</p>
-                                <a href="{% url 'admin_courses' %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
-                                    <i class="bi bi-arrow-clockwise me-1"></i> Reset Filters
+                                <a href="{% url 'admin_course_toggle_status' course.course_id %}" class="btn btn-outline-warning text-dark btn-sm rounded-pill px-2.5 py-1 text-nowrap fw-semibold shadow-sm" title="Unpublish to Draft">
+                                    Deactivate
                                 </a>
-                            </td>
-                        </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-    </div>
+                                {% else %}
+                                <a href="{% url 'admin_course_toggle_status' course.course_id %}" class="btn btn-outline-success btn-sm rounded-pill px-2.5 py-1 text-nowrap fw-semibold shadow-sm" title="Publish Course Active">
+                                    Activate
+                                </a>
+                                {% endif %}
+                                <button type="button" class="btn btn-outline-danger btn-sm rounded-pill px-2.5 py-1 text-nowrap fw-medium shadow-sm" data-bs-toggle="modal" data-bs-target="#deleteCourseModal{{ course.course_id }}" title="Delete Course">
+                                    Delete
+                                </button>
+                            </div>
+
+ <div class="modal fade text-start" id="deleteCourseModal{{ course.course_id }}" tabindex="-1" aria-labelledby="deleteModalLabel{{ course.course_id }}" aria-hidden="true">
+ <div class="modal-dialog modal-dialog-centered">
+ <div class="modal-content rounded-4 border-0 shadow">
+ <div class="modal-header border-bottom py-3 px-4">
+ <h5 class="modal-title fw-bold text-danger d-flex align-items-center gap-2" id="deleteModalLabel{{ course.course_id }}">
+ Delete Course?
+ </h5>
+ <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+ </div>
+ <div class="modal-body p-4">
+ <p class="mb-2">
+ Are you sure you want to permanently delete course <strong>"{{ course.title }}"</strong>?
+ </p>
+ <div class="alert alert-danger py-2 px-3 rounded-3 small mb-0">
+ This will also remove associated syllabus lessons and materials. This action cannot be reversed.
+ </div>
+ </div>
+ <div class="modal-footer border-top py-2.5 px-4 bg-light">
+ <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3" data-bs-dismiss="modal">Cancel</button>
+ <form method="post" action="{% url 'course_delete' course.course_id %}" class="d-inline">
+ {% csrf_token %}
+ <button type="submit" class="btn btn-danger btn-sm rounded-pill px-3">
+ Permanently Delete
+ </button>
+ </form>
+ </div>
+ </div>
+ </div>
+ </div>
+ </td>
+ </tr>
+ {% empty %}
+ <tr>
+ <td colspan="8" class="text-center py-5 text-muted">
+ 
+ <h5 class="fw-bold text-dark">No courses found</h5>
+ <p class="small mb-3">No course offerings match the active filter or search query.</p>
+ <a href="{% url 'admin_courses' %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+ Reset Filters
+ </a>
+ </td>
+ </tr>
+ {% endfor %}
+ </tbody>
+ </table>
+ </div>
+ </div>
 
 </div>
 {% endblock %}

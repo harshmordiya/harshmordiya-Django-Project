@@ -6,151 +6,158 @@
 {% block content %}
 <div class="container">
 
-    <div class="section-header" style="margin-bottom: 2rem;">
-        <span class="section-tag">Course Catalog</span>
-        <h1 class="section-title">Explore Available Courses</h1>
-        <p class="section-desc">Search across all subjects or filter by category to find your next course.</p>
-    </div>
+ <div class="section-header" style="margin-bottom: 2rem;">
+ <span class="section-tag">Course Catalog</span>
+ <h1 class="section-title">Explore Available Courses</h1>
+ <p class="section-desc">Search across all subjects or filter by category to find your next course.</p>
+ </div>
 
-    <div class="filter-bar">
-        <form method="get" class="search-form">
-            <div class="search-input-wrap">
-                <span class="search-icon-inside">🔍</span>
-                <input
-                    type="text"
-                    name="q"
-                    placeholder="Search by title or category..."
-                    value="{{ search_query }}"
-                >
-            </div>
+ <div class="filter-bar">
+ <form method="get" class="search-form">
+ <div class="search-input-wrap">
+ <input
+ type="text"
+ name="q"
+ placeholder="Search by title or category..."
+ value="{{ search_query }}"
+ >
+ </div>
 
-            <div>
-                <select name="category" class="filter-select">
-                    <option value="">All Categories</option>
-                    {% for value, label in categories %}
-                        <option value="{{ value }}" {% if category_filter == value %}selected{% endif %}>
-                            {{ label }}
-                        </option>
-                    {% endfor %}
-                </select>
-            </div>
+ <div>
+ <select name="category" class="filter-select">
+ <option value="">All Categories</option>
+ {% for value, label in categories %}
+ <option value="{{ value }}" {% if category_filter == value %}selected{% endif %}>
+ {{ label }}
+ </option>
+ {% endfor %}
+ </select>
+ </div>
 
-            <button type="submit" class="btn btn-primary">Search</button>
+ <button type="submit" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 0.35rem;">
+ <span>Search</span>
+ </button>
 
-            {% if search_query or category_filter %}
-                <a href="{% url 'course_list' %}" class="btn btn-secondary">Clear Filters</a>
-            {% endif %}
+ {% if search_query or category_filter %}
+ <a href="{% url 'course_list' %}" class="btn btn-secondary">Clear Filters</a>
+ {% endif %}
 
-            {% if user.is_authenticated and nav_user_role == 'instructor' or user.is_staff %}
-                <div style="display: flex; gap: 0.5rem; margin-left: auto; flex-wrap: wrap;">
-                    <a href="{% url 'course_manage_all' %}" class="btn btn-outline" title="Manage all courses in a table">
-                        ⚙️ Manage Courses
-                    </a>
-                    <a href="{% url 'course_create' %}" class="btn btn-primary" title="Create a new course">
-                        ➕ Add Course
-                    </a>
-                </div>
-            {% endif %}
-        </form>
-    </div>
+ {% if user.is_authenticated and nav_user_role == 'instructor' or user.is_staff %}
+ <div style="display: flex; gap: 0.5rem; margin-left: auto; flex-wrap: wrap;">
+ <a href="{% url 'course_manage_all' %}" class="btn btn-outline" title="Manage all courses in a table" style="display: inline-flex; align-items: center; gap: 0.35rem;">
+ <span>Manage Courses</span>
+ </a>
+ <a href="{% url 'course_create' %}" class="btn btn-primary" title="Create a new course" style="display: inline-flex; align-items: center; gap: 0.35rem;">
+ <span>Add Course</span>
+ </a>
+ </div>
+ {% endif %}
+ </form>
+ </div>
 
-    {% if courses %}
-        <div class="course-grid">
-            {% for course in courses %}
-                <div class="course-card">
-                    <div class="course-card-top bg-{{ course.category|default:'other' }}">
-                        <span class="badge-category">{{ course.get_category_display }}</span>
-                        <span class="course-duration-badge">⏱️ {{ course.duration }}</span>
-                    </div>
+ {% if courses %}
+ <div class="course-grid">
+ {% for course in courses %}
+ <div class="course-card">
+ <div class="course-card-top bg-{{ course.category|default:'other' }}">
+ <span class="badge-category">{{ course.get_category_display }}</span>
+ <span class="course-duration-badge" style="display: inline-flex; align-items: center; gap: 0.3rem;">
+ <span>{{ course.duration }}</span>
+ </span>
+ </div>
 
-                    <div class="course-card-body">
-                        <h2 class="course-title">
-                            <a href="{% url 'course_detail' course.course_id %}">{{ course.title }}</a>
-                        </h2>
+ <div class="course-card-body">
+ <h2 class="course-title">
+ <a href="{% url 'course_detail' course.course_id %}">{{ course.title }}</a>
+ </h2>
 
-                        <p class="course-description">
-                            {{ course.description }}
-                        </p>
+ <p class="course-description">
+ {{ course.description }}
+ </p>
 
-                        <div class="course-meta" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
-                            <div class="course-instructor">
-                                <span>👨‍🏫</span>
-                                <span>
-                                    {% if course.instructor %}
-                                        {{ course.instructor.first_name }} {{ course.instructor.last_name }}
-                                    {% else %}
-                                        Staff Instructor
-                                    {% endif %}
-                                </span>
-                            </div>
-                            <div style="display: flex; align-items: center; gap: 0.75rem; font-size: 0.82rem; color: var(--slate-600);">
-                                <span title="Enrolled Students">👥 {{ course.enrolled_students_count }}</span>
-                                <span title="Quizzes">❓ {{ course.quizzes_count }}</span>
-                            </div>
-                        </div>
+ <div class="course-meta" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+ <div class="course-instructor" style="display: flex; align-items: center; gap: 0.35rem;">
+ <span>
+ {% if course.instructor %}
+ {{ course.instructor.first_name }} {{ course.instructor.last_name }}
+ {% else %}
+ Staff Instructor
+ {% endif %}
+ </span>
+ </div>
+ <div style="display: flex; align-items: center; gap: 0.75rem; font-size: 0.82rem; color: var(--slate-600);">
+ <span title="Enrolled Students" style="display: inline-flex; align-items: center; gap: 0.25rem;">
+ {{ course.enrolled_students_count }}
+ </span>
+ <span title="Quizzes" style="display: inline-flex; align-items: center; gap: 0.25rem;">
+ {{ course.quizzes_count }}
+ </span>
+ </div>
+ </div>
 
-                        <div class="course-card-footer">
-                            <div class="course-card-price-row">
-                                <div>
-                                    <span class="course-price-label">Price</span>
-                                    <div class="course-price">₹{{ course.price }}</div>
-                                </div>
-                                {% if user.is_authenticated and user.is_staff or course.instructor and course.instructor.email == user.email %}
-                                    <a href="{% url 'course_edit' course.course_id %}" class="btn btn-outline-secondary btn-sm" title="Edit Course">
-                                        ✏️ Edit
-                                    </a>
-                                {% endif %}
-                            </div>
-                            <div class="course-card-actions">
-                                <a href="{% url 'course_detail' course.course_id %}" class="btn btn-outline btn-sm">
-                                    View Details
-                                </a>
-                                {% if user.is_authenticated %}
-                                    <a href="{% url 'add_to_cart' course.course_id %}" class="btn btn-cart btn-sm" title="Add to Cart">
-                                        🛒 Add to Cart
-                                    </a>
-                                {% endif %}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            {% endfor %}
-        </div>
+ <div class="course-card-footer">
+ <div class="course-card-price-row">
+ <div>
+ <span class="course-price-label">Price</span>
+ <div class="course-price">₹{{ course.price }}</div>
+ </div>
+ {% if user.is_authenticated and user.is_staff or course.instructor and course.instructor.email == user.email %}
+ <a href="{% url 'course_edit' course.course_id %}" class="btn btn-outline-secondary btn-sm" title="Edit Course" style="display: inline-flex; align-items: center; gap: 0.25rem;">
+ <span>Edit</span>
+ </a>
+ {% endif %}
+ </div>
+ <div class="course-card-actions">
+ <a href="{% url 'course_detail' course.course_id %}" class="btn btn-outline btn-sm" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;">
+ <span>View Details</span>
+ </a>
+ {% if user.is_authenticated %}
+ <a href="{% url 'add_to_cart' course.course_id %}" class="btn btn-cart btn-sm" title="Add to Cart" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;">
+ <span>Add to Cart</span>
+ </a>
+ {% endif %}
+ </div>
+ </div>
+ </div>
+ </div>
+ {% endfor %}
+ </div>
 
-        {% if page_obj.has_other_pages %}
-            <div class="pagination">
-                {% if page_obj.has_previous %}
-                    <a href="?page={{ page_obj.previous_page_number }}{% if search_query %}&q={{ search_query|urlencode }}{% endif %}{% if category_filter %}&category={{ category_filter|urlencode }}{% endif %}">
-                        ← Previous
-                    </a>
-                {% endif %}
+ {% if page_obj.has_other_pages %}
+ <div class="pagination">
+ {% if page_obj.has_previous %}
+ <a href="?page={{ page_obj.previous_page_number }}{% if search_query %}&q={{ search_query|urlencode }}{% endif %}{% if category_filter %}&category={{ category_filter|urlencode }}{% endif %}">
+ ← Previous
+ </a>
+ {% endif %}
 
-                <span class="current">
-                    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
-                </span>
+ <span class="current">
+ Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+ </span>
 
-                {% if page_obj.has_next %}
-                    <a href="?page={{ page_obj.next_page_number }}{% if search_query %}&q={{ search_query|urlencode }}{% endif %}{% if category_filter %}&category={{ category_filter|urlencode }}{% endif %}">
-                        Next →
-                    </a>
-                {% endif %}
-            </div>
-        {% endif %}
+ {% if page_obj.has_next %}
+ <a href="?page={{ page_obj.next_page_number }}{% if search_query %}&q={{ search_query|urlencode }}{% endif %}{% if category_filter %}&category={{ category_filter|urlencode }}{% endif %}">
+ Next →
+ </a>
+ {% endif %}
+ </div>
+ {% endif %}
 
-    {% else %}
-        <div class="empty-state">
-            <div class="empty-state-icon">🔍</div>
-            <h3>No courses found</h3>
-            {% if search_query %}
-                <p>We couldn't find any courses matching "<strong>{{ search_query }}</strong>". Try searching for different keywords.</p>
-            {% elif category_filter %}
-                <p>No courses are currently available in this category. Check back soon!</p>
-            {% else %}
-                <p>No courses are currently available in the catalog.</p>
-            {% endif %}
-            <a href="{% url 'course_list' %}" class="btn btn-primary">Browse All Courses</a>
-        </div>
-    {% endif %}
+ {% else %}
+ <div class="empty-state">
+ <h3>No courses found</h3>
+ {% if search_query %}
+ <p>We couldn't find any courses matching "<strong>{{ search_query }}</strong>". Try searching for different keywords.</p>
+ {% elif category_filter %}
+ <p>No courses are currently available in this category. Check back soon!</p>
+ {% else %}
+ <p>No courses are currently available in the catalog.</p>
+ {% endif %}
+ <a href="{% url 'course_list' %}" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 0.4rem;">
+ <span>Browse All Courses</span>
+ </a>
+ </div>
+ {% endif %}
 
 </div>
 {% endblock %}

@@ -3,199 +3,401 @@
 
 {% block title %}EduLearn - Learn In-Demand Skills Today{% endblock %}
 
+{% block extra_css %}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  /* Preserve base.html header & footer styling when Bootstrap 5 is loaded */
+  .site-header a,
+  .site-footer a {
+    text-decoration: none;
+  }
+
+  .site-header .navbar {
+    padding: 0.9rem 1.5rem;
+    flex-wrap: nowrap;
+  }
+
+  .site-header ul.nav-links,
+  .site-footer ul.footer-links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-header .nav-link {
+    display: inline-block;
+    padding: 0.4rem 0.2rem;
+    color: var(--slate-600);
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+
+  .site-header .nav-link:hover,
+  .site-header .nav-link.active {
+    color: var(--primary);
+  }
+
+  .site-header .btn,
+  .site-footer .btn {
+    font-weight: 600;
+    line-height: 1.4;
+    border-radius: var(--radius-md);
+  }
+
+  .site-header .btn-secondary {
+    background: #ffffff;
+    color: var(--slate-700);
+    border: 1px solid var(--slate-300);
+  }
+
+  .site-header .btn-secondary:hover {
+    background: var(--slate-100);
+    color: var(--slate-900);
+  }
+
+  .site-header .btn-primary {
+    background: linear-gradient(135deg, var(--primary), #6366f1);
+    color: #ffffff;
+    border-color: transparent;
+  }
+
+  /* Bootstrap Homepage Theme Enhancements */
+  .home-bs-wrapper {
+    font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+    color: #1e293b;
+  }
+
+  .home-bs-wrapper h1,
+  .home-bs-wrapper h2,
+  .home-bs-wrapper h3,
+  .home-bs-wrapper h5 {
+    font-family: var(--font-heading, 'Plus Jakarta Sans', system-ui, sans-serif);
+  }
+
+  .hero-bs-section {
+    background: radial-gradient(circle at top right, rgba(79, 70, 229, 0.08), transparent 45%),
+                radial-gradient(circle at bottom left, rgba(14, 165, 233, 0.08), transparent 45%),
+                #ffffff;
+  }
+
+  .hero-gradient-text {
+    background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-search-form .form-control:focus {
+    box-shadow: none;
+  }
+
+  .category-bs-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    background: #ffffff;
+    border-color: #e2e8f0 !important;
+  }
+
+  .category-bs-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.14) !important;
+    border-color: #4f46e5 !important;
+    color: #4f46e5 !important;
+  }
+
+  .top-course-card {
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+    border: 1px solid #e2e8f0 !important;
+  }
+
+  .top-course-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 30px -8px rgba(15, 23, 42, 0.12) !important;
+  }
+
+  .course-title-link:hover {
+    color: #4f46e5 !important;
+  }
+
+  .course-banner-programming {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+  }
+
+  .course-banner-web_development {
+    background: linear-gradient(135deg, #0284c7, #0ea5e9);
+  }
+
+  .course-banner-data_science {
+    background: linear-gradient(135deg, #7c3aed, #a855f7);
+  }
+
+  .course-banner-design {
+    background: linear-gradient(135deg, #db2777, #ec4899);
+  }
+
+  .course-banner-business {
+    background: linear-gradient(135deg, #059669, #10b981);
+  }
+
+  .course-banner-other {
+    background: linear-gradient(135deg, #334155, #475569);
+  }
+
+  .cta-bs-banner {
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 45%, #4f46e5 100%);
+  }
+</style>
+{% endblock %}
+
 {% block content %}
-<section class="hero">
-    <div class="hero-content">
-        <h1 class="hero-title">
-            Master High-Impact Skills with <span class="gradient-text">World-Class Courses</span>
-        </h1>
+<div class="home-bs-wrapper">
 
-        <p class="hero-subtitle">
-            Unlock your full potential with interactive, project-based courses taught by industry veterans. Learn at your own pace and earn career-defining certificates.
-        </p>
+  <!-- Hero Section -->
+  <section class="hero-bs-section border-bottom py-5">
+    <div class="container py-lg-4">
+      <div class="row justify-content-center">
+        <div class="col-lg-9 text-center">
+          <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-3">
+            Industry-Focused Online Learning
+          </span>
+          <h1 class="display-5 fw-bold text-dark mb-3 lh-sm">
+            Master High-Impact Skills with <span class="hero-gradient-text">World-Class Courses</span>
+          </h1>
+          <p class="lead text-muted mx-auto mb-4" style="max-width: 680px; font-size: 1.08rem;">
+            Unlock your full potential with interactive, project-based courses taught by expert instructors. Learn at your own pace and earn career-defining certificates.
+          </p>
 
-        <form action="{% url 'course_list' %}" method="get" class="hero-search-box">
-            <span style="font-size: 1.25rem; color: var(--slate-400);">🔍</span>
-            <input 
-                type="text" 
-                name="q" 
+          <form action="{% url 'course_list' %}" method="get" class="hero-search-form mx-auto mb-5" style="max-width: 640px;">
+            <div class="input-group input-group-lg bg-white rounded-pill border shadow-sm p-1">
+              <input
+                type="text"
+                name="q"
+                class="form-control border-0 rounded-pill ps-4 fs-6"
                 placeholder="What skill or course are you looking for? (e.g. Django, Data Science...)"
                 autocomplete="off"
-            >
-            <button type="submit" class="btn btn-primary">Find Courses</button>
-        </form>
+                aria-label="Search courses"
+              >
+              <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold fs-6">
+                Find Courses
+              </button>
+            </div>
+          </form>
 
-        <div class="hero-stats">
-            <div class="stat-item">
-                <div class="stat-number">{{ total_courses|default:"5" }}+</div>
-                <div class="stat-label">Active Courses</div>
+          <!-- Platform Stats -->
+          <div class="row row-cols-2 row-cols-md-4 g-3">
+            <div class="col">
+              <div class="card h-100 border bg-white rounded-4 p-3 shadow-sm">
+                <div class="fs-3 fw-bold text-primary lh-1">{{ total_courses|default:"0" }}+</div>
+                <div class="small text-muted fw-medium mt-2">Active Courses</div>
+              </div>
             </div>
-            <div class="stat-item">
-                <div class="stat-number">{{ total_quizzes|default:"5" }}+</div>
-                <div class="stat-label">Interactive Quizzes</div>
+            <div class="col">
+              <div class="card h-100 border bg-white rounded-4 p-3 shadow-sm">
+                <div class="fs-3 fw-bold text-primary lh-1">{{ total_quizzes|default:"0" }}+</div>
+                <div class="small text-muted fw-medium mt-2">Interactive Quizzes</div>
+              </div>
             </div>
-            <div class="stat-item">
-                <div class="stat-number">{{ total_enrolled_students|default:"10" }}+</div>
-                <div class="stat-label">Enrolled Students</div>
+            <div class="col">
+              <div class="card h-100 border bg-white rounded-4 p-3 shadow-sm">
+                <div class="fs-3 fw-bold text-primary lh-1">{{ total_enrolled_students|default:"0" }}+</div>
+                <div class="small text-muted fw-medium mt-2">Enrolled Students</div>
+              </div>
             </div>
-            <div class="stat-item">
-                <div class="stat-number">{{ total_instructors|default:"3" }}+</div>
-                <div class="stat-label">Expert Instructors</div>
+            <div class="col">
+              <div class="card h-100 border bg-white rounded-4 p-3 shadow-sm">
+                <div class="fs-3 fw-bold text-primary lh-1">{{ total_instructors|default:"0" }}+</div>
+                <div class="small text-muted fw-medium mt-2">Expert Instructors</div>
+              </div>
             </div>
+          </div>
         </div>
+      </div>
     </div>
-</section>
+  </section>
 
-<div class="container">
+  <!-- Popular Categories Section -->
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="text-center mb-4">
+        <span class="text-uppercase text-primary fw-bold small" style="letter-spacing: 0.08em;">Explore Topics</span>
+        <h2 class="h2 fw-bold text-dark mt-1 mb-2">Popular Categories</h2>
+        <p class="text-muted mb-0">Choose from our wide variety of disciplines and level up your knowledge.</p>
+      </div>
 
-    <div class="section-header">
-        <span class="section-tag">Explore Topics</span>
-        <h2 class="section-title">Popular Categories</h2>
-        <p class="section-desc">Choose from our wide variety of disciplines and level up your knowledge.</p>
-    </div>
-
-    <div class="categories-grid">
-        <a href="{% url 'course_list' %}?category=programming" class="category-card">
-            <div class="category-icon">💻</div>
-            <div class="category-name">Programming</div>
-        </a>
-        <a href="{% url 'course_list' %}?category=web_development" class="category-card">
-            <div class="category-icon">🌐</div>
-            <div class="category-name">Web Development</div>
-        </a>
-        <a href="{% url 'course_list' %}?category=data_science" class="category-card">
-            <div class="category-icon">📊</div>
-            <div class="category-name">Data Science</div>
-        </a>
-        <a href="{% url 'course_list' %}?category=design" class="category-card">
-            <div class="category-icon">🎨</div>
-            <div class="category-name">Design</div>
-        </a>
-        <a href="{% url 'course_list' %}?category=business" class="category-card">
-            <div class="category-icon">💼</div>
-            <div class="category-name">Business</div>
-        </a>
-    </div>
-
-    <div class="courses-section">
-        <div class="section-header">
-            <span class="section-tag">Top Picks</span>
-            <h2 class="section-title">Featured Courses</h2>
-            <p class="section-desc">Check out our most popular courses curated for your career growth.</p>
+      <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-6 g-3 justify-content-center mt-2">
+        {% for cat_val, cat_label in categories %}
+        <div class="col">
+          <a href="{% url 'course_list' %}?category={{ cat_val }}" class="card h-100 border rounded-4 p-3 text-center text-decoration-none text-dark shadow-sm category-bs-card justify-content-center">
+            <div class="fw-semibold small">{{ cat_label }}</div>
+          </a>
         </div>
-
-        {% if courses %}
-            <div class="course-grid">
-                {% for course in courses %}
-                    <div class="course-card">
-                        <div class="course-card-top bg-{{ course.category|default:'other' }}">
-                            <span class="badge-category">{{ course.get_category_display }}</span>
-                            <span class="course-duration-badge">⏱️ {{ course.duration }}</span>
-                        </div>
-
-                        <div class="course-card-body">
-                            <h3 class="course-title">
-                                <a href="{% url 'course_detail' course.course_id %}">{{ course.title }}</a>
-                            </h3>
-
-                            <p class="course-description">
-                                {{ course.description }}
-                            </p>
-
-                            <div class="course-meta">
-                                <div class="course-instructor">
-                                    <span>👨‍🏫</span>
-                                    <span>
-                                        {% if course.instructor %}
-                                            {{ course.instructor.first_name }} {{ course.instructor.last_name }}
-                                        {% else %}
-                                            Staff Instructor
-                                        {% endif %}
-                                    </span>
-                                </div>
-                            </div>
-
-                            <div class="course-card-footer">
-                                <div class="course-card-price-row">
-                                    <div>
-                                        <span class="course-price-label">Price</span>
-                                        <div class="course-price">₹{{ course.price }}</div>
-                                    </div>
-                                </div>
-                                <div class="course-card-actions">
-                                    <a href="{% url 'course_detail' course.course_id %}" class="btn btn-outline btn-sm">
-                                        View Details
-                                    </a>
-                                    {% if user.is_authenticated %}
-                                        <a href="{% url 'add_to_cart' course.course_id %}" class="btn btn-cart btn-sm" title="Add to Cart">
-                                            🛒 Add to Cart
-                                        </a>
-                                    {% endif %}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                {% endfor %}
-            </div>
-
-            <div style="text-align: center; margin-top: 3.5rem;">
-                <a href="{% url 'course_list' %}" class="btn btn-primary btn-lg">
-                    Browse All Available Courses →
-                </a>
-            </div>
-        {% else %}
-            <div class="empty-state">
-                <div class="empty-state-icon">📚</div>
-                <h3>No courses published yet</h3>
-                <p>New courses are coming soon! Check back later.</p>
-            </div>
-        {% endif %}
+        {% endfor %}
+      </div>
     </div>
+  </section>
 
-    <div style="margin-top: 5rem;">
-        <div class="section-header">
-            <span class="section-tag">Why Us</span>
-            <h2 class="section-title">Designed for Your Success</h2>
-            <p class="section-desc">We deliver the tools, curriculum, and structure to help you master new capabilities.</p>
+  <!-- Top Courses Showcase Section -->
+  <section class="py-5 bg-light border-top border-bottom">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+          <span class="text-uppercase text-primary fw-bold small" style="letter-spacing: 0.08em;">Top Courses</span>
+          <h2 class="h2 fw-bold text-dark mt-1 mb-1">Most Popular Courses</h2>
+          <p class="text-muted mb-0">Ranked by active student enrollments and verified learner ratings.</p>
         </div>
+        <a href="{% url 'course_list' %}" class="btn btn-outline-primary btn-sm rounded-pill px-4 py-2 fw-semibold">
+          Browse All Courses
+        </a>
+      </div>
 
-        <div class="features-grid">
-            <div class="feature-box">
-                <h3>Hands-On Projects</h3>
-                <p>Learn by doing with practical assignments and portfolio-ready exercises that demonstrate real skills.</p>
+      {% if courses %}
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for course in courses %}
+        <div class="col">
+          <div class="card h-100 rounded-4 overflow-hidden shadow-sm bg-white top-course-card">
+            <div class="course-banner-{{ course.category|default:'other' }} px-4 py-3 d-flex justify-content-between align-items-center gap-2">
+              <span class="badge bg-white text-dark rounded-pill px-3 py-1 fw-semibold">
+                {{ course.get_category_display }}
+              </span>
+              {% if course.duration %}
+              <span class="badge bg-dark bg-opacity-25 text-white rounded-pill px-2.5 py-1 fw-medium">
+                {{ course.duration }}
+              </span>
+              {% endif %}
             </div>
 
-            <div class="feature-box">
-                <h3>Secure Instant Checkout</h3>
-                <p>Instant, hassle-free enrollments backed by industry-standard 256-bit Razorpay encryption.</p>
-            </div>
-
-            <div class="feature-box">
-                <h3>Learn on Your Schedule</h3>
-                <p>Lifetime access with no deadlines or rush. Revisit lectures and notes anytime, anywhere.</p>
-            </div>
-
-            <div class="feature-box">
-                <h3>Recognized Certificates</h3>
-                <p>Earn certificates of completion upon finishing courses to showcase on your resume and LinkedIn.</p>
-            </div>
-        </div>
-    </div>
-
-    <div class="cta-banner">
-        <div class="cta-banner-content">
-            <h2>Ready to Start Your Learning Journey?</h2>
-            <p>Join students worldwide expanding their careers. Explore courses or create your account in seconds.</p>
-            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-                {% if user.is_authenticated %}
-                    <a href="{% url 'course_list' %}" class="btn btn-primary btn-lg" style="background: white; color: var(--primary);">Explore All Courses</a>
-                    <a href="{% url 'dashboard' %}" class="btn btn-secondary btn-lg" style="background: rgba(255,255,255,0.15); color: white; border-color: rgba(255,255,255,0.3);">Go to My Dashboard</a>
+            <div class="card-body p-4 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center gap-2 mb-2 flex-wrap">
+                <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2.5 py-1 fw-semibold">
+                  {{ course.top_enrolled_count }} Enrolled
+                </span>
+                {% if course.top_feedback_count > 0 %}
+                <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill px-2.5 py-1 fw-semibold">
+                  {{ course.top_avg_rating|floatformat:1 }} / 5.0 ({{ course.top_feedback_count }})
+                </span>
                 {% else %}
-                    <a href="{% url 'register' %}" class="btn btn-primary btn-lg" style="background: white; color: var(--primary);">Create Free Account</a>
-                    <a href="{% url 'login' %}" class="btn btn-secondary btn-lg" style="background: rgba(255,255,255,0.15); color: white; border-color: rgba(255,255,255,0.3);">Sign In</a>
+                <span class="badge bg-secondary-subtle text-secondary border rounded-pill px-2.5 py-1">
+                  New
+                </span>
                 {% endif %}
+              </div>
+
+              <h3 class="h5 fw-bold mb-2">
+                <a href="{% url 'course_detail' course.course_id %}" class="text-dark text-decoration-none course-title-link">
+                  {{ course.title }}
+                </a>
+              </h3>
+
+              <p class="card-text text-muted small mb-3 flex-grow-1" style="line-height: 1.6;">
+                {{ course.description|truncatewords:22 }}
+              </p>
+
+              <div class="d-flex justify-content-between align-items-center text-muted small pt-2 border-top">
+                <span class="fw-medium text-dark">
+                  {% if course.instructor %}
+                    {{ course.instructor.first_name }} {{ course.instructor.last_name }}
+                  {% else %}
+                    Staff Instructor
+                  {% endif %}
+                </span>
+                <span>{{ course.top_lessons_count }} {{ course.top_lessons_count|pluralize:"Lesson,Lessons" }}</span>
+              </div>
             </div>
+
+            <div class="card-footer bg-white border-top px-4 py-3 d-flex justify-content-between align-items-center gap-2">
+              <div>
+                <span class="d-block text-muted text-uppercase fw-semibold" style="font-size: 0.68rem;">Price</span>
+                <span class="fs-5 fw-bold text-dark">₹{{ course.price }}</span>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <a href="{% url 'course_detail' course.course_id %}" class="btn btn-outline-primary btn-sm rounded-pill px-3 py-1 fw-medium text-nowrap">
+                  View Details
+                </a>
+                {% if user.is_authenticated %}
+                <a href="{% url 'add_to_cart' course.course_id %}" class="btn btn-primary btn-sm rounded-pill px-3 py-1 fw-medium text-nowrap" title="Add to Cart">
+                  Add to Cart
+                </a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
         </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="card border rounded-4 p-5 text-center bg-white shadow-sm">
+        <h3 class="h5 fw-bold text-dark mb-2">No courses published yet</h3>
+        <p class="text-muted mb-0">New courses are coming soon! Check back later.</p>
+      </div>
+      {% endif %}
     </div>
+  </section>
+
+  <!-- Why Us Section -->
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="text-center mb-4">
+        <span class="text-uppercase text-primary fw-bold small" style="letter-spacing: 0.08em;">Why Us</span>
+        <h2 class="h2 fw-bold text-dark mt-1 mb-2">Designed for Your Success</h2>
+        <p class="text-muted mb-0">We deliver the tools, curriculum, and structure to help you master new capabilities.</p>
+      </div>
+
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 mt-1">
+        <div class="col">
+          <div class="card h-100 border rounded-4 p-4 shadow-sm">
+            <h3 class="h6 fw-bold text-dark mb-2">Hands-On Projects</h3>
+            <p class="text-muted small mb-0">Learn by doing with practical assignments and portfolio-ready exercises that demonstrate real skills.</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 border rounded-4 p-4 shadow-sm">
+            <h3 class="h6 fw-bold text-dark mb-2">Secure Instant Checkout</h3>
+            <p class="text-muted small mb-0">Instant, hassle-free enrollments backed by industry-standard 256-bit Razorpay encryption.</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 border rounded-4 p-4 shadow-sm">
+            <h3 class="h6 fw-bold text-dark mb-2">Learn on Your Schedule</h3>
+            <p class="text-muted small mb-0">Lifetime access with no deadlines or rush. Revisit lectures and notes anytime, anywhere.</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 border rounded-4 p-4 shadow-sm">
+            <h3 class="h6 fw-bold text-dark mb-2">Recognized Certificates</h3>
+            <p class="text-muted small mb-0">Earn certificates of completion upon finishing courses to showcase on your resume and LinkedIn.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom CTA Banner -->
+  <section class="pb-5 bg-white">
+    <div class="container">
+      <div class="cta-bs-banner rounded-4 p-4 p-md-5 text-center text-white shadow-sm">
+        <h2 class="h2 fw-bold mb-2">Ready to Start Your Learning Journey?</h2>
+        <p class="text-white-50 mx-auto mb-4" style="max-width: 600px;">
+          Join students worldwide expanding their careers. Explore courses or create your account in seconds.
+        </p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+          {% if user.is_authenticated %}
+          <a href="{% url 'course_list' %}" class="btn btn-light btn-lg rounded-pill px-4 fw-semibold text-primary">
+            Explore All Courses
+          </a>
+          <a href="{% url 'dashboard' %}" class="btn btn-outline-light btn-lg rounded-pill px-4 fw-semibold">
+            Go to My Dashboard
+          </a>
+          {% else %}
+          <a href="{% url 'register' %}" class="btn btn-light btn-lg rounded-pill px-4 fw-semibold text-primary">
+            Create Free Account
+          </a>
+          <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg rounded-pill px-4 fw-semibold">
+            Sign In
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+
 </div>
 {% endblock %}

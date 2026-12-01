@@ -7,635 +7,633 @@
 {% block content %}
 
 <style>
-    .password-input-wrapper {
-        position: relative;
-        width: 100%;
-    }
+ .password-input-wrapper {
+ position: relative;
+ width: 100%;
+ }
 
-    .password-input-wrapper input {
-        width: 100%;
-        box-sizing: border-box;
-        padding-right: 48px !important;
-    }
+ .password-input-wrapper input {
+ width: 100%;
+ box-sizing: border-box;
+ padding-right: 48px !important;
+ }
 
-    .toggle-password {
-        position: absolute;
-        right: 12px;
-        top: 50%;
-        transform: translateY(-50%);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 30px;
-        height: 30px;
-        padding: 0;
-        border: none;
-        border-radius: 6px;
-        background: transparent;
-        color: #64748b;
-        cursor: pointer;
-        z-index: 2;
-        transition: color 0.2s ease, background 0.2s ease;
-    }
+ .toggle-password {
+ position: absolute;
+ right: 12px;
+ top: 50%;
+ transform: translateY(-50%);
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ width: 30px;
+ height: 30px;
+ padding: 0;
+ border: none;
+ border-radius: 6px;
+ background: transparent;
+ color: #64748b;
+ cursor: pointer;
+ z-index: 2;
+ transition: color 0.2s ease, background 0.2s ease;
+ }
 
-    .toggle-password:hover {
-        color: #2563eb;
-        background: #eff6ff;
-    }
+ .toggle-password:hover {
+ color: #2563eb;
+ background: #eff6ff;
+ }
 
-    .toggle-password:focus-visible {
-        outline: 2px solid #2563eb;
-        outline-offset: 2px;
-    }
+ .toggle-password:focus-visible {
+ outline: 2px solid #2563eb;
+ outline-offset: 2px;
+ }
 
-    .toggle-password svg {
-        width: 21px;
-        height: 21px;
-        display: block;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 1.8;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-    }
+ .toggle-password svg {
+ width: 21px;
+ height: 21px;
+ display: block;
+ fill: none;
+ stroke: currentColor;
+ stroke-width: 1.8;
+ stroke-linecap: round;
+ stroke-linejoin: round;
+ }
 
-    .toggle-password .icon-eye-off {
-        display: none;
-    }
+ .toggle-password .icon-eye-off {
+ display: none;
+ }
 
-    .toggle-password.is-visible .icon-eye {
-        display: none;
-    }
+ .toggle-password.is-visible .icon-eye {
+ display: none;
+ }
 
-    .toggle-password.is-visible .icon-eye-off {
-        display: block;
-    }
+ .toggle-password.is-visible .icon-eye-off {
+ display: block;
+ }
 </style>
 
 <div class="auth-wrapper">
-    <div class="auth-card-modern auth-card-wide">
+ <div class="auth-card-modern auth-card-wide">
 
-        <div class="auth-header">
-            <h1 class="auth-title">Create Your Account</h1>
-            <p class="auth-subtitle">
-                Join thousands of students and instructors today.
-                It only takes a minute!
-            </p>
-        </div>
+ <div class="auth-header">
+ <h1 class="auth-title">Create Your Account</h1>
+ <p class="auth-subtitle">
+ Join thousands of students and instructors today.
+ It only takes a minute!
+ </p>
+ </div>
 
-        <form method="post" id="registrationForm">
-            {% csrf_token %}
+ <form method="post" id="registrationForm">
+ {% csrf_token %}
 
-            {% if form.non_field_errors %}
-                <div class="alert alert-danger">
-                    <span>⚠️ {{ form.non_field_errors|join:", " }}</span>
-                </div>
-            {% endif %}
+ {% if form.non_field_errors %}
+ <div class="alert alert-danger">
+ <span> {{ form.non_field_errors|join:", " }}</span>
+ </div>
+ {% endif %}
 
-            <div style="margin-bottom: 1.5rem;">
-                <h3 style="
-                    font-size: 1rem;
-                    color: var(--slate-900);
-                    margin-bottom: 0.85rem;
-                    padding-bottom: 0.4rem;
-                    border-bottom: 1px solid var(--slate-200);
-                ">
-                     Account Credentials
-                </h3>
+ <div style="margin-bottom: 1.5rem;">
+ <h3 style="
+ font-size: 1rem;
+ color: var(--slate-900);
+ margin-bottom: 0.85rem;
+ padding-bottom: 0.4rem;
+ border-bottom: 1px solid var(--slate-200);
+ ">
+ Account Credentials
+ </h3>
 
-                <div class="form-row">
+ <div class="form-row">
 
-                    <div class="form-group">
-                        <label for="{{ form.username.id_for_label }}">
-                            Username
-                            <span style="color: var(--danger)">*</span>
-                        </label>
+ <div class="form-group">
+ <label for="{{ form.username.id_for_label }}">
+ Username
+ <span style="color: var(--danger)">*</span>
+ </label>
 
-                        {{ form.username }}
+ {{ form.username }}
 
-                        {% if form.username.errors %}
-                            <div style="color: var(--danger); font-size: 0.82rem; margin-top: 0.35rem;">
-                                {{ form.username.errors.0 }}
-                            </div>
-                        {% endif %}
-                    </div>
+ {% if form.username.errors %}
+ <div style="color: var(--danger); font-size: 0.82rem; margin-top: 0.35rem;">
+ {{ form.username.errors.0 }}
+ </div>
+ {% endif %}
+ </div>
 
-                    <div class="form-group">
-                        <label for="{{ form.email.id_for_label }}">
-                            Email Address
-                            <span style="color: var(--danger)">*</span>
-                        </label>
+ <div class="form-group">
+ <label for="{{ form.email.id_for_label }}">
+ Email Address
+ <span style="color: var(--danger)">*</span>
+ </label>
 
-                        {{ form.email }}
+ {{ form.email }}
 
-                        <div id="emailError"
-                            style="color: var(--danger); font-size: 0.82rem; margin-top: 0.35rem; display:none;">
-                        </div>
+ 
 
-                        {% if form.email.errors %}
-                            <div style="color: var(--danger); font-size: 0.82rem; margin-top: 0.35rem;">
-                                {{ form.email.errors.0 }}
-                            </div>
-                        {% endif %}
-                    </div>
+ {% if form.email.errors %}
+ <div style="color: var(--danger); font-size: 0.82rem; margin-top: 0.35rem;">
+ {{ form.email.errors.0 }}
+ </div>
+ {% endif %}
+ </div>
 
-                </div>
+ </div>
 
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="{{ form.password.id_for_label }}">
-                            Password
-                            <span style="color: var(--danger)">*</span>
-                        </label>
+ <div class="form-row">
+ <div class="form-group">
+ <label for="{{ form.password.id_for_label }}">
+ Password
+ <span style="color: var(--danger)">*</span>
+ </label>
 
-                        <div class="password-input-wrapper">
-                            {{ form.password }}
+ <div class="password-input-wrapper">
+ {{ form.password }}
 
-                            <button
-                                type="button"
-                                class="toggle-password"
-                                data-target="{{ form.password.id_for_label }}"
-                                aria-label="Show password"
-                                aria-pressed="false"
-                                title="Show password"
-                            >
-                                <svg
-                                    class="icon-eye"
-                                    viewBox="0 0 24 24"
-                                    aria-hidden="true"
-                                >
-                                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
-                                    <circle cx="12" cy="12" r="3"/>
-                                </svg>
+ <button
+ type="button"
+ class="toggle-password"
+ data-target="{{ form.password.id_for_label }}"
+ aria-label="Show password"
+ aria-pressed="false"
+ title="Show password"
+ >
+ <svg
+ class="icon-eye"
+ viewBox="0 0 24 24"
+ aria-hidden="true"
+ >
+ <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+ <circle cx="12" cy="12" r="3"/>
+ </svg>
 
-                                <svg
-                                    class="icon-eye-off"
-                                    viewBox="0 0 24 24"
-                                    aria-hidden="true"
-                                >
-                                    <path d="M3 3l18 18"/>
-                                    <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
-                                    <path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.9"/>
-                                    <path d="M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7c1.3 0 2.5-.3 3.6-.8"/>
-                                </svg>
-                            </button>
-                        </div>
+ <svg
+ class="icon-eye-off"
+ viewBox="0 0 24 24"
+ aria-hidden="true"
+ >
+ <path d="M3 3l18 18"/>
+ <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+ <path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.9"/>
+ <path d="M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7c1.3 0 2.5-.3 3.6-.8"/>
+ </svg>
+ </button>
+ </div>
 
-                        {% if form.password.errors %}
-                            <div style="color: var(--danger); font-size: 0.82rem; margin-top: 0.35rem;">
-                                {{ form.password.errors.0 }}
-                            </div>
-                        {% else %}
-                            <div class="form-help">
-                                Password must be exactly 8 characters long.
-                            </div>
-                        {% endif %}
-                    </div>
+ {% if form.password.errors %}
+ <div style="color: var(--danger); font-size: 0.82rem; margin-top: 0.35rem;">
+ {{ form.password.errors.0 }}
+ </div>
+ {% else %}
+ <div class="form-help">
+ Password must be exactly 8 characters long.
+ </div>
+ {% endif %}
+ </div>
 
-                    <div class="form-group">
-                        <label for="{{ form.confirm_password.id_for_label }}">
-                            Confirm Password
-                            <span style="color: var(--danger)">*</span>
-                        </label>
+ <div class="form-group">
+ <label for="{{ form.confirm_password.id_for_label }}">
+ Confirm Password
+ <span style="color: var(--danger)">*</span>
+ </label>
 
-                        <div class="password-input-wrapper">
-                            {{ form.confirm_password }}
+ <div class="password-input-wrapper">
+ {{ form.confirm_password }}
 
-                            <button
-                                type="button"
-                                class="toggle-password"
-                                data-target="{{ form.confirm_password.id_for_label }}"
-                                aria-label="Show password"
-                                aria-pressed="false"
-                                title="Show password"
-                            >
-                                <svg
-                                    class="icon-eye"
-                                    viewBox="0 0 24 24"
-                                    aria-hidden="true"
-                                >
-                                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
-                                    <circle cx="12" cy="12" r="3"/>
-                                </svg>
+ <button
+ type="button"
+ class="toggle-password"
+ data-target="{{ form.confirm_password.id_for_label }}"
+ aria-label="Show password"
+ aria-pressed="false"
+ title="Show password"
+ >
+ <svg
+ class="icon-eye"
+ viewBox="0 0 24 24"
+ aria-hidden="true"
+ >
+ <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+ <circle cx="12" cy="12" r="3"/>
+ </svg>
 
-                                <svg
-                                    class="icon-eye-off"
-                                    viewBox="0 0 24 24"
-                                    aria-hidden="true"
-                                >
-                                    <path d="M3 3l18 18"/>
-                                    <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
-                                    <path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.9"/>
-                                    <path d="M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7c1.3 0 2.5-.3 3.6-.8"/>
-                                </svg>
-                            </button>
-                        </div>
+ <svg
+ class="icon-eye-off"
+ viewBox="0 0 24 24"
+ aria-hidden="true"
+ >
+ <path d="M3 3l18 18"/>
+ <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+ <path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.9"/>
+ <path d="M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7c1.3 0 2.5-.3 3.6-.8"/>
+ </svg>
+ </button>
+ </div>
 
-                        {% if form.confirm_password.errors %}
-                            <div style="color: var(--danger); font-size: 0.82rem; margin-top: 0.35rem;">
-                                {{ form.confirm_password.errors.0 }}
-                            </div>
-                        {% endif %}
-                    </div>
+ {% if form.confirm_password.errors %}
+ <div style="color: var(--danger); font-size: 0.82rem; margin-top: 0.35rem;">
+ {{ form.confirm_password.errors.0 }}
+ </div>
+ {% endif %}
+ </div>
 
-                </div>
-            </div>
+ </div>
+ </div>
 
-            <div style="margin-bottom: 1.5rem;">
-                <h3 style="
-                    font-size: 1rem;
-                    color: var(--slate-900);
-                    margin-bottom: 0.85rem;
-                    padding-bottom: 0.4rem;
-                    border-bottom: 1px solid var(--slate-200);
-                ">
-                     Select Your Role
-                </h3>
+ <div style="margin-bottom: 1.5rem;">
+ <h3 style="
+ font-size: 1rem;
+ color: var(--slate-900);
+ margin-bottom: 0.85rem;
+ padding-bottom: 0.4rem;
+ border-bottom: 1px solid var(--slate-200);
+ ">
+ Select Your Role
+ </h3>
 
-                <div class="form-group">
-                    <label for="{{ form.role.id_for_label }}">
-                        Account Type
-                        <span style="color: var(--danger)">*</span>
-                    </label>
+ <div class="form-group">
+ <label for="{{ form.role.id_for_label }}">
+ Account Type
+ <span style="color: var(--danger)">*</span>
+ </label>
 
-                    {{ form.role }}
+ {{ form.role }}
 
-                    {% if form.role.errors %}
-                        <div style="color: var(--danger); font-size: 0.82rem; margin-top: 0.35rem;">
-                            {{ form.role.errors.0 }}
-                        </div>
-                    {% endif %}
+ {% if form.role.errors %}
+ <div style="color: var(--danger); font-size: 0.82rem; margin-top: 0.35rem;">
+ {{ form.role.errors.0 }}
+ </div>
+ {% endif %}
 
-                    <div class="form-help">
-                        Choose <strong>Student</strong> to enroll in courses, or
-                        <strong>Instructor</strong> to manage your courses.
-                    </div>
-                </div>
-            </div>
+ <div class="form-help">
+ Choose <strong>Student</strong> to enroll in courses, or
+ <strong>Instructor</strong> to manage your courses.
+ </div>
+ </div>
+ </div>
 
-            <div style="margin-bottom: 1.75rem;">
-                <h3 style="
-                    font-size: 1rem;
-                    color: var(--slate-900);
-                    margin-bottom: 0.85rem;
-                    padding-bottom: 0.4rem;
-                    border-bottom: 1px solid var(--slate-200);
-                ">
-                     Profile Details
-                </h3>
+ <div style="margin-bottom: 1.75rem;">
+ <h3 style="
+ font-size: 1rem;
+ color: var(--slate-900);
+ margin-bottom: 0.85rem;
+ padding-bottom: 0.4rem;
+ border-bottom: 1px solid var(--slate-200);
+ ">
+ Profile Details
+ </h3>
 
-                <div class="form-row">
+ <div class="form-row">
 
-                    <div class="form-group">
-                        <label for="{{ form.first_name.id_for_label }}">
-                            First Name
-                            <span style="color: var(--danger)">*</span>
-                        </label>
+ <div class="form-group">
+ <label for="{{ form.first_name.id_for_label }}">
+ First Name
+ <span style="color: var(--danger)">*</span>
+ </label>
 
-                        {{ form.first_name }}
+ {{ form.first_name }}
 
-                        {% if form.first_name.errors %}
-                            <div style="color: var(--danger); font-size: 0.82rem; margin-top: 0.35rem;">
-                                {{ form.first_name.errors.0 }}
-                            </div>
-                        {% endif %}
-                    </div>
+ {% if form.first_name.errors %}
+ <div style="color: var(--danger); font-size: 0.82rem; margin-top: 0.35rem;">
+ {{ form.first_name.errors.0 }}
+ </div>
+ {% endif %}
+ </div>
 
-                    <div class="form-group">
-                        <label for="{{ form.last_name.id_for_label }}">
-                            Last Name
-                        </label>
+ <div class="form-group">
+ <label for="{{ form.last_name.id_for_label }}">
+ Last Name
+ </label>
 
-                        {{ form.last_name }}
+ {{ form.last_name }}
 
-                        {% if form.last_name.errors %}
-                            <div style="color: var(--danger); font-size: 0.82rem; margin-top: 0.35rem;">
-                                {{ form.last_name.errors.0 }}
-                            </div>
-                        {% endif %}
-                    </div>
+ {% if form.last_name.errors %}
+ <div style="color: var(--danger); font-size: 0.82rem; margin-top: 0.35rem;">
+ {{ form.last_name.errors.0 }}
+ </div>
+ {% endif %}
+ </div>
 
-                </div>
+ </div>
 
-                <div class="form-row">
+ <div class="form-row">
 
-                    <div class="form-group">
-                        <label for="{{ form.phone.id_for_label }}">
-                            Phone Number
-                            <span style="color: var(--danger)">*</span>
-                        </label>
+ <div class="form-group">
+ <label for="{{ form.phone.id_for_label }}">
+ Phone Number
+ <span style="color: var(--danger)">*</span>
+ </label>
 
-                        {{ form.phone }}
+ {{ form.phone }}
 
-                        {% if form.phone.errors %}
-                            <div style="color: var(--danger); font-size: 0.82rem; margin-top: 0.35rem;">
-                                {{ form.phone.errors.0 }}
-                            </div>
-                        {% endif %}
-                    </div>
+ {% if form.phone.errors %}
+ <div style="color: var(--danger); font-size: 0.82rem; margin-top: 0.35rem;">
+ {{ form.phone.errors.0 }}
+ </div>
+ {% endif %}
+ </div>
 
-                    <div class="form-group">
-                        <label for="{{ form.address.id_for_label }}">
-                            Address / City
-                        </label>
+ <div class="form-group">
+ <label for="{{ form.address.id_for_label }}">
+ Address / City
+ </label>
 
-                        {{ form.address }}
+ {{ form.address }}
 
-                        {% if form.address.errors %}
-                            <div style="color: var(--danger); font-size: 0.82rem; margin-top: 0.35rem;">
-                                {{ form.address.errors.0 }}
-                            </div>
-                        {% endif %}
-                    </div>
+ {% if form.address.errors %}
+ <div style="color: var(--danger); font-size: 0.82rem; margin-top: 0.35rem;">
+ {{ form.address.errors.0 }}
+ </div>
+ {% endif %}
+ </div>
 
-                </div>
+ </div>
 
-                <div class="form-group" style="margin-top: 0.5rem;">
-                    <label for="{{ form.specialization.id_for_label }}">
-                        Specialization / Domain
-                    </label>
+ <div class="form-group" style="margin-top: 0.5rem;">
+ <label for="{{ form.specialization.id_for_label }}">
+ Specialization / Domain
+ </label>
 
-                    {{ form.specialization }}
+ {{ form.specialization }}
 
-                    {% if form.specialization.errors %}
-                        <div style="color: var(--danger); font-size: 0.82rem; margin-top: 0.35rem;">
-                            {{ form.specialization.errors.0 }}
-                        </div>
-                    {% endif %}
+ {% if form.specialization.errors %}
+ <div style="color: var(--danger); font-size: 0.82rem; margin-top: 0.35rem;">
+ {{ form.specialization.errors.0 }}
+ </div>
+ {% endif %}
 
-                    <div class="form-help">
-                        Applicable if registering as Instructor
-                        (e.g. Web Development, Data Science, UI/UX).
-                    </div>
-                </div>
-            </div>
+ <div class="form-help">
+ Applicable if registering as Instructor
+ (e.g. Web Development, Data Science, UI/UX).
+ </div>
+ </div>
+ </div>
 
-            <button
-                type="submit"
-                class="btn btn-primary btn-block btn-lg"
-            >
-                Create Account &amp; Get Started →
-            </button>
+ <button
+ type="submit"
+ class="btn btn-primary btn-block btn-lg"
+ >
+ Create Account &amp; Get Started →
+ </button>
 
-        </form>
+ </form>
 
-        <div class="auth-divider">
-            <span>OR</span>
-        </div>
+ <div class="auth-divider">
+ <span>OR</span>
+ </div>
 
-        <div class="auth-links">
-            <p>
-                Already have an account?
-                <a href="{% url 'login' %}">Sign in here</a>
-            </p>
-        </div>
+ <div class="auth-links">
+ <p>
+ Already have an account?
+ <a href="{% url 'login' %}">Sign in here</a>
+ </p>
+ </div>
 
-    </div>
+ </div>
 </div>
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-    const toggleButtons = document.querySelectorAll(".toggle-password");
+ const toggleButtons = document.querySelectorAll(".toggle-password");
 
-    toggleButtons.forEach(function (button) {
-        button.addEventListener("click", function () {
-            const inputId = button.getAttribute("data-target");
-            const passwordInput = document.getElementById(inputId);
+ toggleButtons.forEach(function (button) {
+ button.addEventListener("click", function () {
+ const inputId = button.getAttribute("data-target");
+ const passwordInput = document.getElementById(inputId);
 
-            if (!passwordInput) {
-                return;
-            }
+ if (!passwordInput) {
+ return;
+ }
 
-            const showPassword = passwordInput.type === "password";
+ const showPassword = passwordInput.type === "password";
 
-            passwordInput.type = showPassword ? "text" : "password";
+ passwordInput.type = showPassword ? "text" : "password";
 
-            button.classList.toggle("is-visible", showPassword);
+ button.classList.toggle("is-visible", showPassword);
 
-            button.setAttribute(
-                "aria-label",
-                showPassword ? "Hide password" : "Show password"
-            );
+ button.setAttribute(
+ "aria-label",
+ showPassword ? "Hide password" : "Show password"
+ );
 
-            button.setAttribute(
-                "title",
-                showPassword ? "Hide password" : "Show password"
-            );
+ button.setAttribute(
+ "title",
+ showPassword ? "Hide password" : "Show password"
+ );
 
-            button.setAttribute(
-                "aria-pressed",
-                String(showPassword)
-            );
-        });
-    });
+ button.setAttribute(
+ "aria-pressed",
+ String(showPassword)
+ );
+ });
+ });
 });
 </script>
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
 
-    const form = document.getElementById("registrationForm");
-    const username = document.getElementById("id_username");
-    const email = document.getElementById("id_email");
-    const emailError = document.getElementById("emailError");
-    const password = document.getElementById("id_password");
-    const confirmPassword = document.getElementById("id_confirm_password");
-    const role = document.getElementById("id_role");
-    const firstName = document.getElementById("id_first_name");
-    const lastName = document.getElementById("id_last_name");
-    const phone = document.getElementById("id_phone");
-    const address = document.getElementById("id_address");
-    const specialization = document.getElementById("id_specialization");
+ const form = document.getElementById("registrationForm");
+ const username = document.getElementById("id_username");
+ const email = document.getElementById("id_email");
+ const emailError = document.getElementById("emailError");
+ const password = document.getElementById("id_password");
+ const confirmPassword = document.getElementById("id_confirm_password");
+ const role = document.getElementById("id_role");
+ const firstName = document.getElementById("id_first_name");
+ const lastName = document.getElementById("id_last_name");
+ const phone = document.getElementById("id_phone");
+ const address = document.getElementById("id_address");
+ const specialization = document.getElementById("id_specialization");
 
-    if (username) {
-        username.maxLength = 25;
-        username.minLength = 3;
-        username.required = true;
+ if (username) {
+ username.maxLength = 25;
+ username.minLength = 3;
+ username.required = true;
 
-        username.addEventListener("input", function () {
-            this.value = this.value
-                .replace(/[^a-zA-Z0-9_]/g, "")
-                .slice(0, 25);
-        });
-    }
+ username.addEventListener("input", function () {
+ this.value = this.value
+ .replace(/[^a-zA-Z0-9_]/g, "")
+ .slice(0, 25);
+ });
+ }
 
-    if (email) {
-        email.required = true;
-        email.maxLength = 254;
+ if (email) {
+ email.required = true;
+ email.maxLength = 254;
 
-        function validateGmail() {
-            const value = email.value.trim();
-            const valid = /^[A-Za-z0-9._%+-]+@gmail\.com$/i.test(value);
+ function validateGmail() {
+ const value = email.value.trim();
+ const valid = /^[A-Za-z0-9._%+-]+@gmail\.com$/i.test(value);
 
-        if (value === "") {
-            emailError.textContent = "Email address is required.";
-            emailError.style.display = "block";
-            email.setCustomValidity("Email address is required.");
-            return false;
-        }
+ if (value === "") {
+ emailError.textContent = "Email address is required.";
+ emailError.style.display = "block";
+ email.setCustomValidity("Email address is required.");
+ return false;
+ }
 
-        if (!valid) {
-            emailError.textContent =
-                "Invalid email format! Only @gmail.com addresses are allowed.";
-            emailError.style.display = "block";
-            email.setCustomValidity("Only valid @gmail.com addresses are allowed.");
-            return false;
-        }
+ if (!valid) {
+ emailError.textContent =
+ "Invalid email format! Only @gmail.com addresses are allowed.";
+ emailError.style.display = "block";
+ email.setCustomValidity("Only valid @gmail.com addresses are allowed.");
+ return false;
+ }
 
-        emailError.style.display = "none";
-        email.setCustomValidity("");
-        return true;
-    }
+ emailError.style.display = "none";
+ email.setCustomValidity("");
+ return true;
+ }
 
-        email.addEventListener("input", function () {
-            this.value = this.value.replace(/\s/g, "");
-            const ending = this.value.toLowerCase().indexOf("@gmail.com");
+ email.addEventListener("input", function () {
+ this.value = this.value.replace(/\s/g, "");
+ const ending = this.value.toLowerCase().indexOf("@gmail.com");
 
-             if (ending !== -1) {
-            this.value = this.value.substring(0, ending + 10);
-        }
-           if (this.value.toLowerCase().endsWith("@gmail.com")) {
-            validateGmail();
-        } else {
-            emailError.style.display = "none";
-            email.setCustomValidity("");
-        }
-    });
+ if (ending !== -1) {
+ this.value = this.value.substring(0, ending + 10);
+ }
+ if (this.value.toLowerCase().endsWith("@gmail.com")) {
+ validateGmail();
+ } else {
+ emailError.style.display = "none";
+ email.setCustomValidity("");
+ }
+ });
 
-    email.addEventListener("blur", validateGmail);
+ email.addEventListener("blur", validateGmail);
 }
 
-    [password, confirmPassword].forEach(function (field) {
-        if (field) {
-            field.required = true;
-            field.minLength = 8;
-            field.maxLength = 15;
-        }
+ [password, confirmPassword].forEach(function (field) {
+ if (field) {
+ field.required = true;
+ field.minLength = 8;
+ field.maxLength = 15;
+ }
 
-        field.addEventListener("input", function () {
-            this.value = this.value.slice(0, 15);
-        });
-    }
+ field.addEventListener("input", function () {
+ this.value = this.value.slice(0, 15);
+ });
+ }
 });
 
 function checkPasswordMatch() {
-    if (!password || !confirmPassword) return;
+ if (!password || !confirmPassword) return;
 
-    confirmPassword.setCustomValidity(
-        confirmPassword.value &&
-        confirmPassword.value !== password.value
-            ? "Passwords do not match."
-            : ""
-    );
+ confirmPassword.setCustomValidity(
+ confirmPassword.value &&
+ confirmPassword.value !== password.value
+ ? "Passwords do not match."
+ : ""
+ );
 }
 
 if (password && confirmPassword) {
-    password.addEventListener("input", checkPasswordMatch);
-    confirmPassword.addEventListener("input", checkPasswordMatch);
+ password.addEventListener("input", checkPasswordMatch);
+ confirmPassword.addEventListener("input", checkPasswordMatch);
 }
 
-    [firstName, lastName].forEach(function (field) {
-        if (field) {
-            field.maxLength = 50;
+ [firstName, lastName].forEach(function (field) {
+ if (field) {
+ field.maxLength = 50;
 
-            field.addEventListener("input", function () {
-                this.value = this.value.replace(/[^a-zA-Z ]/g, "");
-            });
-        }
-    });
+ field.addEventListener("input", function () {
+ this.value = this.value.replace(/[^a-zA-Z ]/g, "");
+ });
+ }
+ });
 
-    if (firstName) {
-        firstName.required = true;
-    }
+ if (firstName) {
+ firstName.required = true;
+ }
 
-    if (phone) {
-        phone.required = true;
-        phone.maxLength = 10;
-        phone.minLength = 10;
-        phone.inputMode = "numeric";
+ if (phone) {
+ phone.required = true;
+ phone.maxLength = 10;
+ phone.minLength = 10;
+ phone.inputMode = "numeric";
 
-        phone.addEventListener("input", function () {
-            this.value = this.value.replace(/\D/g, "").slice(0, 10);
-            this.setCustomValidity("");
-        });
+ phone.addEventListener("input", function () {
+ this.value = this.value.replace(/\D/g, "").slice(0, 10);
+ this.setCustomValidity("");
+ });
 
-        phone.addEventListener("blur", function () {
-            const valid = /^[6-9][0-9]{9}$/.test(this.value);
+ phone.addEventListener("blur", function () {
+ const valid = /^[6-9][0-9]{9}$/.test(this.value);
 
-            this.setCustomValidity(
-                this.value && !valid
-                    ? "Enter a valid 10-digit mobile number starting with 6, 7, 8 or 9."
-                    : ""
-            );
-        });
-    }
+ this.setCustomValidity(
+ this.value && !valid
+ ? "Enter a valid 10-digit mobile number starting with 6, 7, 8 or 9."
+ : ""
+ );
+ });
+ }
 
-    if (address) {
-        address.maxLength = 250;
-    }
-    function checkPasswordMatch() {
-        if (!password || !confirmPassword) return;
+ if (address) {
+ address.maxLength = 250;
+ }
+ function checkPasswordMatch() {
+ if (!password || !confirmPassword) return;
 
-        confirmPassword.setCustomValidity(
-            confirmPassword.value &&
-            confirmPassword.value !== password.value
-                ? "Passwords do not match."
-                : ""
-        );
-    }
+ confirmPassword.setCustomValidity(
+ confirmPassword.value &&
+ confirmPassword.value !== password.value
+ ? "Passwords do not match."
+ : ""
+ );
+ }
 
-    if (password && confirmPassword) {
-        password.addEventListener("input", checkPasswordMatch);
-        confirmPassword.addEventListener("input", checkPasswordMatch);
-    }
+ if (password && confirmPassword) {
+ password.addEventListener("input", checkPasswordMatch);
+ confirmPassword.addEventListener("input", checkPasswordMatch);
+ }
 
-    function checkSpecialization() {
-        if (!role || !specialization) return;
-        const selectedRole = role.value.toLowerCase();
-        const isInstructor = selectedRole.includes("instructor");
-        specialization.required = isInstructor;
-        const specializationGroup = specialization.closest(".form-group");
-        if (specializationGroup) {
-            specializationGroup.style.display =
-                isInstructor ? "" : "none";
-        }
+ function checkSpecialization() {
+ if (!role || !specialization) return;
+ const selectedRole = role.value.toLowerCase();
+ const isInstructor = selectedRole.includes("instructor");
+ specialization.required = isInstructor;
+ const specializationGroup = specialization.closest(".form-group");
+ if (specializationGroup) {
+ specializationGroup.style.display =
+ isInstructor ? "" : "none";
+ }
 
-        if (!isInstructor) {
-            specialization.value = "";
-        }
-    }
+ if (!isInstructor) {
+ specialization.value = "";
+ }
+ }
 
-    if (role) {
-        role.addEventListener("change", checkSpecialization);
-        checkSpecialization();
-    }
+ if (role) {
+ role.addEventListener("change", checkSpecialization);
+ checkSpecialization();
+ }
 
-    if (form) {
-        form.addEventListener("submit", function (event) {
-            checkPasswordMatch();
-            if (phone) {
-                phone.setCustomValidity(
-                    phone.value && !/^[6-9][0-9]{9}$/.test(phone.value)
-                        ? "Enter a valid 10-digit mobile number."
-                        : ""
-                );
-            }
-            if (email) {
-                const validEmail =
-                    /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email.value);
+ if (form) {
+ form.addEventListener("submit", function (event) {
+ checkPasswordMatch();
+ if (phone) {
+ phone.setCustomValidity(
+ phone.value && !/^[6-9][0-9]{9}$/.test(phone.value)
+ ? "Enter a valid 10-digit mobile number."
+ : ""
+ );
+ }
+ if (email) {
+ const validEmail =
+ /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email.value);
 
-                email.setCustomValidity(
-                    email.value && !validEmail
-                        ? "Enter a valid email address."
-                        : ""
-                );
-            }
-            if (!form.checkValidity()) {
-                event.preventDefault();
-                form.reportValidity();
-            }
-        });
-    }
+ email.setCustomValidity(
+ email.value && !validEmail
+ ? "Enter a valid email address."
+ : ""
+ );
+ }
+ if (!form.checkValidity()) {
+ event.preventDefault();
+ form.reportValidity();
+ }
+ });
+ }
 });
 </script>
 

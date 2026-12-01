@@ -6,215 +6,213 @@
 {% block admin_content %}
 <div class="mb-4">
 
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-        <div>
-            <h1 class="h3 fw-bold text-dark mb-1">
-                Payments & Revenue Reconciliation
-            </h1>
-            <p class="text-muted small mb-0">
-                Audit live Razorpay transaction orders, verify customer payment IDs, and track realized platform revenue.
-            </p>
-        </div>
-    </div>
+ <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+ <div>
+ <h1 class="h3 fw-bold text-dark mb-1">
+ Payments & Revenue Reconciliation
+ </h1>
+ <p class="text-muted small mb-0">
+ Audit live Razorpay transaction orders, verify customer payment IDs, and track realized platform revenue.
+ </p>
+ </div>
+ </div>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; margin-bottom: 1.75rem;">
-        <div class="admin-stat-card">
-            <div class="admin-stat-top">
-                <span class="admin-stat-label">Realized Revenue</span>
-            </div>
-            <div class="admin-stat-value text-success">
-                ₹{{ paid_volume|floatformat:2 }}
-            </div>
-            <div class="admin-stat-footer">
-                <span class="text-muted small">Bank collections</span>
-            </div>
-        </div>
+ <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; margin-bottom: 1.75rem;">
+ <div class="admin-stat-card">
+ <div class="admin-stat-top">
+ <span class="admin-stat-label">Realized Revenue</span>
+ </div>
+ <div class="admin-stat-value text-success">
+ ₹{{ paid_volume|floatformat:2 }}
+ </div>
+ <div class="admin-stat-footer">
+ <span class="text-muted small">Bank collections</span>
+ </div>
+ </div>
 
-        <div class="admin-stat-card">
-            <div class="admin-stat-top">
-                <span class="admin-stat-label">Gross Order Volume</span>
-                
-            </div>
-            <div class="admin-stat-value text-dark">
-                ₹{{ total_volume|floatformat:2 }}
-            </div>
-            <div class="admin-stat-footer">
-                <span class="badge bg-light text-secondary border rounded-pill px-2 py-0.5">All Orders</span>
-                <span class="text-muted small">Cart checkouts</span>
-            </div>
-        </div>
+ <div class="admin-stat-card">
+ <div class="admin-stat-top">
+ <span class="admin-stat-label">Gross Order Volume</span>
+ 
+ </div>
+ <div class="admin-stat-value text-dark">
+ ₹{{ total_volume|floatformat:2 }}
+ </div>
+ <div class="admin-stat-footer">
+ <span class="badge bg-light text-secondary border rounded-pill px-2 py-0.5">All Orders</span>
+ <span class="text-muted small">Cart checkouts</span>
+ </div>
+ </div>
 
-        <div class="admin-stat-card">
-            <div class="admin-stat-top">
-                <span class="admin-stat-label">Successful Invoices</span>
-            </div>
-            <div class="admin-stat-value text-primary">
-                {{ paid_tx }}
-            </div>
-            <div class="admin-stat-footer">
-                <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-0.5">Paid Orders</span>
-                <span class="text-muted small">Completed payments</span>
-            </div>
-        </div>
+ <div class="admin-stat-card">
+ <div class="admin-stat-top">
+ <span class="admin-stat-label">Successful Invoices</span>
+ </div>
+ <div class="admin-stat-value text-primary">
+ {{ paid_tx }}
+ </div>
+ <div class="admin-stat-footer">
+ <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-0.5">Paid Orders</span>
+ <span class="text-muted small">Completed payments</span>
+ </div>
+ </div>
 
-        <div class="admin-stat-card">
-            <div class="admin-stat-top">
-                <span class="admin-stat-label">Total Transactions</span>
-            </div>
-            <div class="admin-stat-value text-secondary">
-                {{ total_tx }}
-            </div>
-            <div class="admin-stat-footer">
-                <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2 py-0.5">Gateway Records</span>
-                <span class="text-muted small">Total attempts</span>
-            </div>
-        </div>
-    </div>
+ <div class="admin-stat-card">
+ <div class="admin-stat-top">
+ <span class="admin-stat-label">Total Transactions</span>
+ </div>
+ <div class="admin-stat-value text-secondary">
+ {{ total_tx }}
+ </div>
+ <div class="admin-stat-footer">
+ <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2 py-0.5">Gateway Records</span>
+ <span class="text-muted small">Total attempts</span>
+ </div>
+ </div>
+ </div>
 
-    <div class="admin-toolbar-box">
-        <form method="get" class="d-flex align-items-center justify-content-between flex-wrap gap-3">
-            <div class="input-group" style="flex: 1 1 320px; max-width: 480px;">
-                <span class="input-group-text bg-white border-end-0 text-muted ps-3">
-                    <i class="bi bi-search"></i>
-                </span>
-                <input type="text" name="q" value="{{ search_query }}" class="form-control border-start-0 ps-1" placeholder="Search order ID, payment ID, or email..." aria-label="Search payments">
-            </div>
+ <div class="admin-toolbar-box">
+ <form method="get" class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+ <div class="input-group" style="flex: 1 1 320px; max-width: 480px;">
+ 
+ <input type="text" name="q" value="{{ search_query }}" class="form-control border-start-0 ps-1" placeholder="Search order ID, payment ID, or email..." aria-label="Search payments">
+ </div>
 
-            <div class="d-flex align-items-center gap-2.5 flex-wrap">
-                <div class="d-flex align-items-center gap-1.5">
-                    <label class="text-muted small fw-semibold text-nowrap d-none d-sm-inline">
-                        <i class="bi bi-funnel me-1"></i>Status:
-                    </label>
-                    <select name="status" class="form-select form-select-sm rounded-pill border" style="min-width: 190px;" onchange="this.form.submit()" title="Filter by Payment Status">
-                        <option value="all" {% if status_filter == 'all' or not status_filter %}selected{% endif %}>All Orders ({{ total_tx }})</option>
-                        <option value="paid" {% if status_filter == 'paid' or status_filter == 'verified' %}selected{% endif %}>Paid / Verified ({{ paid_tx }})</option>
-                        <option value="created" {% if status_filter == 'created' %}selected{% endif %}>Pending / Created</option>
-                    </select>
-                </div>
+ <div class="d-flex align-items-center gap-2.5 flex-wrap">
+ <div class="d-flex align-items-center gap-1.5">
+ <label class="text-muted small fw-semibold text-nowrap d-none d-sm-inline">
+ Status:
+ </label>
+ <select name="status" class="form-select form-select-sm rounded-pill border" style="min-width: 190px;" onchange="this.form.submit()" title="Filter by Payment Status">
+ <option value="all" {% if status_filter == 'all' or not status_filter %}selected{% endif %}>All Orders ({{ total_tx }})</option>
+ <option value="paid" {% if status_filter == 'paid' or status_filter == 'verified' %}selected{% endif %}>Paid / Verified ({{ paid_tx }})</option>
+ <option value="created" {% if status_filter == 'created' %}selected{% endif %}>Pending / Created</option>
+ </select>
+ </div>
 
-                <button type="submit" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold">
-                    Search
-                </button>
-                {% if search_query or status_filter != 'all' %}
-                    <a href="{% url 'admin_payments' %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3" title="Clear Filters & Search">
-                        <i class="bi bi-arrow-counterclockwise me-1"></i> Reset
-                    </a>
-                {% endif %}
-            </div>
-        </form>
-    </div>
+ <button type="submit" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold">
+ Search
+ </button>
+ {% if search_query or status_filter != 'all' %}
+ <a href="{% url 'admin_payments' %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3" title="Clear Filters & Search">
+ Reset
+ </a>
+ {% endif %}
+ </div>
+ </form>
+ </div>
 
-    <div class="admin-card">
-        <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
-            <div class="fw-bold text-dark d-flex align-items-center gap-2">
-                <span>Transaction History</span>
-                <span class="badge bg-light text-muted border rounded-pill">{{ payments|length }} records</span>
-            </div>
-            <div class="text-muted small">
-                All records backed by live Razorpay payment orders
-            </div>
-        </div>
+ <div class="admin-card">
+ <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
+ <div class="fw-bold text-dark d-flex align-items-center gap-2">
+ <span>Transaction History</span>
+ <span class="badge bg-light text-muted border rounded-pill">{{ payments|length }} records</span>
+ </div>
+ <div class="text-muted small">
+ All records backed by live Razorpay payment orders
+ </div>
+ </div>
 
-        <div class="table-responsive">
-            <table class="table admin-table mb-0 align-middle">
-                <thead>
-                    <tr>
-                        <th style="width: 60px;">ID</th>
-                        <th style="min-width: 175px;">Student Details</th>
-                        <th style="width: 155px;" class="text-nowrap">Razorpay Order ID</th>
-                        <th style="width: 155px;" class="text-nowrap">Payment ID</th>
-                        <th style="width: 95px;" class="text-nowrap">Amount</th>
-                        <th style="width: 105px;" class="text-nowrap">Status</th>
-                        <th style="width: 125px;" class="text-nowrap">Timestamp</th>
-                        <th class="text-end text-nowrap" style="width: 110px;">Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for pay in payments %}
-                        <tr>
-                            <td>
-                                <span class="badge bg-light text-secondary border rounded-pill px-2 py-1">
-                                    #{{ pay.payment_id }}
-                                </span>
-                            </td>
+ <div class="table-responsive">
+ <table class="table admin-table mb-0 align-middle">
+ <thead>
+ <tr>
+ <th style="width: 60px;">ID</th>
+ <th style="min-width: 175px;">Student Details</th>
+ <th style="width: 155px;" class="text-nowrap">Razorpay Order ID</th>
+ <th style="width: 155px;" class="text-nowrap">Payment ID</th>
+ <th style="width: 95px;" class="text-nowrap">Amount</th>
+ <th style="width: 105px;" class="text-nowrap">Status</th>
+ <th style="width: 125px;" class="text-nowrap">Timestamp</th>
+ <th class="text-end text-nowrap" style="width: 110px;">Action</th>
+ </tr>
+ </thead>
+ <tbody>
+ {% for pay in payments %}
+ <tr>
+ <td>
+ <span class="badge bg-light text-secondary border rounded-pill px-2 py-1">
+ #{{ pay.payment_id }}
+ </span>
+ </td>
 
-                            <td>
-                                <div class="d-flex align-items-center gap-2.5">
-                                    <div class="rounded-circle d-inline-flex align-items-center justify-content-center text-white fw-bold shadow-sm" style="width: 34px; height: 34px; background: linear-gradient(135deg, #10b981, #059669); font-size: 0.8rem; flex-shrink: 0;">
-                                        {{ pay.student.first_name|first|upper }}{{ pay.student.last_name|first|upper }}
-                                    </div>
-                                    <div class="min-w-0">
-                                        <div class="fw-bold text-dark fs-6 text-truncate">{{ pay.student.first_name }} {{ pay.student.last_name }}</div>
-                                        <div class="text-muted small text-truncate" style="font-size: 0.78rem;">
-                                            <i class="bi bi-envelope me-0.5"></i>{{ pay.student.email }}
-                                        </div>
-                                    </div>
-                                </div>
-                            </td>
+ <td>
+ <div class="d-flex align-items-center gap-2.5">
+ <div class="rounded-circle d-inline-flex align-items-center justify-content-center text-white fw-bold shadow-sm" style="width: 34px; height: 34px; background: linear-gradient(135deg, #10b981, #059669); font-size: 0.8rem; flex-shrink: 0;">
+ {{ pay.student.first_name|first|upper }}{{ pay.student.last_name|first|upper }}
+ </div>
+ <div class="min-w-0">
+ <div class="fw-bold text-dark fs-6 text-truncate">{{ pay.student.first_name }} {{ pay.student.last_name }}</div>
+ <div class="text-muted small text-truncate" style="font-size: 0.78rem;">
+ {{ pay.student.email }}
+ </div>
+ </div>
+ </div>
+ </td>
 
-                            <td>
-                                <code class="text-dark bg-light px-2 py-1 rounded small border">{{ pay.razorpay_order_id }}</code>
-                            </td>
+ <td>
+ <code class="text-dark bg-light px-2 py-1 rounded small border">{{ pay.razorpay_order_id }}</code>
+ </td>
 
-                            <td>
-                                {% if pay.razorpay_payment_id %}
-                                    <code class="text-success bg-success-subtle px-2 py-1 rounded small border border-success-subtle">{{ pay.razorpay_payment_id }}</code>
-                                {% else %}
-                                    <span class="text-muted small">—</span>
-                                {% endif %}
-                            </td>
+ <td>
+ {% if pay.razorpay_payment_id %}
+ <code class="text-success bg-success-subtle px-2 py-1 rounded small border border-success-subtle">{{ pay.razorpay_payment_id }}</code>
+ {% else %}
+ <span class="text-muted small">—</span>
+ {% endif %}
+ </td>
 
-                            <td>
-                                <span class="fw-bold fs-6 text-dark">
-                                    ₹{{ pay.amount }}
-                                </span>
-                            </td>
+ <td>
+ <span class="fw-bold fs-6 text-dark">
+ ₹{{ pay.amount }}
+ </span>
+ </td>
 
-                            <td>
-                                {% if pay.status == 'paid' or pay.status == 'verified' or pay.status == 'captured' or pay.status == 'success' %}
-                                    <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2.5 py-1 fw-semibold">
-                                        <i class="bi bi-check-circle-fill me-1"></i> {{ pay.status|title }}
-                                    </span>
-                                {% elif pay.status == 'created' %}
-                                    <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill px-2.5 py-1">
-                                        <i class="bi bi-clock-history me-1"></i> Created
-                                    </span>
-                                {% else %}
-                                    <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-2.5 py-1">
-                                        {{ pay.status|title }}
-                                    </span>
-                                {% endif %}
-                            </td>
+ <td>
+ {% if pay.status == 'paid' or pay.status == 'verified' or pay.status == 'captured' or pay.status == 'success' %}
+ <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2.5 py-1 fw-semibold">
+ {{ pay.status|title }}
+ </span>
+ {% elif pay.status == 'created' %}
+ <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill px-2.5 py-1">
+ Created
+ </span>
+ {% else %}
+ <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-2.5 py-1">
+ {{ pay.status|title }}
+ </span>
+ {% endif %}
+ </td>
 
-                            <td class="text-nowrap">
-                                <div class="fw-medium text-dark small">{{ pay.created_at|date:"d M, Y" }}</div>
-                                <div class="text-muted" style="font-size: 0.75rem;">{{ pay.created_at|date:"H:i" }}</div>
-                            </td>
+ <td class="text-nowrap">
+ <div class="fw-medium text-dark small">{{ pay.created_at|date:"d M, Y" }}</div>
+ <div class="text-muted" style="font-size: 0.75rem;">{{ pay.created_at|date:"H:i" }}</div>
+ </td>
 
-                            <td class="text-end text-nowrap">
-                                <a href="{% url 'admin_enrollments' %}?q={{ pay.student.email }}" class="btn btn-outline-primary btn-sm rounded-pill px-2.5 py-1 text-nowrap" title="View Associated Enrollments">
-                                    <i class="bi bi-clipboard-check me-1"></i> Enrollments
-                                </a>
-                            </td>
-                        </tr>
-                    {% empty %}
-                        <tr>
-                            <td colspan="8" class="text-center py-5 text-muted">
-                                <div class="fs-1 mb-2">💳</div>
-                                <h5 class="fw-bold text-dark">No transactions found</h5>
-                                <p class="small mb-3">No payment records match your current filter or search criteria.</p>
-                                {% if search_query or status_filter != 'all' %}
-                                    <a href="{% url 'admin_payments' %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
-                                        <i class="bi bi-arrow-counterclockwise me-1"></i> Reset Filters
-                                    </a>
-                                {% endif %}
-                            </td>
-                        </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-    </div>
+ <td class="text-end text-nowrap">
+ <a href="{% url 'admin_enrollments' %}?q={{ pay.student.email }}" class="btn btn-outline-primary btn-sm rounded-pill px-2.5 py-1 text-nowrap" title="View Associated Enrollments">
+ Enrollments
+ </a>
+ </td>
+ </tr>
+ {% empty %}
+ <tr>
+ <td colspan="8" class="text-center py-5 text-muted">
+ 
+ <h5 class="fw-bold text-dark">No transactions found</h5>
+ <p class="small mb-3">No payment records match your current filter or search criteria.</p>
+ {% if search_query or status_filter != 'all' %}
+ <a href="{% url 'admin_payments' %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+ Reset Filters
+ </a>
+ {% endif %}
+ </td>
+ </tr>
+ {% endfor %}
+ </tbody>
+ </table>
+ </div>
+ </div>
 
 </div>
 {% endblock %}
