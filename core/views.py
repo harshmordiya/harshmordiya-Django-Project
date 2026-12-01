@@ -87,6 +87,21 @@ razorpay_client = razorpay.Client(
     )
 )
 
+def get_enrolled_course_ids_for_user(user):
+    """Return active/completed course IDs for the authenticated user's student profile."""
+    if not user or not user.is_authenticated or not user.email:
+        return set()
+    student = Student.objects.filter(email__iexact=user.email).first()
+    if not student:
+        return set()
+    return set(
+        Enrollment.objects.filter(
+            student=student,
+            status__in=["active", "completed"],
+        ).values_list("course_id", flat=True)
+    )
+
+
 def home_view(request):
     enrollment_count_sq = (
         Enrollment.objects.filter(course=OuterRef("pk"), status__in=["active", "completed"])
@@ -144,6 +159,7 @@ def home_view(request):
             "total_quizzes": total_quizzes,
             "total_enrolled_students": total_enrolled_students,
             "total_enrollments": total_enrollments,
+            "enrolled_course_ids": get_enrolled_course_ids_for_user(request.user),
         }
     )
 
@@ -874,6 +890,7 @@ def course_list_view(request):
             "search_query": search_query,
             "category_filter": category_filter,
             "categories": Course.CATEGORY_CHOICES,
+            "enrolled_course_ids": get_enrolled_course_ids_for_user(request.user),
         }
     )
 

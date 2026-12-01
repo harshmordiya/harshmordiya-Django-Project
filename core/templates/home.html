@@ -313,9 +313,15 @@
                   View Details
                 </a>
                 {% if user.is_authenticated %}
-                <a href="{% url 'add_to_cart' course.course_id %}" class="btn btn-primary btn-sm rounded-pill px-3 py-1 fw-medium text-nowrap" title="Add to Cart">
-                  Add to Cart
-                </a>
+                  {% if course.course_id in enrolled_course_ids %}
+                  <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-1 fw-semibold text-nowrap">
+                    Enrolled
+                  </span>
+                  {% elif nav_user_role == 'student' or not nav_user_role %}
+                  <a href="{% url 'add_to_cart' course.course_id %}" class="btn btn-primary btn-sm rounded-pill px-3 py-1 fw-medium text-nowrap" title="Add to Cart">
+                    Add to Cart
+                  </a>
+                  {% endif %}
                 {% endif %}
               </div>
             </div>

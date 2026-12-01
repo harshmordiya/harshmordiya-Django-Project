@@ -112,9 +112,15 @@
  <span>View Details</span>
  </a>
  {% if user.is_authenticated %}
+ {% if course.course_id in enrolled_course_ids %}
+ <span class="badge" style="background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; padding: 0.35rem 0.85rem; border-radius: 9999px; font-weight: 600; font-size: 0.82rem; display: inline-flex; align-items: center; justify-content: center;">
+ Enrolled
+ </span>
+ {% elif nav_user_role == 'student' or not nav_user_role %}
  <a href="{% url 'add_to_cart' course.course_id %}" class="btn btn-cart btn-sm" title="Add to Cart" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;">
  <span>Add to Cart</span>
  </a>
+ {% endif %}
  {% endif %}
  </div>
  </div>

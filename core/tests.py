@@ -3669,3 +3669,54 @@ class HomeViewTests(TestCase):
         self.assertEqual(courses[1].top_enrolled_count, 1)
         self.assertEqual(courses[1].top_avg_rating, 5.0)
         self.assertEqual(courses[2].top_enrolled_count, 0)
+
+    def test_guest_sees_view_details_and_login_to_enroll_without_add_to_cart(self):
+        home_res = self.client.get(reverse("home"))
+        list_res = self.client.get(reverse("course_list"))
+        detail_res = self.client.get(reverse("course_detail", args=[self.c_most_enrolled.course_id]))
+
+        for res in (home_res, list_res):
+            self.assertContains(res, "View Details")
+            self.assertNotContains(res, "Add to Cart")
+
+        self.assertContains(detail_res, "Login to Enroll")
+        self.assertNotContains(detail_res, "Add to Cart & Enroll")
+
+    def test_enrolled_student_hides_add_to_cart_and_shows_enrolled_badge(self):
+        s2_user = User.objects.create_user(username="s2_user", email="s2@edulearn.test", password="pw123456")
+        UserProfile.objects.create(user=s2_user, role="student")
+        self.client.login(username="s2_user", password="pw123456")
+
+        # s2 has completed c_most_enrolled, not enrolled in c_rated_one, and cancelled in c_newest_low
+        for route_name in ("home", "course_list"):
+            res = self.client.get(reverse(route_name))
+            self.assertEqual(res.status_code, 200)
+            self.assertEqual(res.context["enrolled_course_ids"], {self.c_most_enrolled.course_id})
+            self.assertContains(res, "View Details")
+            self.assertContains(res, "Enrolled")
+            # Unenrolled courses still offer Add to Cart
+            self.assertContains(res, reverse("add_to_cart", args=[self.c_rated_one.course_id]))
+            # Enrolled course must NOT offer Add to Cart
+            self.assertNotContains(res, reverse("add_to_cart", args=[self.c_most_enrolled.course_id]))
+
+        detail_enrolled = self.client.get(reverse("course_detail", args=[self.c_most_enrolled.course_id]))
+        self.assertContains(detail_enrolled, "Already Enrolled (Completed)")
+        self.assertContains(detail_enrolled, "Go to My Dashboard")
+        self.assertNotContains(detail_enrolled, "Add to Cart & Enroll")
+
+        detail_unenrolled = self.client.get(reverse("course_detail", args=[self.c_rated_one.course_id]))
+        self.assertContains(detail_unenrolled, "Add to Cart & Enroll")
+        self.assertNotContains(detail_unenrolled, "Already Enrolled")
+
+    def test_instructor_does_not_see_add_to_cart(self):
+        inst_user = User.objects.create_user(username="asha_inst", email="asha.home@edulearn.test", password="pw123456")
+        UserProfile.objects.create(user=inst_user, role="instructor")
+        self.client.login(username="asha_inst", password="pw123456")
+
+        for route_name in ("home", "course_list"):
+            res = self.client.get(reverse(route_name))
+            self.assertContains(res, "View Details")
+            self.assertNotContains(res, "Add to Cart")
+
+        detail_res = self.client.get(reverse("course_detail", args=[self.c_most_enrolled.course_id]))
+        self.assertNotContains(detail_res, "Add to Cart & Enroll")
