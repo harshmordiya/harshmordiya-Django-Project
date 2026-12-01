@@ -1,0 +1,223 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us - EduLearn{% endblock %}
+
+{% block extra_css %}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  /* Preserve base.html header & footer styling when Bootstrap 5 is loaded */
+  .site-header a,
+  .site-footer a {
+    text-decoration: none;
+  }
+
+  .site-header .navbar {
+    padding: 0.9rem 1.5rem;
+    flex-wrap: nowrap;
+  }
+
+  .site-header ul.nav-links,
+  .site-footer ul.footer-links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-header .nav-link {
+    display: inline-block;
+    padding: 0.4rem 0.2rem;
+    color: var(--slate-600);
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+
+  .site-header .nav-link:hover,
+  .site-header .nav-link.active {
+    color: var(--primary);
+  }
+
+  .site-header .btn,
+  .site-footer .btn {
+    font-weight: 600;
+    line-height: 1.4;
+    border-radius: var(--radius-md);
+  }
+
+  .site-header .btn-secondary {
+    background: #ffffff;
+    color: var(--slate-700);
+    border: 1px solid var(--slate-300);
+  }
+
+  .site-header .btn-secondary:hover {
+    background: var(--slate-100);
+    color: var(--slate-900);
+  }
+
+  .site-header .btn-primary {
+    background: linear-gradient(135deg, var(--primary), #6366f1);
+    color: #ffffff;
+    border-color: transparent;
+  }
+
+  .about-bs-wrapper {
+    font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+    color: #1e293b;
+  }
+
+  .about-bs-wrapper h1,
+  .about-bs-wrapper h2,
+  .about-bs-wrapper h3,
+  .about-bs-wrapper h4 {
+    font-family: var(--font-heading, 'Plus Jakarta Sans', system-ui, sans-serif);
+  }
+
+  .about-hero-banner {
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 45%, #4f46e5 100%);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="about-bs-wrapper">
+
+  <!-- About Hero -->
+  <section class="py-5 bg-white border-bottom">
+    <div class="container py-lg-3">
+      <div class="about-hero-banner rounded-4 p-4 p-md-5 text-white shadow-sm">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <span class="badge bg-white text-primary rounded-pill px-3 py-2 fw-semibold mb-3">
+              About EduLearn
+            </span>
+            <h1 class="display-5 fw-bold mb-3">
+              Accessible, Structured Learning Built for Career Growth
+            </h1>
+            <p class="lead text-white-50 mb-4" style="font-size: 1.06rem;">
+              EduLearn is an online learning and course management platform connecting learners with industry practitioners through structured video lessons, downloadable notes, interactive quizzes, and verified completion certificates.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="{% url 'course_list' %}" class="btn btn-light rounded-pill px-4 py-2 fw-semibold text-primary">
+                Explore Courses
+              </a>
+              <a href="{% url 'instructor_list' %}" class="btn btn-outline-light rounded-pill px-4 py-2 fw-semibold">
+                Meet Our Instructors
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="bg-white bg-opacity-10 border border-white border-opacity-25 rounded-4 p-4">
+              <div class="row g-3 text-center">
+                <div class="col-6">
+                  <div class="fs-3 fw-bold">{{ total_courses|default:"0" }}+</div>
+                  <div class="small text-white-50">Active Courses</div>
+                </div>
+                <div class="col-6">
+                  <div class="fs-3 fw-bold">{{ total_instructors|default:"0" }}+</div>
+                  <div class="small text-white-50">Instructors</div>
+                </div>
+                <div class="col-6">
+                  <div class="fs-3 fw-bold">{{ total_enrolled_students|default:"0" }}+</div>
+                  <div class="small text-white-50">Active Learners</div>
+                </div>
+                <div class="col-6">
+                  <div class="fs-3 fw-bold">{{ total_quizzes|default:"0" }}+</div>
+                  <div class="small text-white-50">Quizzes</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission & Vision -->
+  <section class="py-5 bg-light border-bottom">
+    <div class="container">
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-6">
+          <div class="card h-100 border rounded-4 p-4 shadow-sm bg-white">
+            <span class="text-uppercase text-primary fw-bold small mb-2" style="letter-spacing: 0.08em;">Our Mission</span>
+            <h2 class="h4 fw-bold text-dark mb-3">Making Practical Education Straightforward</h2>
+            <p class="text-muted mb-3" style="line-height: 1.7;">
+              We believe learning new technical and professional skills should be clear, self-paced, and practical. EduLearn organizes every course into bite-sized modules with preview lessons, study materials, and real assessments so students know exactly what they are mastering before and after enrolling.
+            </p>
+            <ul class="list-unstyled text-muted small mb-0 d-flex flex-column gap-2">
+              <li><strong class="text-dark">Transparent Previews:</strong> View full course details, syllabus structure, ratings, and free preview lessons before enrolling.</li>
+              <li><strong class="text-dark">Guided Practice:</strong> Reinforce concepts with interactive quizzes and instant feedback.</li>
+              <li><strong class="text-dark">Verified Recognition:</strong> Earn completion certificates backed by completed coursework and quizzes.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card h-100 border rounded-4 p-4 shadow-sm bg-white">
+            <span class="text-uppercase text-primary fw-bold small mb-2" style="letter-spacing: 0.08em;">Platform Ecosystem</span>
+            <h2 class="h4 fw-bold text-dark mb-3">Built for Students &amp; Educators</h2>
+            <p class="text-muted mb-3" style="line-height: 1.7;">
+              Across {{ total_categories|default:"6" }} core subject categories including Programming, Web Development, Data Science, Design, and Business, EduLearn brings together learners, faculty, and academic administration in one unified workspace.
+            </p>
+            <div class="row g-3 mt-auto">
+              <div class="col-sm-6">
+                <div class="p-3 bg-light rounded-3 border h-100">
+                  <div class="fw-bold text-dark small mb-1">For Students</div>
+                  <p class="text-muted small mb-0">Browse courses, checkout securely via Razorpay, track progress, ask instructors questions, and share verified reviews.</p>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="p-3 bg-light rounded-3 border h-100">
+                  <div class="fw-bold text-dark small mb-1">For Instructors</div>
+                  <p class="text-muted small mb-0">Publish structured courses, upload video lectures and notes, build custom quizzes, and reply directly to learner feedback.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How EduLearn Works -->
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="text-center mb-4">
+        <span class="text-uppercase text-primary fw-bold small" style="letter-spacing: 0.08em;">How It Works</span>
+        <h2 class="h3 fw-bold text-dark mt-1 mb-2">Start Learning in Three Simple Steps</h2>
+        <p class="text-muted mb-0">From exploring public course details to earning your completion certificate.</p>
+      </div>
+
+      <div class="row row-cols-1 row-cols-md-3 g-4 mt-1">
+        <div class="col">
+          <div class="card h-100 border rounded-4 p-4 shadow-sm">
+            <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-1 fw-bold align-self-start mb-3">Step 1</span>
+            <h3 class="h5 fw-bold text-dark mb-2">Explore &amp; Preview Courses</h3>
+            <p class="text-muted small mb-0">Search across categories, inspect full course syllabi, compare student ratings, and watch free preview lessons without enrolling.</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 border rounded-4 p-4 shadow-sm">
+            <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-1 fw-bold align-self-start mb-3">Step 2</span>
+            <h3 class="h5 fw-bold text-dark mb-2">Enroll &amp; Learn at Your Pace</h3>
+            <p class="text-muted small mb-0">Add courses to your cart, complete secure checkout, and unlock full lifetime access to lessons, notes, and instructor support.</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 border rounded-4 p-4 shadow-sm">
+            <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-1 fw-bold align-self-start mb-3">Step 3</span>
+            <h3 class="h5 fw-bold text-dark mb-2">Pass Quizzes &amp; Get Certified</h3>
+            <p class="text-muted small mb-0">Test your understanding with interactive quizzes and download your official EduLearn completion certificate.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-5">
+        <a href="{% url 'home' %}" class="btn btn-outline-secondary rounded-pill px-4 me-2">Back to Home</a>
+        <a href="{% url 'course_list' %}" class="btn btn-primary rounded-pill px-4">Browse All Courses</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+{% endblock %}

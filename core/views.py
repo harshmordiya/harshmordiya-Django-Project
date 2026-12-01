@@ -102,6 +102,18 @@ def get_enrolled_course_ids_for_user(user):
     )
 
 
+def get_platform_stats_context():
+    """Return shared live platform metrics for homepage and About Us pages."""
+    return {
+        "total_courses": Course.objects.filter(is_active=True).count(),
+        "total_students": Student.objects.count(),
+        "total_instructors": Instructor.objects.count(),
+        "total_quizzes": CourseContent.objects.filter(content_type="quiz").count(),
+        "total_enrolled_students": Enrollment.objects.filter(status__in=["active", "completed"]).values("student").distinct().count(),
+        "total_enrollments": Enrollment.objects.filter(status__in=["active", "completed"]).count(),
+    }
+
+
 def home_view(request):
     enrollment_count_sq = (
         Enrollment.objects.filter(course=OuterRef("pk"), status__in=["active", "completed"])
@@ -140,28 +152,14 @@ def home_view(request):
         .order_by("-top_enrolled_count", "-top_avg_rating", "-created_at")[:6]
     )
     categories = Course.CATEGORY_CHOICES
-    total_courses = Course.objects.filter(is_active=True).count()
-    total_students = Student.objects.count()
-    total_instructors = Instructor.objects.count()
-    total_quizzes = CourseContent.objects.filter(content_type="quiz").count()
-    total_enrolled_students = Enrollment.objects.filter(status__in=["active", "completed"]).values("student").distinct().count()
-    total_enrollments = Enrollment.objects.filter(status__in=["active", "completed"]).count()
 
-    return render(
-        request,
-        "home.html",
-        {
-            "courses": courses,
-            "categories": categories,
-            "total_courses": total_courses,
-            "total_students": total_students,
-            "total_instructors": total_instructors,
-            "total_quizzes": total_quizzes,
-            "total_enrolled_students": total_enrolled_students,
-            "total_enrollments": total_enrollments,
-            "enrolled_course_ids": get_enrolled_course_ids_for_user(request.user),
-        }
-    )
+    context = {
+        "courses": courses,
+        "categories": categories,
+        "enrolled_course_ids": get_enrolled_course_ids_for_user(request.user),
+        **get_platform_stats_context(),
+    }
+    return render(request, "home.html", context)
 
 def register_view(request):
     if request.user.is_authenticated:
@@ -2596,6 +2594,14 @@ def admin_payments_view(request):
         "active_tab": "payments",
     }
     return render(request, "admin_payments.html", context)
+
+def about_view(request):
+    context = {
+        "total_categories": len(Course.CATEGORY_CHOICES),
+        **get_platform_stats_context(),
+    }
+    return render(request, "about.html", context)
+
 
 def help_center_view(request):
     return render(request, "help_center.html")

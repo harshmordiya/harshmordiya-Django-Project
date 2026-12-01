@@ -3720,3 +3720,20 @@ class HomeViewTests(TestCase):
 
         detail_res = self.client.get(reverse("course_detail", args=[self.c_most_enrolled.course_id]))
         self.assertNotContains(detail_res, "Add to Cart & Enroll")
+
+    def test_homepage_and_dedicated_about_us_page(self):
+        home_res = self.client.get(reverse("home"))
+        self.assertEqual(home_res.status_code, 200)
+        self.assertContains(home_res, 'id="about-us"')
+        self.assertContains(home_res, "About Us")
+        self.assertContains(home_res, reverse("about"))
+
+        about_res = self.client.get(reverse("about"))
+        self.assertEqual(about_res.status_code, 200)
+        self.assertContains(about_res, "bootstrap@5.3.3/dist/css/bootstrap.min.css")
+        self.assertContains(about_res, "About EduLearn")
+        self.assertContains(about_res, "Making Practical Education Straightforward")
+        self.assertEqual(about_res.context["total_courses"], 3)
+        self.assertEqual(about_res.context["total_instructors"], 1)
+        self.assertEqual(about_res.context["total_enrolled_students"], 2)
+        self.assertEqual(about_res.context["total_categories"], len(Course.CATEGORY_CHOICES))

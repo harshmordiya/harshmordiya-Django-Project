@@ -118,6 +118,7 @@ urlpatterns = [
     path("feedbacks/<int:feedback_id>/reply/", views.feedback_reply_view, name="feedback_reply"),
 
     # Information & Support Pages
+    path("about/", views.about_view, name="about"),
     path("help/", views.help_center_view, name="help_center"),
     path("help-center/", views.help_center_view, name="help_center_alt"),
     path("privacy-policy/", views.privacy_policy_view, name="privacy_policy"),
