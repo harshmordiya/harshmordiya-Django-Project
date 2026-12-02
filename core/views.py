@@ -152,10 +152,18 @@ def home_view(request):
         .order_by("-top_enrolled_count", "-top_avg_rating", "-created_at")[:6]
     )
     categories = Course.CATEGORY_CHOICES
+    testimonials = (
+        Feedback.objects.filter(course__is_active=True)
+        .exclude(comment__isnull=True)
+        .exclude(comment__exact="")
+        .select_related("student", "course")
+        .order_by("-rating", "-created_at")[:3]
+    )
 
     context = {
         "courses": courses,
         "categories": categories,
+        "testimonials": testimonials,
         "enrolled_course_ids": get_enrolled_course_ids_for_user(request.user),
         **get_platform_stats_context(),
     }

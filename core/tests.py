@@ -3857,3 +3857,24 @@ class HomeViewTests(TestCase):
         detail_url = reverse("course_detail", args=[self.c_most_enrolled.course_id])
         detail_res = self.client.get(detail_url)
         self.assertContains(detail_res, f'{reverse("login")}?next={detail_url}')
+
+    def test_homepage_testimonials_and_benefits_sections(self):
+        # Draft course feedback and blank comment should be excluded
+        Feedback.objects.create(student=self.s1, course=self.c_draft, rating=5, comment="Draft course comment")
+        Feedback.objects.create(student=self.s2, course=self.c_most_enrolled, rating=4, comment="")
+
+        res = self.client.get(reverse("home"))
+        self.assertEqual(res.status_code, 200)
+        self.assertContains(res, "Designed for Your Success")
+        self.assertContains(res, 'id="testimonials"')
+        self.assertContains(res, "What Our Students Say")
+        self.assertContains(res, "Rating: 5.0 / 5.0")
+        self.assertContains(res, "Great!")
+        self.assertContains(res, "S1 One")
+        self.assertContains(res, "Top Rated Course")
+        self.assertNotContains(res, "Draft course comment")
+
+        # Empty state fallback when no active course reviews with comments exist
+        Feedback.objects.all().delete()
+        empty_res = self.client.get(reverse("home"))
+        self.assertContains(empty_res, "Verified Learner Reviews Coming Soon")

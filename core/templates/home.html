@@ -529,6 +529,59 @@
     </div>
   </section>
 
+  <section id="testimonials" class="py-5 bg-light border-top border-bottom mb-5">
+    <div class="container">
+      <div class="text-center mb-4">
+        <span class="text-uppercase text-primary fw-bold small" style="letter-spacing: 0.08em;">Testimonials</span>
+        <h2 class="h2 fw-bold text-dark mt-1 mb-2">What Our Students Say</h2>
+        <p class="text-muted mb-0">Verified feedback and ratings submitted by learners across EduLearn courses.</p>
+      </div>
+
+      {% if testimonials %}
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mt-1">
+        {% for fb in testimonials %}
+        <div class="col">
+          <div class="card h-100 border rounded-4 p-4 shadow-sm bg-white d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+              <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill px-3 py-1 fw-bold">
+                Rating: {{ fb.rating|floatformat:1 }} / 5.0
+              </span>
+              <span class="text-muted small">{{ fb.created_at|date:"d M Y" }}</span>
+            </div>
+
+            <p class="text-dark small mb-4 flex-grow-1" style="line-height: 1.65;">
+              "{{ fb.comment|truncatewords:30 }}"
+            </p>
+
+            <div class="d-flex align-items-center gap-3 pt-3 border-top">
+              <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center fw-bold flex-shrink-0" style="width: 40px; height: 40px; font-size: 0.95rem;">
+                {{ fb.student.first_name|first|upper }}
+              </div>
+              <div class="min-w-0">
+                <div class="fw-bold text-dark small text-truncate">{{ fb.student.full_name }}</div>
+                <a href="{% url 'course_detail' fb.course.course_id %}" class="text-primary small text-decoration-none text-truncate d-block">
+                  {{ fb.course.title }}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="card border rounded-4 p-4 p-md-5 text-center bg-white shadow-sm mx-auto" style="max-width: 680px;">
+        <h3 class="h6 fw-bold text-dark mb-2">Verified Learner Reviews Coming Soon</h3>
+        <p class="text-muted small mb-3">Enroll in any course and share your rating and experience after completion.</p>
+        <div>
+          <a href="{% url 'course_list' %}" class="btn btn-outline-primary btn-sm rounded-pill px-4 fw-semibold">
+            Explore Courses
+          </a>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+
   <section class="pb-5 bg-white">
     <div class="container">
       <div class="cta-bs-banner rounded-4 p-4 p-md-5 text-center text-white shadow-sm">
