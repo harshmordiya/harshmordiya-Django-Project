@@ -1,4 +1,5 @@
-from .models import Cart, Course, CourseContent, Enrollment, Instructor, Student, UserProfile
+from django.db.models import Q
+from .models import Cart, Course, CourseContent, Enrollment, Instructor, Notification, Student, UserProfile
 
 def site_context(request):
     total_courses = Course.objects.filter(is_active=True).count()
@@ -13,6 +14,7 @@ def site_context(request):
 
     context = {
         "nav_cart_count": 0,
+        "nav_unread_notifications_count": 0,
         "nav_user_role": None,
         "nav_profile_picture_url": None,
         "site_total_courses": total_courses,
@@ -21,6 +23,10 @@ def site_context(request):
     }
     
     if request.user.is_authenticated:
+        context["nav_unread_notifications_count"] = Notification.objects.filter(
+            Q(user=request.user) | Q(user__isnull=True),
+            is_read=False,
+        ).count()
         if request.user.is_superuser or request.user.is_staff:
             role = "admin"
             profile = UserProfile.objects.filter(user=request.user).first()

@@ -7,7 +7,7 @@ from django.utils import timezone
 from django.urls import reverse
 from decimal import Decimal
 
-from core.models import Course, CourseContent, Instructor, UserProfile, Student, Enrollment, Payment, InstructorMessage, Cart, Quiz, Question, QuizAttempt, Feedback
+from core.models import Course, CourseContent, Instructor, UserProfile, Student, Enrollment, Payment, InstructorMessage, Cart, Quiz, Question, QuizAttempt, Feedback, Notification
 from core.forms import CourseContentForm, QuizForm, QuestionForm
 
 
@@ -3878,3 +3878,90 @@ class HomeViewTests(TestCase):
         Feedback.objects.all().delete()
         empty_res = self.client.get(reverse("home"))
         self.assertContains(empty_res, "Verified Learner Reviews Coming Soon")
+
+
+class NotificationTests(TestCase):
+    def setUp(self):
+        self.client = Client()
+        self.u1 = User.objects.create_user(username="notif_student", email="notif1@edulearn.test", password="pw123456")
+        self.u2 = User.objects.create_user(username="other_notif_student", email="notif2@edulearn.test", password="pw123456")
+        self.admin_user = User.objects.create_superuser(username="notif_admin", email="nadmin@edulearn.test", password="pw123456")
+        UserProfile.objects.create(user=self.u1, role="student")
+        UserProfile.objects.create(user=self.u2, role="student")
+
+        self.student = Student.objects.create(first_name="Notif", last_name="Student", email="notif1@edulearn.test")
+        self.course = Course.objects.create(
+            title="Notification Course",
+            category="programming",
+            price=Decimal("499.00"),
+            description="Course for notification testing.",
+            duration="4 weeks",
+            is_active=True,
+        )
+
+    def test_notification_model_fields_and_ordering(self):
+        n1 = Notification.objects.create(user=self.u1, title="First", message="First body")
+        n2 = Notification.objects.create(user=self.u1, title="Second", message="Second body")
+        self.assertIsNotNone(n1.timestamp)
+        self.assertFalse(n1.is_read)
+        self.assertIn("First", str(n1))
+        self.assertEqual(list(Notification.objects.all()), [n2, n1])
+
+    def test_notifications_list_isolation_mark_read_and_admin_broadcast(self):
+        # Unauthenticated redirects to login
+        guest_res = self.client.get(reverse("notifications_list"))
+        self.assertEqual(guest_res.status_code, 302)
+
+        n_u1 = Notification.objects.create(user=self.u1, title="Private U1", message="Only for U1")
+        n_u2 = Notification.objects.create(user=self.u2, title="Private U2", message="Only for U2")
+        n_all = Notification.objects.create(user=None, title="System Maintenance", message="Scheduled update")
+
+        self.client.login(username="notif_student", password="pw123456")
+        res = self.client.get(reverse("notifications_list"))
+        self.assertEqual(res.status_code, 200)
+        self.assertContains(res, "Private U1")
+        self.assertContains(res, "System Maintenance")
+        self.assertNotContains(res, "Private U2")
+        self.assertEqual(res.context["unread_count"], 2)
+        self.assertEqual(res.context["nav_unread_notifications_count"], 2)
+
+        # Mark single notification read
+        mark_res = self.client.post(reverse("notification_mark_read", args=[n_u1.notification_id]))
+        self.assertRedirects(mark_res, reverse("notifications_list"))
+        n_u1.refresh_from_db()
+        self.assertTrue(n_u1.is_read)
+
+        # Mark all remaining notifications read
+        all_res = self.client.post(reverse("notifications_mark_all_read"))
+        self.assertRedirects(all_res, reverse("notifications_list"))
+        n_all.refresh_from_db()
+        self.assertTrue(n_all.is_read)
+
+        # Admin can create broadcast notification via POST
+        self.client.login(username="notif_admin", password="pw123456")
+        post_res = self.client.post(
+            reverse("notifications_list"),
+            {"title": "New Term", "message": "Spring courses are live!", "target_user": ""},
+        )
+        self.assertRedirects(post_res, reverse("notifications_list"))
+        self.assertTrue(Notification.objects.filter(title="New Term", user__isnull=True).exists())
+
+    def test_course_completion_and_feedback_reply_create_notifications(self):
+        Enrollment.objects.create(student=self.student, course=self.course, status="active")
+        self.client.login(username="notif_student", password="pw123456")
+
+        comp_url = reverse("course_completion", args=[self.course.course_id])
+        self.client.post(comp_url, {"action": "mark_complete"})
+        self.assertTrue(
+            Notification.objects.filter(user=self.u1, title__icontains="Course Completed").exists()
+        )
+
+        fb = Feedback.objects.create(student=self.student, course=self.course, rating=5, comment="Nice!")
+        self.client.login(username="notif_admin", password="pw123456")
+        self.client.post(
+            reverse("feedback_reply", args=[fb.feedback_id]),
+            {"reply_text": "Glad you liked it!", "action": "save"},
+        )
+        self.assertTrue(
+            Notification.objects.filter(user=self.u1, title__icontains="New Reply").exists()
+        )

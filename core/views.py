@@ -23,7 +23,7 @@ from django.urls import reverse
 from .models import Quiz
 
 from .forms import RegistrationForm, CourseForm, CourseContentForm, StudentProfileForm, InstructorProfileForm, ContactInstructorForm, InstructorReplyForm, QuizForm, QuestionForm, FeedbackForm
-from .models import Cart, Course, CourseContent, PasswordResetOTP, Student, UserProfile, Payment, Enrollment, Instructor, InstructorMessage, Quiz, Question, QuizAttempt,Feedback
+from .models import Cart, Course, CourseContent, PasswordResetOTP, Student, UserProfile, Payment, Enrollment, Instructor, InstructorMessage, Quiz, Question, QuizAttempt, Feedback, Notification
 from .email_utils import (
     send_payment_confirmation_email,
     send_enrollment_confirmation_email,
@@ -99,6 +99,23 @@ def get_enrolled_course_ids_for_user(user):
             student=student,
             status__in=["active", "completed"],
         ).values_list("course_id", flat=True)
+    )
+
+
+def create_user_notification(target_user_or_student, title, message, link=""):
+    """Create an in-app Notification for a User or Student (resolved by email)."""
+    target_user = None
+    if isinstance(target_user_or_student, User):
+        target_user = target_user_or_student
+    elif isinstance(target_user_or_student, Student) and target_user_or_student.email:
+        target_user = User.objects.filter(email__iexact=target_user_or_student.email).first()
+    if not target_user:
+        return None
+    return Notification.objects.create(
+        user=target_user,
+        title=title[:200],
+        message=message,
+        link=link[:255],
     )
 
 
@@ -1458,6 +1475,15 @@ def payment_callback(request):
                     send_enrollment_confirmation_email(student, course)
                 except Exception as mail_err:
                     print(f"[PAYMENT CALLBACK] Warning: Enrollment confirmation email dispatch failed for {course.title}: {mail_err}")
+                try:
+                    create_user_notification(
+                        request.user if request.user.is_authenticated else student,
+                        f"Enrolled in {course.title}",
+                        f"Your payment was verified and you now have full access to {course.title}.",
+                        link=reverse("course_detail", args=[course.course_id]),
+                    )
+                except Exception:
+                    pass
 
         messages.success(
             request,
@@ -3321,6 +3347,12 @@ def feedback_reply_view(request, feedback_id):
         feedback_obj.replied_at = timezone.now()
         feedback_obj.replied_by = user
         feedback_obj.save(update_fields=["reply_text", "replied_at", "replied_by"])
+        create_user_notification(
+            feedback_obj.student,
+            f"New Reply on {feedback_obj.course.title}",
+            f"An instructor or administrator replied to your course review: \"{reply_text[:120]}\"",
+            link=reverse("course_detail", args=[feedback_obj.course.course_id]),
+        )
         messages.success(request, f"Reply successfully posted to {feedback_obj.student.full_name}'s review!")
 
     redirect_target = request.POST.get("next") or request.META.get("HTTP_REFERER") or "admin_feedbacks"
@@ -3361,6 +3393,12 @@ def course_completion_view(request, course_id):
                 send_course_completion_email(enrollment.student, enrollment.course)
             except Exception as e:
                 pass
+            create_user_notification(
+                request.user,
+                f"Course Completed: {course.title}",
+                f"Congratulations! You completed {course.title}. Your Certificate of Completion is now available.",
+                link=reverse("course_completion", args=[course.course_id]),
+            )
             messages.success(request, f"Congratulations! You have completed '{course.title}'.")
             return redirect("course_completion", course_id=course_id)
         elif action == "submit_feedback":
@@ -3426,3 +3464,67 @@ def course_completion_view(request, course_id):
         "feedback_form": feedback_form,
     }
     return render(request, "course_completion.html", context)
+
+
+@login_required
+def notifications_list_view(request):
+    if request.method == "POST" and is_admin_user(request.user):
+        title = request.POST.get("title", "").strip()
+        message = request.POST.get("message", "").strip()
+        target_user_id = request.POST.get("target_user", "").strip()
+        if not title or not message:
+            messages.error(request, "Notification title and message are required.")
+        else:
+            target_user = None
+            if target_user_id:
+                target_user = User.objects.filter(id=target_user_id).first()
+            Notification.objects.create(
+                user=target_user,
+                title=title[:200],
+                message=message,
+            )
+            messages.success(request, "Notification created successfully.")
+            return redirect("notifications_list")
+
+    notifications_qs = Notification.objects.filter(
+        Q(user=request.user) | Q(user__isnull=True)
+    ).order_by("-timestamp", "-notification_id")
+    unread_count = notifications_qs.filter(is_read=False).count()
+    users_for_admin = User.objects.filter(is_active=True).order_by("username") if is_admin_user(request.user) else None
+
+    return render(
+        request,
+        "notifications.html",
+        {
+            "notifications": notifications_qs,
+            "unread_count": unread_count,
+            "is_admin": is_admin_user(request.user),
+            "users_for_admin": users_for_admin,
+        },
+    )
+
+
+@login_required
+def notification_mark_read_view(request, notification_id):
+    if request.method == "POST":
+        notif = get_object_or_404(
+            Notification,
+            Q(user=request.user) | Q(user__isnull=True),
+            notification_id=notification_id,
+        )
+        if not notif.is_read:
+            notif.is_read = True
+            notif.save(update_fields=["is_read"])
+            messages.success(request, "Notification marked as read.")
+    return redirect(request.POST.get("next") or "notifications_list")
+
+
+@login_required
+def notifications_mark_all_read_view(request):
+    if request.method == "POST":
+        Notification.objects.filter(
+            Q(user=request.user) | Q(user__isnull=True),
+            is_read=False,
+        ).update(is_read=True)
+        messages.success(request, "All notifications marked as read.")
+    return redirect("notifications_list")

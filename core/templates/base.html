@@ -244,6 +244,10 @@
 
  <div class="nav-actions">
  {% if user.is_authenticated %}
+ <a href="{% url 'notifications_list' %}" class="cart-pill" title="View Notifications" style="text-decoration: none !important;">
+ <span style="text-decoration: none !important;">Notifications</span>
+ <span class="cart-badge">{{ nav_unread_notifications_count|default:"0" }}</span>
+ </a>
  {% if nav_user_role == 'student' or not nav_user_role %}
  <a href="{% url 'cart' %}" class="cart-pill" title="View Cart" style="text-decoration: none !important;">
  <span style="text-decoration: none !important;"> Cart</span>
@@ -389,6 +393,7 @@
  <ul class="footer-links">
  {% if user.is_authenticated %}
  <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+ <li><a href="{% url 'notifications_list' %}">Notifications</a></li>
  <li><a href="{% url 'profile' %}">My Profile</a></li>
  <li><a href="{% url 'cart' %}">Pricing & Cart</a></li>
  {% if nav_user_role == 'instructor' %}

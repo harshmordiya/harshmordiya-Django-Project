@@ -874,7 +874,39 @@ class QuizAttempt(models.Model):
         if minutes > 0:
             return f"{minutes}m {remaining_secs}s"
         return f"{remaining_secs}s"
-    
+
+
+class Notification(models.Model):
+    notification_id = models.AutoField(primary_key=True)
+    user = models.ForeignKey(
+        "auth.User",
+        on_delete=models.CASCADE,
+        related_name="notifications",
+        null=True,
+        blank=True,
+        help_text="Target user for this notification (leave blank for all users)",
+    )
+    title = models.CharField(max_length=200)
+    message = models.TextField()
+    timestamp = models.DateTimeField(auto_now_add=True)
+    is_read = models.BooleanField(default=False)
+    link = models.CharField(
+        max_length=255,
+        blank=True,
+        default="",
+        help_text="Optional destination URL associated with this notification",
+    )
+
+    class Meta:
+        ordering = ["-timestamp", "-notification_id"]
+        verbose_name = "Notification"
+        verbose_name_plural = "Notifications"
+
+    def __str__(self):
+        ts = self.timestamp.strftime("%Y-%m-%d %H:%M") if self.timestamp else "pending"
+        return f"{self.title} ({ts})"
+
+
 @receiver(pre_delete, sender=Instructor)
 def deactivate_instructor_courses(sender, instance, **kwargs):
     Course.objects.filter(

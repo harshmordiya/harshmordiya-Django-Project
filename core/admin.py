@@ -19,6 +19,7 @@ from .models import (
     Question,
     QuizAttempt,
     Feedback,
+    Notification,
 )
 
 class StudentAccountStatusFilter(admin.SimpleListFilter):
@@ -574,3 +575,27 @@ class QuizAttemptAdmin(admin.ModelAdmin):
     list_select_related = ("student", "quiz", "quiz__course")
     autocomplete_fields = ("student", "quiz")
     readonly_fields = ("completed_at",)
+
+
+@admin.register(Notification)
+class NotificationAdmin(admin.ModelAdmin):
+    list_display = (
+        "notification_id",
+        "title",
+        "user",
+        "is_read",
+        "timestamp",
+    )
+    list_filter = (
+        "is_read",
+        ("timestamp", admin.DateFieldListFilter),
+    )
+    search_fields = (
+        "title",
+        "message",
+        "user__username",
+        "user__email",
+    )
+    ordering = ("-timestamp", "-notification_id")
+    list_per_page = 25
+    readonly_fields = ("timestamp",)
