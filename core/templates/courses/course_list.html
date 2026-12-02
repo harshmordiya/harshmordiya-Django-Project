@@ -96,12 +96,12 @@
  {% endif %}
  </span>
  </div>
- <div style="display: flex; align-items: center; gap: 0.75rem; font-size: 0.82rem; color: var(--slate-600);">
- <span title="Enrolled Students" style="display: inline-flex; align-items: center; gap: 0.25rem;">
- {{ course.enrolled_students_count }}
+ <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem; font-size: 0.82rem; color: var(--slate-600);">
+ <span title="Enrolled Students" style="display: inline-flex; align-items: center; gap: 0.25rem; white-space: nowrap;">
+ Students: {{ course.enrolled_students_count }}
  </span>
- <span title="Quizzes" style="display: inline-flex; align-items: center; gap: 0.25rem;">
- {{ course.quizzes_count }}
+ <span title="Quizzes" style="display: inline-flex; align-items: center; gap: 0.25rem; white-space: nowrap;">
+ Quizzes: {{ course.quizzes_count }}
  </span>
  </div>
  </div>

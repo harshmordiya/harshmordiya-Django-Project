@@ -245,7 +245,7 @@ document.addEventListener("DOMContentLoaded", function() {
  <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">My Shopping Cart</h3>
  <p style="font-size: 0.85rem; margin: 0;">Review courses queued for enrollment.</p>
  </a>
- <a href="?tab=messages" onclick="switchDashboardTab(event, 'messages'); const t = document.getElementById('student-dashboard-tabs'); if (t) t.scrollIntoView({behavior: 'smooth'});" class="feature-box" style="padding: 1.5rem; text-decoration: none; border-left: 4px solid var(--primary);">
+ <a href="?tab=messages" onclick="switchDashboardTab(event, 'messages'); const t = document.getElementById('student-dashboard-tabs'); if (t) t.scrollIntoView({behavior: 'smooth'});" class="feature-box" style="padding: 1.5rem; text-decoration: none;">
  <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">Instructor Inquiries</h3>
  <p style="font-size: 0.85rem; margin: 0;">{{ sent_messages_count }} {{ sent_messages_count|pluralize:"Inquiry,Inquiries" }} sent ({% if replied_messages_count > 0 %}{{ replied_messages_count }} replied{% else %}Pending{% endif %}).</p>
  </a>
@@ -844,21 +844,21 @@ document.addEventListener("DOMContentLoaded", function() {
  </div>
  </div>
 
- <div class="course-card-footer" style="padding-top: 0.85rem; border-top: 1px solid var(--slate-100); display: flex; gap: 0.5rem; flex-wrap: wrap;">
- <a href="{% url 'course_detail' enrollment.course.course_id %}" class="btn btn-primary" style="flex: 1 1 140px; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.35rem; font-size: 0.88rem;">
+ <div class="course-card-footer" style="padding-top: 0.85rem; border-top: 1px solid var(--slate-100); display: flex; flex-direction: row; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+ <a href="{% url 'course_detail' enrollment.course.course_id %}" class="btn btn-primary" style="flex: 1 1 auto; min-height: 40px; padding: 0.6rem 1rem; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; font-size: 0.88rem; font-weight: 600; line-height: 1.25; white-space: nowrap;">
  <span>Continue Learning</span>
  <span>→</span>
  </a>
  {% if enrollment.status == 'completed' %}
- <a href="{% url 'course_completion' enrollment.course.course_id %}" class="btn btn-success" style="background: linear-gradient(135deg, #10b981, #059669); border: none; font-weight: 700; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.35rem; font-size: 0.88rem; padding: 0.5rem 0.85rem; color: white;">
+ <a href="{% url 'course_completion' enrollment.course.course_id %}" class="btn btn-success" style="flex: 0 1 auto; min-height: 40px; padding: 0.6rem 1rem; background: linear-gradient(135deg, #10b981, #059669); border: none; font-weight: 600; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; font-size: 0.88rem; line-height: 1.25; white-space: nowrap; color: white;">
  <span>Certificate</span>
  </a>
  {% endif %}
  </div>
 
- <div style="margin-top: 1rem; padding: 1rem; background: #f8fafc; border: 1px solid var(--slate-200); border-radius: 10px;">
- <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
- <h4 style="font-size: 1rem; margin: 0; color: var(--slate-900);">
+ <div style="margin-top: 1rem; padding: 1.1rem; background: #f8fafc; border: 1px solid var(--slate-200); border-radius: 12px;">
+ <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.85rem; gap: 0.5rem;">
+ <h4 style="font-size: 0.98rem; font-weight: 700; margin: 0; color: var(--slate-900);">
  {% if enrollment.feedback %}
  Your Feedback ({{ enrollment.feedback.rating }}/5)
  {% else %}
@@ -866,23 +866,21 @@ document.addEventListener("DOMContentLoaded", function() {
  {% endif %}
  </h4>
  {% if enrollment.feedback %}
- <span style="font-size: 0.78rem; color: #16a34a; font-weight: 600; background: #dcfce7; padding: 0.2rem 0.55rem; border-radius: 6px;">Submitted</span>
+ <span style="font-size: 0.76rem; color: #15803d; font-weight: 600; background: #dcfce7; padding: 0.22rem 0.6rem; border-radius: 999px;">Submitted</span>
  {% endif %}
  </div>
 
  {% if enrollment.feedback and enrollment.feedback.reply_text %}
- <div style="margin-bottom: 0.85rem; padding: 0.75rem 0.85rem; background: #f0fdf4; border-radius: 8px; border: 1px solid #dcfce7; border-left: 3.5px solid #10b981;">
+ <div style="margin-bottom: 0.9rem; padding: 0.8rem 0.9rem; background: #f0fdf4; border-radius: 8px; border: 1px solid #bbf7d0;">
  <div style="font-weight: 700; font-size: 0.8rem; color: #065f46; margin-bottom: 0.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.35rem;">
- <span style="display: flex; align-items: center; gap: 0.35rem;">
- Faculty Response:
- </span>
+ <span>Faculty Response:</span>
  {% if enrollment.feedback.replied_at %}
- <span style="font-weight: 400; font-size: 0.72rem; color: #059669;">
+ <span style="font-weight: 500; font-size: 0.74rem; color: #059669;">
  {{ enrollment.feedback.replied_at|date:"d M Y" }}
  </span>
  {% endif %}
  </div>
- <p style="margin: 0; font-size: 0.85rem; color: #064e3b; line-height: 1.45;">
+ <p style="margin: 0; font-size: 0.85rem; color: #064e3b; line-height: 1.5;">
  "{{ enrollment.feedback.reply_text }}"
  </p>
  </div>
@@ -890,18 +888,18 @@ document.addEventListener("DOMContentLoaded", function() {
 
  <form method="POST" action="{% url 'submit_feedback' enrollment.course.course_id %}">
  {% csrf_token %}
- <label for="rating-{{ enrollment.course.course_id }}" style="display: block; margin-bottom: 0.4rem; font-size: 0.88rem; font-weight: 600;">Your Rating</label>
- <select name="rating" id="rating-{{ enrollment.course.course_id }}" required style="width: 100%; padding: 0.7rem; border: 1px solid #cbd5e1; border-radius: 7px; margin-bottom: 0.8rem; background: #fff;">
+ <label for="rating-{{ enrollment.course.course_id }}" style="display: block; margin-bottom: 0.35rem; font-size: 0.84rem; font-weight: 600; color: var(--slate-700);">Your Rating</label>
+ <select name="rating" id="rating-{{ enrollment.course.course_id }}" required style="width: 100%; box-sizing: border-box; padding: 0.62rem 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 0.85rem; background: #ffffff; color: #0f172a; font-size: 0.88rem; font-family: inherit;">
  <option value="">Select Rating</option>
- <option value="1" {% if enrollment.feedback and enrollment.feedback.rating == 1 %}selected{% endif %}> 1 - Poor</option>
- <option value="2" {% if enrollment.feedback and enrollment.feedback.rating == 2 %}selected{% endif %}>2.0 2 - Fair</option>
- <option value="3" {% if enrollment.feedback and enrollment.feedback.rating == 3 %}selected{% endif %}>3.0 3 - Good</option>
- <option value="4" {% if enrollment.feedback and enrollment.feedback.rating == 4 %}selected{% endif %}>4.0 4 - Very Good</option>
- <option value="5" {% if enrollment.feedback and enrollment.feedback.rating == 5 %}selected{% endif %}>5.0 5 - Excellent</option>
+ <option value="1" {% if enrollment.feedback and enrollment.feedback.rating == 1 %}selected{% endif %}>1 - Poor</option>
+ <option value="2" {% if enrollment.feedback and enrollment.feedback.rating == 2 %}selected{% endif %}>2 - Fair</option>
+ <option value="3" {% if enrollment.feedback and enrollment.feedback.rating == 3 %}selected{% endif %}>3 - Good</option>
+ <option value="4" {% if enrollment.feedback and enrollment.feedback.rating == 4 %}selected{% endif %}>4 - Very Good</option>
+ <option value="5" {% if enrollment.feedback and enrollment.feedback.rating == 5 %}selected{% endif %}>5 - Excellent</option>
  </select>
- <label for="comment-{{ enrollment.course.course_id }}" style="display: block; margin-bottom: 0.4rem; font-size: 0.88rem; font-weight: 600;">Your Comment</label>
- <textarea name="comment" id="comment-{{ enrollment.course.course_id }}" rows="3" maxlength="2000" placeholder="Write your feedback about this course..." style="width: 100%; box-sizing: border-box; padding: 0.7rem; border: 1px solid #cbd5e1; border-radius: 7px; resize: vertical;">{{ enrollment.feedback.comment|default:"" }}</textarea>
- <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.75rem;">
+ <label for="comment-{{ enrollment.course.course_id }}" style="display: block; margin-bottom: 0.35rem; font-size: 0.84rem; font-weight: 600; color: var(--slate-700);">Your Comment</label>
+ <textarea name="comment" id="comment-{{ enrollment.course.course_id }}" rows="3" maxlength="2000" placeholder="Write your feedback about this course..." style="width: 100%; box-sizing: border-box; padding: 0.65rem 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; resize: vertical; background: #ffffff; color: #0f172a; font-size: 0.88rem; font-family: inherit; line-height: 1.5;">{{ enrollment.feedback.comment|default:"" }}</textarea>
+ <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.75rem; padding: 0.62rem 1rem; font-size: 0.88rem; font-weight: 600;">
  {% if enrollment.feedback %}Update Feedback{% else %}Submit Feedback{% endif %}
  </button>
  </form>

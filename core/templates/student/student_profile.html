@@ -5,157 +5,250 @@
 
 {% block extra_css %}
 <style>
-.profile-hero {
- background: linear-gradient(135deg, #065f46 0%, #059669 50%, #10b981 100%);
+.profile-shell {
+ max-width: 1180px;
+ margin: 1.5rem auto 3.5rem;
+}
+
+.profile-header-card {
+ background: var(--white);
+ border: 1px solid var(--slate-200);
  border-radius: var(--radius-xl);
- padding: 2.5rem;
- color: white;
- margin-bottom: 2rem;
- position: relative;
- overflow: hidden;
- box-shadow: 0 10px 25px -5px rgba(5, 150, 105, 0.3);
+ padding: 2rem 2.25rem;
+ margin-bottom: 1.75rem;
+ box-shadow: var(--shadow-sm);
 }
-.profile-hero::after {
- content: '';
- position: absolute;
- inset: 0;
- background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1.5px, transparent 1.5px);
- background-size: 16px 16px;
- pointer-events: none;
-}
-.profile-hero-content {
- position: relative;
- z-index: 1;
+
+.profile-header-content {
  display: flex;
  justify-content: space-between;
  align-items: center;
  flex-wrap: wrap;
  gap: 1.5rem;
 }
+
+.profile-identity {
+ display: flex;
+ align-items: center;
+ gap: 1.35rem;
+ flex-wrap: wrap;
+}
+
 .profile-avatar-wrap {
- width: 90px;
- height: 90px;
+ width: 84px;
+ height: 84px;
  border-radius: 50%;
- background: white;
- color: #059669;
+ background: #eef2ff;
+ color: var(--primary);
  display: flex;
  align-items: center;
  justify-content: center;
- font-size: 2.2rem;
+ font-size: 2rem;
  font-weight: 800;
- box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
- border: 4px solid rgba(255, 255, 255, 0.4);
+ border: 2px solid #c7d2fe;
+ overflow: hidden;
  flex-shrink: 0;
 }
+
+.profile-avatar-wrap img {
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+ border-radius: 50%;
+ display: block;
+}
+
+.profile-header-actions {
+ display: flex;
+ align-items: center;
+ gap: 0.75rem;
+ flex-wrap: wrap;
+}
+
+.profile-layout-grid {
+ display: grid;
+ grid-template-columns: 340px 1fr;
+ gap: 1.75rem;
+ align-items: start;
+}
+
 .profile-card {
  background: var(--white);
  border: 1px solid var(--slate-200);
  border-radius: var(--radius-xl);
- padding: 1.75rem;
- margin-bottom: 1.75rem;
+ padding: 1.5rem;
+ margin-bottom: 1.5rem;
  box-shadow: var(--shadow-sm);
- transition: var(--transition);
 }
-.profile-card:hover {
- box-shadow: var(--shadow-md);
+
+.profile-card-header {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ margin-bottom: 1.1rem;
+ padding-bottom: 0.75rem;
+ border-bottom: 1px solid var(--slate-100);
+ flex-wrap: wrap;
+ gap: 0.6rem;
 }
+
 .profile-stat-grid {
  display: grid;
- grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+ grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
  gap: 1rem;
- margin-bottom: 1.75rem;
+ margin-bottom: 1.5rem;
 }
+
 .profile-stat-box {
  background: var(--white);
  border: 1px solid var(--slate-200);
  border-radius: var(--radius-lg);
- padding: 1.25rem;
- text-align: center;
+ padding: 1.2rem 1rem;
  box-shadow: var(--shadow-sm);
 }
+
 .profile-stat-val {
- font-size: 1.65rem;
+ font-size: 1.55rem;
  font-weight: 800;
  color: var(--slate-900);
- line-height: 1.2;
+ line-height: 1.15;
 }
+
 .profile-stat-lbl {
  font-size: 0.8rem;
- text-transform: uppercase;
- letter-spacing: 0.05em;
- font-weight: 600;
+ font-weight: 500;
  color: var(--slate-500);
  margin-top: 0.35rem;
 }
+
 .info-row {
  display: flex;
- padding: 0.75rem 0;
+ padding: 0.72rem 0;
  border-bottom: 1px solid var(--slate-100);
  align-items: flex-start;
+ gap: 0.75rem;
 }
+
 .info-row:last-child {
  border-bottom: none;
+ padding-bottom: 0;
 }
+
 .info-label {
- width: 140px;
+ width: 118px;
  color: var(--slate-500);
- font-size: 0.88rem;
+ font-size: 0.86rem;
  font-weight: 600;
- display: flex;
- align-items: center;
- gap: 0.4rem;
  flex-shrink: 0;
 }
+
 .info-val {
  color: var(--slate-900);
- font-size: 0.92rem;
+ font-size: 0.9rem;
  font-weight: 500;
  word-break: break-word;
+ min-width: 0;
+ flex: 1;
 }
+
+.profile-quick-link {
+ display: block;
+ padding: 0.95rem 1.1rem;
+ text-decoration: none;
+}
+
+.profile-quick-link h4 {
+ font-size: 0.95rem;
+ font-weight: 700;
+ color: var(--slate-900);
+ margin: 0 0 0.2rem 0;
+}
+
+.profile-quick-link p {
+ font-size: 0.8rem;
+ color: var(--slate-500);
+ margin: 0;
+}
+
 .enrolled-course-item {
  display: flex;
  justify-content: space-between;
  align-items: center;
- padding: 1rem;
+ padding: 1.05rem 1.15rem;
  border: 1px solid var(--slate-200);
  border-radius: var(--radius-lg);
  margin-bottom: 0.85rem;
- background: var(--slate-50);
- transition: var(--transition);
+ background: #f8fafc;
+ transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
  gap: 1rem;
  flex-wrap: wrap;
 }
+
+.enrolled-course-item:last-child {
+ margin-bottom: 0;
+}
+
 .enrolled-course-item:hover {
  border-color: #cbd5e1;
  background: var(--white);
- transform: translateX(4px);
+ box-shadow: var(--shadow-sm);
+}
+
+.enrolled-course-actions {
+ display: flex;
+ align-items: center;
+ gap: 0.55rem;
+ flex-wrap: wrap;
+}
+
+.profile-action-btn {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ min-height: 36px;
+ padding: 0.45rem 0.95rem;
+ font-size: 0.82rem;
+ font-weight: 600;
+ line-height: 1.25;
+ border-radius: 8px;
+ text-decoration: none;
+ white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+ .profile-layout-grid {
+ grid-template-columns: 1fr;
+ }
+ .profile-header-card {
+ padding: 1.5rem;
+ }
 }
 </style>
 {% endblock %}
 
 {% block content %}
-<div class="container" style="max-width: 1140px; margin-top: 1.5rem; margin-bottom: 3.5rem;">
+<div class="container profile-shell">
 
- <div class="profile-hero">
- <div class="profile-hero-content">
- <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
- <div class="profile-avatar-wrap" style="overflow: hidden;">
+ <div class="profile-header-card">
+ <div class="profile-header-content">
+ <div class="profile-identity">
+ <div class="profile-avatar-wrap">
  {% if student.profile_picture %}
- <img src="{{ student.profile_picture.url }}" alt="{{ student.full_name }}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+ <img src="{{ student.profile_picture.url }}" alt="{{ student.full_name }}">
  {% else %}
  {{ student.first_name|first|upper }}{{ student.last_name|first|upper }}
  {% endif %}
  </div>
  <div>
- <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.35rem;">
- <h1 style="font-size: 2rem; font-weight: 800; color: white; margin: 0;">
+ <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.4rem;">
+ <h1 style="font-size: 1.85rem; font-weight: 800; color: var(--slate-900); margin: 0;">
  {{ student.full_name }}
  </h1>
- <span class="badge" style="background: rgba(255, 255, 255, 0.25); color: white; border: 1px solid rgba(255,255,255,0.4); padding: 0.35rem 0.75rem; border-radius: 9999px; font-weight: 600; font-size: 0.82rem;">
+ <span class="badge-category" style="background: var(--primary-light); color: var(--primary-dark); font-weight: 700;">
  Student #{{ student.student_id }}
  </span>
  </div>
- <div style="display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; font-size: 0.92rem; opacity: 0.95;">
+ <div style="display: flex; align-items: center; gap: 1.15rem; flex-wrap: wrap; font-size: 0.9rem; color: var(--slate-500);">
  <span>{{ student.email }}</span>
  {% if student.phone %}
  <span>{{ student.phone }}</span>
@@ -165,29 +258,29 @@
  </div>
  </div>
 
- <div style="display: flex; align-items: center; gap: 0.75rem;">
+ <div class="profile-header-actions">
  {% if is_own_profile or is_admin %}
- <a href="{% url 'student_profile_edit' %}" class="btn" style="background: white; color: #065f46; font-weight: 700; border-radius: 9999px; padding: 0.65rem 1.4rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+ <a href="{% url 'student_profile_edit' %}" class="btn btn-primary btn-sm" style="padding: 0.55rem 1.15rem; font-size: 0.88rem;">
  Edit Profile
  </a>
  {% endif %}
- <a href="{% url 'dashboard' %}" class="btn" style="background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.4); border-radius: 9999px; padding: 0.65rem 1.25rem;">
+ <a href="{% url 'dashboard' %}" class="btn btn-secondary btn-sm" style="padding: 0.55rem 1.15rem; font-size: 0.88rem;">
  Back to Dashboard
  </a>
  </div>
  </div>
  </div>
 
- <div style="display: grid; grid-template-columns: 360px 1fr; gap: 2rem; align-items: start;">
+ <div class="profile-layout-grid">
 
  <div>
  <div class="profile-card">
- <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--slate-100);">
- <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--slate-900); margin: 0;">
+ <div class="profile-card-header">
+ <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--slate-900); margin: 0;">
  About Learner
  </h3>
  {% if is_own_profile %}
- <a href="{% url 'student_profile_edit' %}" class="btn btn-sm btn-secondary" style="font-size: 0.78rem; padding: 0.25rem 0.65rem;">
+ <a href="{% url 'student_profile_edit' %}" class="btn btn-sm btn-secondary" style="font-size: 0.78rem; padding: 0.28rem 0.7rem;">
  Edit
  </a>
  {% endif %}
@@ -198,54 +291,56 @@
  {{ student.bio|linebreaksbr }}
  </p>
  {% else %}
- <p style="color: var(--slate-400); font-size: 0.88rem; font-style: italic; margin: 0;">
+ <p style="color: var(--slate-500); font-size: 0.88rem; font-style: italic; margin: 0;">
  No biography added yet.
  {% if is_own_profile %}
- <a href="{% url 'student_profile_edit' %}" style="color: #059669; font-weight: 600;">Tell others about your goals!</a>
+ <a href="{% url 'student_profile_edit' %}" style="color: var(--primary); font-weight: 600; text-decoration: none;">Tell others about your goals!</a>
  {% endif %}
  </p>
  {% endif %}
  </div>
 
  <div class="profile-card">
- <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--slate-900); margin: 0 0 1rem 0; padding-bottom: 0.75rem; border-bottom: 1px solid var(--slate-100);">
- Contact & Details
+ <div class="profile-card-header">
+ <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--slate-900); margin: 0;">
+ Contact &amp; Details
  </h3>
+ </div>
 
  <div class="info-row">
- <div class="info-label"> Full Name</div>
+ <div class="info-label">Full Name</div>
  <div class="info-val">{{ student.full_name }}</div>
  </div>
 
  <div class="info-row">
- <div class="info-label"> Email</div>
+ <div class="info-label">Email</div>
  <div class="info-val">{{ student.email }}</div>
  </div>
 
  <div class="info-row">
- <div class="info-label"> Phone</div>
+ <div class="info-label">Phone</div>
  <div class="info-val">{{ student.phone|default:"Not specified" }}</div>
  </div>
 
  <div class="info-row">
- <div class="info-label"> Birthday</div>
+ <div class="info-label">Birthday</div>
  <div class="info-val">{{ student.date_of_birth|date:"d M, Y"|default:"Not specified" }}</div>
  </div>
 
  <div class="info-row">
- <div class="info-label"> Address</div>
+ <div class="info-label">Address</div>
  <div class="info-val">{{ student.address|default:"Not specified" }}</div>
  </div>
 
  <div class="info-row">
- <div class="info-label"> Enrolled</div>
+ <div class="info-label">Enrolled</div>
  <div class="info-val">{{ student.enrollment_date|date:"d M, Y"|default:"Recently" }}</div>
  </div>
 
  <div class="info-row">
- <div class="info-label"> Status</div>
+ <div class="info-label">Status</div>
  <div class="info-val">
- <span class="badge" style="background: #dcfce7; color: #15803d; font-weight: 700; border: 1px solid #bbf7d0; border-radius: 9999px; padding: 0.25rem 0.65rem; font-size: 0.8rem;">
+ <span class="badge" style="background: #dcfce7; color: #15803d; font-weight: 700; border: 1px solid #bbf7d0; border-radius: 9999px; padding: 0.22rem 0.65rem; font-size: 0.78rem;">
  Active Student
  </span>
  </div>
@@ -253,19 +348,24 @@
  </div>
 
  <div class="profile-card">
- <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--slate-900); margin: 0 0 1rem 0; padding-bottom: 0.75rem; border-bottom: 1px solid var(--slate-100);">
+ <div class="profile-card-header">
+ <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--slate-900); margin: 0;">
  Quick Navigation
  </h3>
- <div style="display: flex; flex-direction: column; gap: 0.6rem;">
- <a href="{% url 'course_list' %}" class="btn btn-secondary btn-sm" style="text-align: left; display: flex; align-items: center; gap: 0.5rem;">
-  Explore Courses
+ </div>
+ <div style="display: flex; flex-direction: column; gap: 0.7rem;">
+ <a href="{% url 'course_list' %}" class="feature-box profile-quick-link">
+ <h4>Explore Courses</h4>
+ <p>Browse our full selection of live courses.</p>
  </a>
- <a href="{% url 'cart' %}" class="btn btn-secondary btn-sm" style="text-align: left; display: flex; align-items: center; gap: 0.5rem;">
-  My Shopping Cart
+ <a href="{% url 'cart' %}" class="feature-box profile-quick-link">
+ <h4>My Shopping Cart</h4>
+ <p>Review courses queued for enrollment.</p>
  </a>
  {% if is_admin %}
- <a href="{% url 'admin_students' %}" class="btn btn-secondary btn-sm" style="text-align: left; display: flex; align-items: center; gap: 0.5rem;">
-  All Registered Students (Admin)
+ <a href="{% url 'admin_students' %}" class="feature-box profile-quick-link">
+ <h4>All Registered Students (Admin)</h4>
+ <p>View and manage all student profiles.</p>
  </a>
  {% endif %}
  </div>
@@ -275,38 +375,38 @@
  <div>
  <div class="profile-stat-grid">
  <div class="profile-stat-box">
- <div class="profile-stat-val" style="color: #059669;">{{ total_enrolled }}</div>
+ <div class="profile-stat-val">{{ total_enrolled }}</div>
  <div class="profile-stat-lbl">Courses Enrolled</div>
  </div>
  <div class="profile-stat-box">
- <div class="profile-stat-val" style="color: #2563eb;">{{ active_count }}</div>
+ <div class="profile-stat-val" style="color: var(--primary);">{{ active_count }}</div>
  <div class="profile-stat-lbl">In Progress</div>
  </div>
  <div class="profile-stat-box">
- <div class="profile-stat-val" style="color: #16a34a;">{{ completed_count }}</div>
+ <div class="profile-stat-val" style="color: #059669;">{{ completed_count }}</div>
  <div class="profile-stat-lbl">Completed</div>
  </div>
  <div class="profile-stat-box">
- <div class="profile-stat-val" style="color: #7c3aed;">{{ total_quiz_attempts|default:"0" }}</div>
+ <div class="profile-stat-val">{{ total_quiz_attempts|default:"0" }}</div>
  <div class="profile-stat-lbl">Quizzes Taken</div>
  </div>
  <div class="profile-stat-box">
- <div class="profile-stat-val" style="color: #d97706;">₹{{ total_paid|default:"0.00" }}</div>
+ <div class="profile-stat-val">₹{{ total_paid|default:"0.00" }}</div>
  <div class="profile-stat-lbl">Total Invested</div>
  </div>
  </div>
 
  <div class="profile-card">
- <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--slate-100); flex-wrap: wrap; gap: 0.5rem;">
+ <div class="profile-card-header">
  <div>
- <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--slate-900); margin: 0 0 0.2rem 0;">
+ <h3 style="font-size: 1.2rem; font-weight: 700; color: var(--slate-900); margin: 0 0 0.2rem 0;">
  Enrolled Courses
  </h3>
  <p style="color: var(--slate-500); font-size: 0.85rem; margin: 0;">
  Access lessons, notes documents, and syllabus content.
  </p>
  </div>
- <span class="badge" style="background: var(--slate-100); color: var(--slate-700); font-weight: 600; padding: 0.35rem 0.75rem; border-radius: 9999px;">
+ <span class="badge-category" style="background: var(--primary-light); color: var(--primary-dark); font-size: 0.78rem;">
  {{ enrollments.count }} Total
  </span>
  </div>
@@ -314,12 +414,12 @@
  {% if enrollments %}
  {% for enr in enrollments %}
  <div class="enrolled-course-item">
- <div style="min-width: 0;">
- <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem; flex-wrap: wrap;">
- <h4 style="font-size: 1.05rem; font-weight: 700; color: var(--slate-900); margin: 0;">
+ <div style="min-width: 0; flex: 1 1 240px;">
+ <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.3rem; flex-wrap: wrap;">
+ <h4 style="font-size: 1.02rem; font-weight: 700; color: var(--slate-900); margin: 0;">
  {{ enr.course.title }}
  </h4>
- <span class="badge" style="background: #e0e7ff; color: #4338ca; font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 9999px;">
+ <span class="badge" style="background: #e0e7ff; color: #3730a3; font-size: 0.74rem; font-weight: 600; padding: 0.2rem 0.55rem; border-radius: 9999px;">
  {{ enr.course.get_category_display }}
  </span>
  </div>
@@ -327,65 +427,64 @@
  {% if enr.course.instructor %}
  <span>Instructor: {{ enr.course.instructor.full_name }}</span>
  {% endif %}
- <span> Enrolled {{ enr.enrollment_date|date:"d M, Y" }}</span>
+ <span>Enrolled {{ enr.enrollment_date|date:"d M, Y" }}</span>
  </div>
  </div>
 
- <div style="display: flex; align-items: center; gap: 0.75rem;">
+ <div class="enrolled-course-actions">
  {% if enr.status == 'active' %}
- <span class="badge" style="background: #dcfce7; color: #15803d; border-radius: 9999px; padding: 0.35rem 0.75rem; font-weight: 600; font-size: 0.78rem;">
+ <span class="badge" style="background: #dcfce7; color: #15803d; border-radius: 9999px; padding: 0.28rem 0.7rem; font-weight: 600; font-size: 0.76rem;">
  Active
  </span>
  {% elif enr.status == 'completed' %}
- <span class="badge" style="background: #dbeafe; color: #1d4ed8; border-radius: 9999px; padding: 0.35rem 0.75rem; font-weight: 600; font-size: 0.78rem;">
+ <span class="badge" style="background: #e0e7ff; color: #4338ca; border-radius: 9999px; padding: 0.28rem 0.7rem; font-weight: 600; font-size: 0.76rem;">
  Completed
  </span>
  {% else %}
- <span class="badge" style="background: #f1f5f9; color: #64748b; border-radius: 9999px; padding: 0.35rem 0.75rem; font-weight: 600; font-size: 0.78rem;">
+ <span class="badge" style="background: #f1f5f9; color: #64748b; border-radius: 9999px; padding: 0.28rem 0.7rem; font-weight: 600; font-size: 0.76rem;">
  {{ enr.status|title }}
  </span>
  {% endif %}
 
  {% if enr.status == 'completed' %}
- <a href="{% url 'course_completion' enr.course.course_id %}" class="btn btn-success btn-sm" style="background: #059669; border: none; font-size: 0.78rem; font-weight: 700; border-radius: 9999px; padding: 0.35rem 0.85rem; color: white; text-decoration: none;">
+ <a href="{% url 'course_completion' enr.course.course_id %}" class="btn btn-success profile-action-btn" style="background: linear-gradient(135deg, #10b981, #059669); border: none; color: white;">
  Certificate
  </a>
  {% endif %}
- <a href="{% url 'course_detail' enr.course.course_id %}" class="btn btn-primary btn-sm" style="font-size: 0.82rem; border-radius: 9999px; padding: 0.35rem 0.85rem;">
+ <a href="{% url 'course_detail' enr.course.course_id %}" class="btn btn-primary profile-action-btn">
  View Syllabus
  </a>
  </div>
  </div>
  {% endfor %}
  {% else %}
- <div style="text-align: center; padding: 2.5rem 1rem; color: var(--slate-400);">
-
- <h4 style="color: var(--slate-700); margin-bottom: 0.25rem;">No courses enrolled yet</h4>
- <p style="font-size: 0.88rem; margin-bottom: 1rem;">Browse the course catalog and discover new subjects to master.</p>
+ <div style="text-align: center; padding: 2.25rem 1rem; color: var(--slate-400);">
+ <h4 style="color: var(--slate-700); margin-bottom: 0.3rem;">No courses enrolled yet</h4>
+ <p style="font-size: 0.88rem; margin-bottom: 1rem; color: var(--slate-500);">Browse the course catalog and discover new subjects to master.</p>
  <a href="{% url 'course_list' %}" class="btn btn-primary btn-sm">Explore Courses</a>
  </div>
  {% endif %}
  </div>
 
  <div class="profile-card">
- <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--slate-100); flex-wrap: wrap; gap: 0.5rem;">
+ <div class="profile-card-header">
  <div>
- <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--slate-900); margin: 0 0 0.2rem 0; display: flex; align-items: center; gap: 0.5rem;">
-  Quiz Attempt History
+ <h3 style="font-size: 1.2rem; font-weight: 700; color: var(--slate-900); margin: 0 0 0.2rem 0;">
+ Quiz Attempt History
  </h3>
  <p style="color: var(--slate-500); font-size: 0.85rem; margin: 0;">
  Past quiz submissions, earned scores, passing status, and answer breakdowns.
  </p>
  </div>
  <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
- <span class="badge" style="background: #eef2ff; color: #4338ca; font-weight: 700; padding: 0.35rem 0.75rem; border-radius: 9999px;">
+ <span class="badge" style="background: #eef2ff; color: #4338ca; font-weight: 700; padding: 0.3rem 0.7rem; border-radius: 9999px; font-size: 0.78rem;">
  {{ total_quiz_attempts }} Attempt{{ total_quiz_attempts|pluralize }}
  </span>
  {% if total_quiz_attempts > 0 %}
- <span class="badge" style="background: #dcfce7; color: #15803d; font-weight: 700; padding: 0.35rem 0.75rem; border-radius: 9999px;">
+ <span class="badge" style="background: #dcfce7; color: #15803d; font-weight: 700; padding: 0.3rem 0.7rem; border-radius: 9999px; font-size: 0.78rem;">
  {{ passed_quiz_attempts }} Passed
  </span>
- <span class="badge" style="background: #f1f5f9; color: #334155; font-weight: 700; padding: 0.35rem 0.75rem; border-radius: 9999px;">
+ <span class="badge" style="background: #f1f5f9; color: #334155; font-weight: 700; padding: 0.3rem 0.7rem; border-radius: 9999px; font-size: 0.78rem;">
  Avg: {{ average_quiz_score }}%
  </span>
  {% endif %}
@@ -426,11 +525,11 @@
  </td>
  <td style="padding: 0.75rem 0.5rem;">
  {% if att.passed %}
- <span class="badge" style="background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 9999px; font-weight: 700;">
+ <span class="badge" style="background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; font-size: 0.75rem; padding: 0.22rem 0.6rem; border-radius: 9999px; font-weight: 700;">
  Passed
  </span>
  {% else %}
- <span class="badge" style="background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 9999px; font-weight: 700;">
+ <span class="badge" style="background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; font-size: 0.75rem; padding: 0.22rem 0.6rem; border-radius: 9999px; font-weight: 700;">
  Failed
  </span>
  {% endif %}
@@ -442,7 +541,7 @@
  {{ att.completed_at|date:"d M Y, h:i A" }}
  </td>
  <td style="padding: 0.75rem 0.5rem; text-align: right; white-space: nowrap;">
- <a href="{% url 'quiz_result' att.attempt_id %}" class="btn btn-primary btn-sm" style="font-size: 0.8rem; border-radius: 9999px; padding: 0.28rem 0.8rem; font-weight: 600;">
+ <a href="{% url 'quiz_result' att.attempt_id %}" class="btn btn-primary profile-action-btn" style="min-height: 32px; padding: 0.3rem 0.85rem; font-size: 0.8rem;">
  Review
  </a>
  </td>
@@ -453,27 +552,26 @@
  </div>
  {% else %}
  <div style="text-align: center; padding: 2.2rem 1rem; color: var(--slate-400);">
-
  <h4 style="color: var(--slate-700); margin-bottom: 0.25rem; font-size: 1.05rem;">No quiz attempts recorded yet</h4>
  <p style="font-size: 0.85rem; margin-bottom: 1rem; color: var(--slate-500);">
  Take quizzes in your enrolled courses to assess your learning and track your performance here.
  </p>
- <a href="{% url 'course_list' %}" class="btn btn-secondary btn-sm" style="border-radius: 9999px;">Explore Courses</a>
+ <a href="{% url 'course_list' %}" class="btn btn-secondary btn-sm">Explore Courses</a>
  </div>
  {% endif %}
  </div>
 
  <div class="profile-card">
- <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--slate-100);">
+ <div class="profile-card-header">
  <div>
- <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--slate-900); margin: 0 0 0.2rem 0;">
+ <h3 style="font-size: 1.2rem; font-weight: 700; color: var(--slate-900); margin: 0 0 0.2rem 0;">
  Course Reviews &amp; Feedback Given
  </h3>
  <p style="color: var(--slate-500); font-size: 0.85rem; margin: 0;">
  Course ratings and feedback evaluations submitted by this student.
  </p>
  </div>
- <span class="badge" style="background: #fef3c7; color: #92400e; font-weight: 700; padding: 0.35rem 0.75rem; border-radius: 9999px;">
+ <span class="badge" style="background: #eef2ff; color: #4338ca; font-weight: 700; padding: 0.3rem 0.75rem; border-radius: 9999px; font-size: 0.78rem;">
  {{ student_feedbacks.count }} Review{{ student_feedbacks.count|pluralize }}
  </span>
  </div>
@@ -481,42 +579,41 @@
  {% if student_feedbacks %}
  <div style="display: flex; flex-direction: column; gap: 1rem;">
  {% for fb in student_feedbacks %}
- <div style="padding: 1rem 1.25rem; background: var(--slate-50); border: 1px solid #e2e8f0; border-radius: 10px;">
- <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
+ <div style="padding: 1.05rem 1.2rem; background: #f8fafc; border: 1px solid var(--slate-200); border-radius: 12px;">
+ <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; flex-wrap: wrap; gap: 0.5rem;">
  <div>
  <a href="{% url 'course_detail' fb.course.course_id %}" style="font-weight: 700; color: var(--primary); text-decoration: none; font-size: 1rem;">
  {{ fb.course.title }}
  </a>
- <div style="font-size: 0.8rem; color: var(--slate-500);">
+ <div style="font-size: 0.8rem; color: var(--slate-500); margin-top: 0.15rem;">
  {% if fb.course.instructor %}
- Instructor: {{ fb.course.instructor.full_name }}
+ Instructor: {{ fb.course.instructor.full_name }} &bull;
  {% endif %}
- &bull; Submitted on {{ fb.created_at|date:"d M Y" }}
+ Submitted on {{ fb.created_at|date:"d M Y" }}
  </div>
  </div>
- <div style="background: #ffffff; padding: 0.3rem 0.75rem; border-radius: 9999px; border: 1px solid #e2e8f0; display: flex; align-items: center; gap: 0.35rem;">
- <span style="font-weight: 700; font-size: 0.85rem; color: var(--slate-800);">Rating: {{ fb.rating|floatformat:1 }} / 5.0</span>
+ <div style="background: #ffffff; padding: 0.3rem 0.75rem; border-radius: 9999px; border: 1px solid var(--slate-200); display: inline-flex; align-items: center;">
+ <span style="font-weight: 700; font-size: 0.84rem; color: var(--slate-800);">Rating: {{ fb.rating|floatformat:1 }} / 5.0</span>
  </div>
  </div>
+
  {% if fb.comment %}
- <p style="margin: 0; font-size: 0.9rem; color: var(--slate-700); line-height: 1.5; background: #ffffff; padding: 0.65rem 0.85rem; border-radius: 6px; border: 1px solid #f1f5f9;">
+ <p style="margin: 0; font-size: 0.88rem; color: var(--slate-700); line-height: 1.55; background: #ffffff; padding: 0.7rem 0.9rem; border-radius: 8px; border: 1px solid var(--slate-200);">
  "{{ fb.comment }}"
  </p>
  {% endif %}
 
  {% if fb.reply_text %}
- <div style="margin-top: 0.75rem; padding: 0.75rem 1rem; background: #f0fdf4; border-radius: 8px; border: 1px solid #dcfce7; border-left: 3.5px solid #10b981;">
- <div style="font-weight: 700; font-size: 0.82rem; color: #065f46; margin-bottom: 0.2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.35rem;">
- <span style="display: flex; align-items: center; gap: 0.35rem;">
-  Response from Course Faculty / Instructor
- </span>
+ <div style="margin-top: 0.75rem; padding: 0.8rem 0.95rem; background: #f0fdf4; border-radius: 8px; border: 1px solid #bbf7d0;">
+ <div style="font-weight: 700; font-size: 0.8rem; color: #065f46; margin-bottom: 0.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.35rem;">
+ <span>Response from Course Faculty / Instructor</span>
  {% if fb.replied_at %}
- <span style="font-weight: 400; font-size: 0.75rem; color: #059669;">
+ <span style="font-weight: 500; font-size: 0.74rem; color: #059669;">
  {{ fb.replied_at|date:"d M Y" }}
  </span>
  {% endif %}
  </div>
- <p style="margin: 0; font-size: 0.88rem; color: #064e3b; line-height: 1.5;">
+ <p style="margin: 0; font-size: 0.86rem; color: #064e3b; line-height: 1.5;">
  "{{ fb.reply_text }}"
  </p>
  </div>
@@ -526,15 +623,15 @@
  </div>
  {% else %}
  <div style="text-align: center; padding: 2rem 1rem; color: var(--slate-400);">
- <p style="margin: 0; font-size: 0.9rem;">No course reviews submitted yet by this student.</p>
+ <p style="margin: 0; font-size: 0.9rem; color: var(--slate-500);">No course reviews submitted yet by this student.</p>
  </div>
  {% endif %}
  </div>
 
-<div class="profile-card">
- <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--slate-100);">
+ <div class="profile-card">
+ <div class="profile-card-header">
  <div>
- <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--slate-900); margin: 0 0 0.2rem 0;">
+ <h3 style="font-size: 1.2rem; font-weight: 700; color: var(--slate-900); margin: 0 0 0.2rem 0;">
  Recent Transactions
  </h3>
  <p style="color: var(--slate-500); font-size: 0.85rem; margin: 0;">
@@ -565,11 +662,11 @@
  </td>
  <td style="padding: 0.75rem 0.5rem;">
  {% if pay.status == 'paid' or pay.status == 'verified' or pay.status == 'captured' or pay.status == 'success' %}
- <span class="badge" style="background: #dcfce7; color: #15803d; font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 9999px;">Verified</span>
+ <span class="badge" style="background: #dcfce7; color: #15803d; font-size: 0.75rem; padding: 0.22rem 0.55rem; border-radius: 9999px; font-weight: 600;">Verified</span>
  {% elif pay.status == 'created' %}
- <span class="badge" style="background: #fef3c7; color: #b45309; font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 9999px;">Pending</span>
+ <span class="badge" style="background: #fef3c7; color: #b45309; font-size: 0.75rem; padding: 0.22rem 0.55rem; border-radius: 9999px; font-weight: 600;">Pending</span>
  {% else %}
- <span class="badge" style="background: #fee2e2; color: #b91c1c; font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 9999px;">{{ pay.status }}</span>
+ <span class="badge" style="background: #fee2e2; color: #b91c1c; font-size: 0.75rem; padding: 0.22rem 0.55rem; border-radius: 9999px; font-weight: 600;">{{ pay.status }}</span>
  {% endif %}
  </td>
  <td style="padding: 0.75rem 0.5rem; text-align: right; color: var(--slate-500); font-size: 0.82rem;">
@@ -581,7 +678,7 @@
  </table>
  </div>
  {% else %}
- <p style="color: var(--slate-400); font-size: 0.88rem; margin: 0; padding: 1rem 0; text-align: center;">
+ <p style="color: var(--slate-500); font-size: 0.88rem; margin: 0; padding: 1rem 0; text-align: center;">
  No payment transactions recorded yet.
  </p>
  {% endif %}
