@@ -142,21 +142,21 @@ document.addEventListener("DOMContentLoaded", function() {
  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin-bottom: 2rem;">
  {% if is_admin or user_role == 'admin' or profile.role == 'admin' %}
  <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.25rem; display: flex; align-items: center; gap: 1rem;">
- 
+
  <div>
  <div style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900); line-height: 1.1;">{{ site_total_courses }}</div>
  <div style="font-size: 0.85rem; color: var(--slate-500); font-weight: 500;">Academy Courses</div>
  </div>
  </div>
  <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.25rem; display: flex; align-items: center; gap: 1rem;">
- 
+
  <div>
  <div style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900); line-height: 1.1;">{{ site_total_quizzes }}</div>
  <div style="font-size: 0.85rem; color: var(--slate-500); font-weight: 500;">Live Quizzes</div>
  </div>
  </div>
  <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.25rem; display: flex; align-items: center; gap: 1rem;">
- 
+
  <div>
  <div style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900); line-height: 1.1;">{{ site_total_enrolled_students }}</div>
  <div style="font-size: 0.85rem; color: var(--slate-500); font-weight: 500;">Enrolled Students</div>
@@ -164,21 +164,21 @@ document.addEventListener("DOMContentLoaded", function() {
  </div>
  {% elif user_role == 'instructor' or profile.role == 'instructor' %}
  <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.25rem; display: flex; align-items: center; gap: 1rem;">
- 
+
  <div>
  <div style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900); line-height: 1.1;">{{ total_authored }}</div>
  <div style="font-size: 0.85rem; color: var(--slate-500); font-weight: 500;">Courses Taught</div>
  </div>
  </div>
  <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.25rem; display: flex; align-items: center; gap: 1rem;">
- 
+
  <div>
  <div style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900); line-height: 1.1;">{{ instructor_quizzes_count }}</div>
  <div style="font-size: 0.85rem; color: var(--slate-500); font-weight: 500;">Quizzes Created</div>
  </div>
  </div>
  <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.25rem; display: flex; align-items: center; gap: 1rem;">
- 
+
  <div>
  <div style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900); line-height: 1.1;">{{ instructor_students_count }}</div>
  <div style="font-size: 0.85rem; color: var(--slate-500); font-weight: 500;">Enrolled Students</div>
@@ -186,21 +186,21 @@ document.addEventListener("DOMContentLoaded", function() {
  </div>
  {% else %}
  <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.25rem; display: flex; align-items: center; gap: 1rem; box-shadow: var(--shadow-xs);">
- 
+
  <div>
  <div style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900); line-height: 1.1;">{{ total_enrolled }}</div>
  <div style="font-size: 0.85rem; color: var(--slate-500); font-weight: 500;">Courses Enrolled</div>
  </div>
  </div>
  <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.25rem; display: flex; align-items: center; gap: 1rem; box-shadow: var(--shadow-xs);">
- 
+
  <div>
  <div style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900); line-height: 1.1;">{{ total_student_quizzes }}</div>
  <div style="font-size: 0.85rem; color: var(--slate-500); font-weight: 500;">Available Quizzes</div>
  </div>
  </div>
  <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.25rem; display: flex; align-items: center; gap: 1rem; box-shadow: var(--shadow-xs);">
- 
+
  <div>
  <div style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900); line-height: 1.1;">{{ completed_courses_count }}</div>
  <div style="font-size: 0.85rem; color: var(--slate-500); font-weight: 500;">Completed Courses</div>
@@ -256,7 +256,7 @@ document.addEventListener("DOMContentLoaded", function() {
  {% if profile.role == 'instructor' %}
  <div style="margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--slate-100);">
  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.75rem; margin-bottom: 2.5rem;">
- 
+
  <div style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 1.5rem; display: flex; flex-direction: column;">
  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--slate-100);">
  <div>
@@ -302,7 +302,7 @@ document.addEventListener("DOMContentLoaded", function() {
  </div>
  {% else %}
  <div style="text-align: center; padding: 2.5rem 1rem; color: var(--slate-400);">
- 
+
  <p style="margin: 0; font-size: 0.9rem;">No student activity recorded yet.</p>
  </div>
  {% endif %}
@@ -380,7 +380,7 @@ document.addEventListener("DOMContentLoaded", function() {
  </div>
  {% else %}
  <div style="text-align: center; padding: 2.5rem 1rem; color: var(--slate-400);">
- 
+
  <p style="margin: 0; font-size: 0.9rem;">No messages from students yet.</p>
  </div>
  {% endif %}
@@ -542,7 +542,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
  <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; color: var(--slate-500); font-size: 0.82rem; padding-top: 0.25rem;">
  <div>
- 
+
  <strong style="color: var(--slate-700);">{{ enrollment.enrollment_date|date:"d M Y" }}</strong>
  </div>
  <div>
@@ -633,7 +633,7 @@ document.addEventListener("DOMContentLoaded", function() {
  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-bottom: 2rem;">
  <div style="background: #f8fafc; border: 1px solid var(--slate-200); border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between;">
  <div>
- 
+
  <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--slate-800); margin-bottom: 0.35rem;">Academy Course Catalog</h3>
  <p style="font-size: 0.85rem; color: var(--slate-600); line-height: 1.5; margin: 0 0 1rem 0;">
  View, edit, publish/unpublish, or delete courses. Manage curriculum sections, lessons, videos, and document notes.
@@ -646,7 +646,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
  <div style="background: #f8fafc; border: 1px solid var(--slate-200); border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between;">
  <div>
- 
+
  <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--slate-800); margin-bottom: 0.35rem;">Student Enrollments</h3>
  <p style="font-size: 0.85rem; color: var(--slate-600); line-height: 1.5; margin: 0 0 1rem 0;">
  Track which students are enrolled in which courses, monitor completion statuses, and view enrollment timelines.
@@ -659,7 +659,6 @@ document.addEventListener("DOMContentLoaded", function() {
 
  <div style="background: #f8fafc; border: 1px solid var(--slate-200); border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between;">
  <div>
- <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">‍</div>
  <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--slate-800); margin-bottom: 0.35rem;">Instructor Directory</h3>
  <p style="font-size: 0.85rem; color: var(--slate-600); line-height: 1.5; margin: 0 0 1rem 0;">
  Manage faculty members, assign instructors to courses, and verify teaching credentials and profiles.
@@ -672,7 +671,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
  <div style="background: #f8fafc; border: 1px solid var(--slate-200); border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between;">
  <div>
- 
+
  <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--slate-800); margin-bottom: 0.35rem;">Payments & Revenue</h3>
  <p style="font-size: 0.85rem; color: var(--slate-600); line-height: 1.5; margin: 0 0 1rem 0;">
  Review successful student invoices, track platform revenue, and inspect financial transaction history.
@@ -722,7 +721,7 @@ document.addEventListener("DOMContentLoaded", function() {
  </div>
  {% else %}
  <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 1.25rem 1.5rem; display: flex; align-items: flex-start; gap: 1rem;">
- 
+
  <div>
  <strong style="color: #1e40af; font-size: 0.95rem; display: block; margin-bottom: 0.25rem;">
  How Courses Work on the Admin Side
@@ -1041,7 +1040,7 @@ document.addEventListener("DOMContentLoaded", function() {
  </div>
  {% endif %}
 
- <style>
+<style>
  .dashboard-tab-btn {
  display: inline-flex;
  align-items: center;
@@ -1099,7 +1098,7 @@ document.addEventListener("DOMContentLoaded", function() {
  }
  </style>
 
- <script>
+<script>
  function switchDashboardTab(event, tabName) {
  if (event) {
  event.preventDefault();

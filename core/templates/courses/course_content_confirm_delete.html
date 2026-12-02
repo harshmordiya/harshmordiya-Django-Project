@@ -45,7 +45,6 @@
  </div>
 
  <div class="delete-card p-4 p-md-5 text-center">
- 
 
  <h2 class="h3 fw-bold text-danger mb-2">
  Delete Lesson?
@@ -56,10 +55,10 @@
 
  <div class="card border bg-light rounded-4 text-start p-3 p-md-4 mb-4">
  <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
- <span class="badge bg-primary rounded-pill px-2.5 py-1">
+ <span class="badge bg-primary rounded-pill px-3 py-1">
  Lesson #{{ content.order }}
  </span>
- <span class="badge bg-secondary-subtle text-secondary border rounded-pill px-2.5 py-1">
+ <span class="badge bg-secondary-subtle text-secondary border rounded-pill px-3 py-1">
  {{ content.get_content_type_display }}
  </span>
  {% if content.duration %}
@@ -68,7 +67,7 @@
  </span>
  {% endif %}
  {% if content.is_free_preview %}
- <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle rounded-pill px-2.5 py-1">
+ <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle rounded-pill px-3 py-1">
  Free Preview
  </span>
  {% endif %}

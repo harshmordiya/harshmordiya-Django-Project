@@ -839,6 +839,19 @@ def course_list_view(request):
         ""
     ).strip()
 
+    instructor_filter_id = request.GET.get("instructor", "").strip()
+    selected_instructor = None
+    if instructor_filter_id:
+        try:
+            parsed_instructor_id = int(instructor_filter_id)
+            selected_instructor = Instructor.objects.filter(instructor_id=parsed_instructor_id).first()
+            if selected_instructor:
+                courses = courses.filter(instructor=selected_instructor)
+            else:
+                courses = courses.none()
+        except (ValueError, TypeError):
+            courses = courses.none()
+
     if search_query:
 
         normalized_query = search_query.lower().replace(
@@ -852,7 +865,11 @@ def course_list_view(request):
 
             Q(category__icontains=search_query) |
 
-            Q(category__icontains=normalized_query)
+            Q(category__icontains=normalized_query) |
+
+            Q(instructor__first_name__icontains=search_query) |
+
+            Q(instructor__last_name__icontains=search_query)
 
         )
 
@@ -887,6 +904,8 @@ def course_list_view(request):
             "page_obj": page_obj,
             "search_query": search_query,
             "category_filter": category_filter,
+            "instructor_filter_id": instructor_filter_id,
+            "selected_instructor": selected_instructor,
             "categories": Course.CATEGORY_CHOICES,
             "enrolled_course_ids": get_enrolled_course_ids_for_user(request.user),
         }
@@ -963,7 +982,11 @@ def instructor_list_view(request):
     specialization_filter = request.GET.get("specialization", "").strip()
 
     instructors_qs = Instructor.objects.annotate(
-        courses_count=Count("course", distinct=True),
+        courses_count=Count(
+            "course",
+            filter=Q(course__is_active=True),
+            distinct=True
+        ),
         students_count=Count(
             "course__enrollments",
             filter=Q(course__enrollments__status__in=["active", "completed"]),
@@ -1116,7 +1139,11 @@ def directory_view(request):
         active_tab = "all"
 
     instructors_qs = Instructor.objects.annotate(
-        courses_count=Count("course", distinct=True),
+        courses_count=Count(
+            "course",
+            filter=Q(course__is_active=True),
+            distinct=True
+        ),
         students_count=Count(
             "course__enrollments",
             filter=Q(course__enrollments__status__in=["active", "completed"]),

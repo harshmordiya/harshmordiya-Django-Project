@@ -95,14 +95,12 @@
 {% block content %}
 <div class="edu-form-wrapper container py-4" style="max-width: 780px;">
 
- <!-- Breadcrumb -->
  <ul class="edu-breadcrumb">
  <li><a href="{% url 'instructor_courses' %}">Instructor Courses</a></li>
  <li><a href="{% url 'instructor_course_quizzes' course.course_id %}">Quizzes</a></li>
  <li class="active">{% if is_create %}Create Quiz{% else %}Edit Quiz{% endif %}</li>
  </ul>
 
- <!-- Main Card -->
  <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white mb-4">
  <div class="mb-4">
  <div class="form-hero-badge">
@@ -137,7 +135,6 @@
  </div>
  {% endif %}
 
- <!-- Title -->
  <div class="mb-3">
  <label for="{{ form.title.id_for_label }}" class="form-label fw-bold" style="color: #0f172a;">
  Quiz Title <span class="text-danger">*</span>
@@ -146,7 +143,6 @@
  <div class="form-text text-muted mt-1">e.g. "Module 1 Review Quiz" or "Digital Marketing Metrics Assessment".</div>
  </div>
 
- <!-- Description -->
  <div class="mb-4">
  <label for="{{ form.description.id_for_label }}" class="form-label fw-bold" style="color: #0f172a;">
  Instructions / Overview <span class="text-muted fw-normal">(Optional)</span>
@@ -181,7 +177,6 @@
  </div>
  </div>
 
- <!-- Visibility / Active Status -->
  <div class="mb-4 p-3 rounded-3 d-flex align-items-center gap-3" style="background: #f8fafc; border: 1.5px solid #e2e8f0;">
  <div class="form-check form-switch mb-0">
  {{ form.is_active }}
@@ -191,7 +186,6 @@
  </div>
  </div>
 
- <!-- Actions -->
  <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 pt-3">
  <a href="{% url 'instructor_course_quizzes' course.course_id %}" class="btn btn-outline-secondary px-4 py-2 rounded-pill fw-semibold">
  Cancel

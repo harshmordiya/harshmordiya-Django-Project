@@ -277,33 +277,44 @@
  .interactive-stars-row {
  display: inline-flex;
  align-items: center;
- gap: 0.35rem;
+ gap: 0.45rem;
  background: #f8fafc;
  border: 1px solid #e2e8f0;
- padding: 0.5rem 1rem;
+ padding: 0.5rem 0.75rem;
  border-radius: 12px;
  }
  .star-btn {
- background: none;
- border: none;
- font-size: 2rem;
+ width: 40px;
+ height: 40px;
+ border-radius: 10px;
+ background: #ffffff;
+ border: 1.5px solid #cbd5e1;
+ font-size: 1rem;
+ font-weight: 700;
  line-height: 1;
  cursor: pointer;
- color: #cbd5e1;
- transition: transform 0.15s ease, color 0.15s ease;
- padding: 0 0.15rem;
+ color: #334155;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ transition: all 0.15s ease;
+ padding: 0;
  }
- .star-btn:hover {
- transform: scale(1.22);
+ .star-btn:hover, .star-btn.hovered {
+ border-color: #4f46e5;
+ background: #eef2ff;
+ color: #4338ca;
  }
- .star-btn.active, .star-btn.hovered {
- color: #f59e0b;
- text-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
+ .star-btn.active {
+ background: #4f46e5;
+ border-color: #4f46e5;
+ color: #ffffff;
+ box-shadow: 0 2px 8px rgba(79, 70, 229, 0.28);
  }
  .rating-feedback-label {
- font-size: 0.95rem;
+ font-size: 0.92rem;
  font-weight: 700;
- color: #b45309;
+ color: #334155;
  margin-left: 0.75rem;
  min-width: 170px;
  }
@@ -373,7 +384,6 @@
 {% block content %}
 <div class="completion-page-wrapper">
 
- <!-- Hero Celebration Section -->
  <section class="completion-hero">
  <div class="confetti-badge">
   Academic Milestone Achieved
@@ -386,32 +396,22 @@
  </p>
  </section>
 
- <!-- Certificate Card Section -->
  <div class="certificate-container">
  <div class="certificate-card" id="certificateNode">
- <!-- Decorative Corners -->
- 
- 
- 
- 
 
- <!-- Organization Brand Header -->
  <div class="cert-header">
- <img src="{% static 'core/imges/edulogo.png' %}?v=5.0" alt="EduLearn Logo" class="cert-logo">
+ <img src="{% static 'core/images/edulogo.png' %}?v=5.0" alt="EduLearn Logo" class="cert-logo">
  <h2 class="cert-org-name">EduLearn Platform</h2>
  <div class="cert-tagline">Center for Online Academic Excellence &bull; Est. 2026</div>
  </div>
 
- <!-- Certificate Title -->
  <h3 class="cert-main-title">Certificate of Completion</h3>
  <div class="cert-subtext">This prestigious certificate is proudly presented to</div>
 
- <!-- Student Name -->
  <div class="cert-student-name">
  {{ student.full_name }}
  </div>
 
- <!-- Body Statement -->
  <p class="cert-body-text">
  for successfully completing the comprehensive professional syllabus, practical assignments, and assessment requirements for the certified curriculum:
  <span class="cert-course-title">
@@ -419,10 +419,9 @@
  </span>
  </p>
 
- <!-- Signatures & Official Seal -->
  <div class="cert-footer-row">
  <div class="cert-sig-block">
- 
+
  <div class="cert-sig-name">
  {% if course.instructor %}
  {{ course.instructor.full_name }}
@@ -442,13 +441,12 @@
  </div>
 
  <div class="cert-sig-block">
- 
+
  <div class="cert-sig-name">EduLearn Academic Board</div>
  <div class="cert-sig-title">Director of Education</div>
  </div>
  </div>
 
- <!-- Verification Metadata -->
  <div class="cert-meta-info">
  <span><strong>Certificate ID:</strong> {{ cert_id }}</span>
  <span><strong>Issued On:</strong> {{ completion_date|date:"F d, Y" }}</span>
@@ -457,7 +455,6 @@
  </div>
  </div>
 
- <!-- Action Toolbar (Hidden during print) -->
  <div class="cert-actions-bar">
  <button type="button" class="btn btn-primary" onclick="window.print();" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.75rem; font-weight: 700; border-radius: 9999px;">
   Print / Save Certificate as PDF
@@ -476,7 +473,6 @@
  </a>
  </div>
 
- <!-- Course Achievement Summary -->
  <div style="max-width: 960px; margin: 0 auto 2.5rem; padding: 0 1rem;" class="completion-summary-card">
  <div style="background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
  <h3 style="font-size: 1.25rem; font-weight: 700; color: #0f172a; margin: 0 0 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
@@ -507,7 +503,6 @@
  </div>
  </div>
 
- <!-- Dedicated Course Review & Feedback Section -->
  <div style="max-width: 960px; margin: 0 auto 3.5rem; padding: 0 1rem;" id="feedback-section">
  <div class="completion-feedback-card">
 
@@ -532,17 +527,11 @@
  </div>
 
  {% if user_feedback %}
- <!-- Existing Feedback Showcase -->
  <div class="existing-review-display" id="existingReviewCard">
  <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem;">
  <div style="display: flex; align-items: center; gap: 0.5rem;">
- <span style="font-size: 1.35rem; color: #f59e0b; letter-spacing: 0.1em;">
- {% for i in "12345" %}
- {% if forloop.counter <= user_feedback.rating %}{% else %}<span style="color: #cbd5e1;"></span>{% endif %}
- {% endfor %}
- </span>
- <span style="font-weight: 800; color: #065f46; font-size: 1.05rem;">
- {{ user_feedback.rating }}.0 / 5.0
+ <span style="background: #ffffff; border: 1px solid #a7f3d0; border-radius: 9999px; padding: 0.25rem 0.85rem; font-weight: 800; color: #065f46; font-size: 1rem;">
+ Rating: {{ user_feedback.rating|floatformat:1 }} / 5.0
  </span>
  </div>
  <div style="font-size: 0.82rem; color: #047857;">
@@ -580,40 +569,36 @@
  </div>
  {% endif %}
 
- <!-- Feedback Submission Form -->
  <form method="POST" action="{% url 'submit_feedback' course.course_id %}" id="feedbackForm" style="{% if user_feedback %}display: none;{% endif %}">
  {% csrf_token %}
  <input type="hidden" name="next" value="{% url 'course_completion' course.course_id %}#feedback-section">
  <input type="hidden" name="action" value="submit_feedback">
  <input type="hidden" name="rating" id="ratingInput" value="{{ user_feedback.rating|default:'5' }}" required>
 
- <!-- 1. Star Rating Selector -->
  <div style="margin-bottom: 1.5rem;">
  <label style="display: block; font-weight: 700; color: #1e293b; margin-bottom: 0.5rem; font-size: 0.95rem;">
  How would you rate this course? <span style="color: #ef4444;">*</span>
  </label>
 
  <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
- <div class="interactive-stars-row" id="starContainer">
- <button type="button" class="star-btn" data-value="1" title="1 Star - Poor"></button>
- <button type="button" class="star-btn" data-value="2" title="2 Stars - Fair"></button>
- <button type="button" class="star-btn" data-value="3" title="3 Stars - Good"></button>
- <button type="button" class="star-btn" data-value="4" title="4 Stars - Very Good"></button>
- <button type="button" class="star-btn" data-value="5" title="5 Stars - Exceptional"></button>
+ <div class="interactive-stars-row" id="starContainer" role="radiogroup" aria-label="Course Rating 1 to 5">
+ <button type="button" class="star-btn" data-value="1" title="1 - Poor" aria-label="Rate 1 out of 5">1</button>
+ <button type="button" class="star-btn" data-value="2" title="2 - Fair" aria-label="Rate 2 out of 5">2</button>
+ <button type="button" class="star-btn" data-value="3" title="3 - Good" aria-label="Rate 3 out of 5">3</button>
+ <button type="button" class="star-btn" data-value="4" title="4 - Very Good" aria-label="Rate 4 out of 5">4</button>
+ <button type="button" class="star-btn" data-value="5" title="5 - Exceptional" aria-label="Rate 5 out of 5">5</button>
  </div>
  <span class="rating-feedback-label" id="ratingLabelDisplay">
- 5.0 5 Stars - Exceptional
+ 5.0 / 5.0 - Exceptional
  </span>
  </div>
  </div>
 
- <!-- 2. Testimonial / Feedback Comment -->
  <div style="margin-bottom: 1.25rem;">
  <label for="feedbackComment" style="display: block; font-weight: 700; color: #1e293b; margin-bottom: 0.5rem; font-size: 0.95rem;">
  Your Detailed Review / Testimonial (Optional)
  </label>
 
- <!-- Inspiration Chips -->
  <div style="margin-bottom: 0.65rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
  <span style="font-size: 0.78rem; color: #64748b; font-weight: 600;">Quick suggestions:</span>
  <button type="button" class="review-prompt-chip" onclick="appendPrompt('The lessons were easy to follow and very well structured.');">
@@ -639,7 +624,6 @@
  >{{ user_feedback.comment|default:"" }}</textarea>
  </div>
 
- <!-- 3. Form Action Buttons -->
  <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
  <div style="font-size: 0.8rem; color: #94a3b8; display: flex; align-items: center; gap: 0.35rem;">
   Reviews are authenticated and visible on the course catalog and instructor dashboard.
@@ -665,13 +649,13 @@
 </div>
 
 <script>
-// Interactive Star Rating Logic
+// Interactive Numeric Rating Logic
 const ratingLabels = {
- 1: " 1 Star - Poor / Needs Improvement",
- 2: "2.0 2 Stars - Fair / Met Some Goals",
- 3: "3.0 3 Stars - Good / Met Expectations",
- 4: "4.0 4 Stars - Very Good / Highly Recommended",
- 5: "5.0 5 Stars - Exceptional / Exceeded Expectations"
+ 1: "1.0 / 5.0 - Poor / Needs Improvement",
+ 2: "2.0 / 5.0 - Fair / Met Some Goals",
+ 3: "3.0 / 5.0 - Good / Met Expectations",
+ 4: "4.0 / 5.0 - Very Good / Highly Recommended",
+ 5: "5.0 / 5.0 - Exceptional / Exceeded Expectations"
 };
 
 const starBtns = document.querySelectorAll(".star-btn");
@@ -681,19 +665,19 @@ const ratingLabelDisplay = document.getElementById("ratingLabelDisplay");
 function updateStarDisplay(val) {
  starBtns.forEach(btn => {
  const btnVal = parseInt(btn.getAttribute("data-value"));
- if (btnVal <= val) {
- btn.classList.add("active");
- } else {
- btn.classList.remove("active");
- }
+ const isSelected = btnVal === val;
+ btn.classList.toggle("active", isSelected);
+ btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
  });
  if (ratingLabels[val]) {
  ratingLabelDisplay.textContent = ratingLabels[val];
+ } else if (ratingInput.value) {
+ ratingLabelDisplay.textContent = ratingInput.value + " / 5.0";
  }
 }
 
 // Initialize with current value
-const currentScore = parseInt(ratingInput.value) || 5;
+const currentScore = Math.round(parseFloat(ratingInput.value)) || 5;
 updateStarDisplay(currentScore);
 
 starBtns.forEach(btn => {
@@ -701,11 +685,7 @@ starBtns.forEach(btn => {
  const hoverVal = parseInt(this.getAttribute("data-value"));
  starBtns.forEach(b => {
  const bVal = parseInt(b.getAttribute("data-value"));
- if (bVal <= hoverVal) {
- b.classList.add("hovered");
- } else {
- b.classList.remove("hovered");
- }
+ b.classList.toggle("hovered", bVal === hoverVal);
  });
  if (ratingLabels[hoverVal]) {
  ratingLabelDisplay.textContent = ratingLabels[hoverVal];
@@ -714,7 +694,7 @@ starBtns.forEach(btn => {
 
  btn.addEventListener("mouseleave", function() {
  starBtns.forEach(b => b.classList.remove("hovered"));
- const activeVal = parseInt(ratingInput.value) || 5;
+ const activeVal = Math.round(parseFloat(ratingInput.value)) || 5;
  updateStarDisplay(activeVal);
  });
 

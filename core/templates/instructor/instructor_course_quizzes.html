@@ -136,14 +136,12 @@
 {% block content %}
 <div class="edu-quizzes-wrapper container py-4" style="max-width: 1040px;">
 
- <!-- Breadcrumb -->
  <ul class="edu-breadcrumb">
  <li><a href="{% url 'instructor_courses' %}">Instructor Courses</a></li>
  <li><a href="{% url 'course_detail' course.course_id %}">{{ course.title|truncatechars:26 }}</a></li>
  <li class="active">Quizzes</li>
  </ul>
 
- <!-- Header Banner -->
  <div class="quizzes-header-card d-flex justify-content-between align-items-center flex-wrap gap-3">
  <div>
  <div class="d-flex align-items-center gap-2 mb-1">
@@ -160,7 +158,7 @@
  </div>
 
  <div class="d-flex gap-2 flex-wrap">
- <a href="{% url 'course_content_manage' course.course_id %}" class="btn btn-outline-secondary rounded-pill px-3.5 py-2 fw-semibold">
+ <a href="{% url 'course_content_manage' course.course_id %}" class="btn btn-outline-secondary rounded-pill px-4 py-2 fw-semibold">
  Course Lessons
  </a>
  <a href="{% url 'instructor_quiz_create' course.course_id %}" class="btn btn-primary rounded-pill px-4 py-2 fw-bold shadow-sm">
@@ -169,7 +167,6 @@
  </div>
  </div>
 
- <!-- Stats Bar -->
  <div class="row g-3 mb-4">
  <div class="col-md-4">
  <div class="quiz-stat-card">
@@ -191,13 +188,12 @@
  </div>
  </div>
 
- <!-- Quizzes List -->
  {% if quizzes %}
  {% for qz in quizzes %}
  <div class="quiz-item-card">
  <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
  <div>
- <div class="d-flex align-items-center gap-2 mb-1.5 flex-wrap">
+ <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
  <h4 class="fw-bold mb-0" style="color: #0f172a; font-size: 1.25rem;">
  {{ qz.title }}
  </h4>
@@ -228,14 +224,13 @@
  <a href="{% url 'quiz_attempt' qz.quiz_id %}" target="_blank" class="btn btn-outline-success" title="Preview as Student">
  Preview
  </a>
- <a href="{% url 'instructor_quiz_edit' qz.quiz_id %}" class="btn btn-outline-primary btn-sm rounded-pill px-2.5 py-1 text-nowrap fw-medium shadow-sm" title="Edit Quiz Settings">Edit</a>
- <a href="{% url \'instructor_quiz_delete\' qz.quiz_id %}" class="btn btn-outline-danger btn-sm rounded-pill px-2.5 py-1 text-nowrap fw-medium shadow-sm" title="Delete Quiz" onclick="return confirm('Are you sure you want to delete quiz &quot;{{ qz.title }}&quot; and all its questions?');">Delete</a>
+ <a href="{% url 'instructor_quiz_edit' qz.quiz_id %}" class="btn btn-outline-primary btn-sm rounded-pill px-3 py-1 text-nowrap fw-medium shadow-sm" title="Edit Quiz Settings">Edit</a>
+ <a href="{% url 'instructor_quiz_delete' qz.quiz_id %}" class="btn btn-outline-danger btn-sm rounded-pill px-3 py-1 text-nowrap fw-medium shadow-sm" title="Delete Quiz" onclick="return confirm('Are you sure you want to delete quiz &quot;{{ qz.title }}&quot; and all its questions?');">Delete</a>
  </div>
  </div>
 
  <hr class="my-3" style="border-color: #f1f5f9;">
 
- <!-- Meta row -->
  <div class="d-flex align-items-center gap-4 text-muted small flex-wrap pt-1">
  <span class="meta-chip">
  <strong>{{ qz.question_count }}</strong> Question{{ qz.question_count|pluralize }}
@@ -258,7 +253,7 @@
 
  {% else %}
  <div class="text-center py-5 px-3 bg-white border rounded-4 shadow-sm my-4">
- 
+
  <h4 class="fw-bold" style="color: #0f172a;">No Quizzes Created Yet</h4>
  <p class="text-muted mx-auto mb-4" style="max-width: 500px;">
  You haven't added any quizzes to this course yet. Create an interactive assessment to help learners test their comprehension!

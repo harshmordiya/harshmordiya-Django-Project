@@ -303,7 +303,7 @@
 
  <div style="display: flex; justify-content: center; gap: 0.75rem; margin-bottom: 1.75rem; flex-wrap: wrap;">
  <a href="{% url 'instructor_list' %}" class="btn btn-outline btn-sm">
- ‍ Instructors Only &rarr;
+ Instructors Only &rarr;
  </a>
  <a href="{% url 'student_list' %}" class="btn btn-outline btn-sm">
  Students Only &rarr;
@@ -316,9 +316,6 @@
  <div class="summary-card-lbl">Faculty & Instructors</div>
  <div class="summary-card-val" style="color: var(--primary);">{{ total_instructors }}</div>
  </div>
- <div class="summary-icon-bubble" style="background: var(--primary-light); color: var(--primary);">
- ‍
- </div>
  </div>
 
  <div class="summary-card">
@@ -326,7 +323,7 @@
  <div class="summary-card-lbl">Registered Students</div>
  <div class="summary-card-val" style="color: var(--success);">{{ total_students }}</div>
  </div>
- 
+
  </div>
 
  <div class="summary-card">
@@ -334,7 +331,7 @@
  <div class="summary-card-lbl">Active Courses</div>
  <div class="summary-card-val" style="color: var(--slate-800);">{{ total_courses }}</div>
  </div>
- 
+
  </div>
  </div>
 
@@ -343,7 +340,7 @@
  All Members ({{ instructors|length|add:students|length }})
  </a>
  <a href="{% url 'directory' %}?tab=instructors{% if search_query %}&q={{ search_query|urlencode }}{% endif %}" class="tab-pill {% if active_tab == 'instructors' %}active{% endif %}">
- ‍ Instructors ({{ instructors|length }})
+ Instructors ({{ instructors|length }})
  </a>
  <a href="{% url 'directory' %}?tab=students{% if search_query %}&q={{ search_query|urlencode }}{% endif %}" class="tab-pill {% if active_tab == 'students' %}active{% endif %}">
  Students ({{ students|length }})
@@ -354,7 +351,7 @@
  <form method="get" class="search-form">
  <input type="hidden" name="tab" value="{{ active_tab }}">
  <div class="search-input-wrap">
- 
+
  <input
  type="text"
  name="q"
@@ -374,7 +371,6 @@
  <div class="directory-section-heading">
  <div class="directory-section-title-wrap">
  <h2 class="directory-section-title">
- <span class="directory-section-icon" style="background: var(--primary-light); color: var(--primary);">‍</span>
  Registered Instructors
  </h2>
  <span class="directory-count-badge" style="background: var(--primary-light); color: var(--primary-dark);">
@@ -413,12 +409,12 @@
 
  <div class="member-meta">
  <div class="member-meta-item">
- 
+
  <span title="{{ inst.email }}">{{ inst.email }}</span>
  </div>
  {% if inst.phone %}
  <div class="member-meta-item">
- 
+
  <span>{{ inst.phone }}</span>
  </div>
  {% endif %}
@@ -436,7 +432,7 @@
  </div>
 
  <div style="display: flex; gap: 0.5rem; margin-top: 0.75rem;">
- <a href="{% url 'course_list' %}?q={{ inst.first_name }}" class="btn btn-outline btn-sm" style="flex: 1; text-align: center;">
+ <a href="{% url 'course_list' %}?instructor={{ inst.instructor_id }}" class="btn btn-outline btn-sm" style="flex: 1; text-align: center;">
  Courses
  </a>
  <a href="{% url 'contact_instructor' inst.instructor_id %}" class="btn btn-primary btn-sm" style="flex: 1; text-align: center;">
@@ -449,7 +445,6 @@
  </div>
  {% else %}
  <div class="empty-state">
- <div class="empty-state-icon">‍</div>
  <h3 style="font-size: 1.25rem; color: var(--slate-900); margin-bottom: 0.5rem;">No Instructors Found</h3>
  <p style="color: var(--slate-500); max-width: 420px; margin: 0 auto; font-size: 0.92rem;">
  No instructors match your current search criteria.
@@ -464,7 +459,7 @@
  <div class="directory-section-heading">
  <div class="directory-section-title-wrap">
  <h2 class="directory-section-title">
- 
+
  Registered Students
  </h2>
  <span class="directory-count-badge" style="background: #ecfdf5; color: #065f46;">
@@ -498,18 +493,18 @@
 
  <div class="member-meta">
  <div class="member-meta-item">
- 
+
  <span title="{{ st.email }}">{{ st.email }}</span>
  </div>
  {% if st.phone %}
  <div class="member-meta-item">
- 
+
  <span>{{ st.phone }}</span>
  </div>
  {% endif %}
  {% if st.address %}
  <div class="member-meta-item">
- 
+
  <span>{{ st.address }}</span>
  </div>
  {% endif %}
@@ -533,7 +528,7 @@
  </div>
  {% else %}
  <div class="empty-state">
- 
+
  <h3 style="font-size: 1.25rem; color: var(--slate-900); margin-bottom: 0.5rem;">No Students Found</h3>
  <p style="color: var(--slate-500); max-width: 420px; margin: 0 auto; font-size: 0.92rem;">
  No students match your current search criteria.

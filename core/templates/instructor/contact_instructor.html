@@ -182,7 +182,7 @@
  </div>
 
  <div style="margin-top: 1.5rem;">
- <a href="{% url 'course_list' %}?q={{ instructor.first_name }}" class="btn btn-outline btn-sm" style="width: 100%;">
+ <a href="{% url 'course_list' %}?instructor={{ instructor.instructor_id }}" class="btn btn-outline btn-sm" style="width: 100%;">
  Browse {{ instructor.first_name }}'s Courses
  </a>
  </div>

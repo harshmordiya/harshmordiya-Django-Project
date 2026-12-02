@@ -428,12 +428,11 @@ document.addEventListener("DOMContentLoaded", function() {
 {% block admin_content %}
 <div class="mb-4">
 
- <!-- Top Operations Header Banner -->
  <div class="overview-hero-banner d-flex flex-wrap justify-content-between align-items-center gap-3">
  <div>
  <div class="d-flex align-items-center gap-2 mb-1">
  <h1 class="h3 fw-bold text-dark mb-0">EduLearn Operations Hub</h1>
- <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2.5 py-1 fw-semibold small">
+ <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-1 fw-semibold small">
  Live System
  </span>
  </div>
@@ -442,18 +441,16 @@ document.addEventListener("DOMContentLoaded", function() {
  </p>
  </div>
  <div class="d-flex align-items-center gap-2 flex-wrap">
- <a href="{% url 'course_create' %}" class="btn btn-primary btn-sm rounded-pill px-3 py-1.5 fw-semibold shadow-sm">
+ <a href="{% url 'course_create' %}" class="btn btn-primary btn-sm rounded-pill px-3 py-2 fw-semibold shadow-sm">
  Add Course
  </a>
- <a href="{% url 'admin_courses' %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3 py-1.5 fw-semibold">
+ <a href="{% url 'admin_courses' %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3 py-2 fw-semibold">
  View Catalog
  </a>
  </div>
  </div>
 
- <!-- PRIMARY METRIC STATS (HERO KPI GRID) - PROMINENT AT TOP -->
  <div class="admin-stats-grid mb-4">
- <!-- 1. Total Students -->
  <div class="kpi-card">
  <div>
  <div class="kpi-top">
@@ -468,7 +465,6 @@ document.addEventListener("DOMContentLoaded", function() {
  </div>
  </div>
 
- <!-- 2. Faculty / Instructors -->
  <div class="kpi-card">
  <div>
  <div class="kpi-top">
@@ -483,7 +479,6 @@ document.addEventListener("DOMContentLoaded", function() {
  </div>
  </div>
 
- <!-- 3. Active Courses -->
  <div class="kpi-card">
  <div>
  <div class="kpi-top">
@@ -498,7 +493,6 @@ document.addEventListener("DOMContentLoaded", function() {
  </div>
  </div>
 
- <!-- 4. Total Enrollments -->
  <div class="kpi-card">
  <div>
  <div class="kpi-top">
@@ -513,7 +507,6 @@ document.addEventListener("DOMContentLoaded", function() {
  </div>
  </div>
 
- <!-- 5. Realized Revenue -->
  <div class="kpi-card">
  <div>
  <div class="kpi-top">
@@ -529,7 +522,6 @@ document.addEventListener("DOMContentLoaded", function() {
  </div>
  </div>
 
- <!-- PRIMARY ANALYTICS CHARTS (ROW 1) -->
  <div class="row g-3 mb-4">
  <div class="col-lg-8">
  <div class="chart-card-wrap">
@@ -540,7 +532,7 @@ document.addEventListener("DOMContentLoaded", function() {
  </h5>
  <div class="text-muted small">Dual-axis trajectory over the past 6 billing cycles</div>
  </div>
- <span class="badge bg-primary-subtle text-primary rounded-pill px-2.5 py-1 fw-semibold small">
+ <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 fw-semibold small">
  Live Metrics
  </span>
  </div>
@@ -567,7 +559,6 @@ document.addEventListener("DOMContentLoaded", function() {
  </div>
  </div>
 
- <!-- SECONDARY ANALYTICS (ROW 2) -->
  <div class="row g-3 mb-4">
  <div class="col-lg-6">
  <div class="chart-card-wrap">
@@ -616,8 +607,7 @@ document.addEventListener("DOMContentLoaded", function() {
  </div>
  </div>
 
- <!-- QUICK MANAGEMENT SHORTCUTS -->
- <div class="admin-card p-3.5 mb-4">
+ <div class="admin-card p-4 mb-4">
  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 border-bottom pb-3 mb-3">
  <div class="fw-bold text-dark small text-uppercase tracking-wider d-flex align-items-center gap-2">
  Quick Management Portals
@@ -660,15 +650,13 @@ document.addEventListener("DOMContentLoaded", function() {
  </div>
  </div>
 
- <!-- RECENT ACTIVITY TABLES (2-COLUMN GRID) -->
  <div class="admin-two-col-grid mb-4">
- <!-- Recent Enrollments -->
  <div class="admin-card h-100">
- <div class="card-header bg-white py-3 px-3.5 border-bottom d-flex justify-content-between align-items-center">
+ <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
  <div class="fw-bold text-dark d-flex align-items-center gap-2">
  <span>Recent Student Enrollments</span>
  </div>
- <a href="{% url 'admin_enrollments' %}" class="btn btn-outline-primary btn-sm rounded-pill px-2.5 py-0.5" style="font-size: 0.78rem;">
+ <a href="{% url 'admin_enrollments' %}" class="btn btn-outline-primary btn-sm rounded-pill px-3 py-1" style="font-size: 0.78rem;">
  View All
  </a>
  </div>
@@ -696,11 +684,11 @@ document.addEventListener("DOMContentLoaded", function() {
  </td>
  <td class="text-nowrap">
  {% if enr.status == 'active' %}
- <span class="badge bg-success-subtle text-success rounded-pill px-2 py-0.5">Active</span>
+ <span class="badge bg-success-subtle text-success rounded-pill px-2 py-1">Active</span>
  {% elif enr.status == 'completed' %}
- <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-0.5">Completed</span>
+ <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-1">Completed</span>
  {% else %}
- <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2 py-0.5">{{ enr.status|title }}</span>
+ <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2 py-1">{{ enr.status|title }}</span>
  {% endif %}
  </td>
  <td class="text-end text-muted small text-nowrap">
@@ -717,13 +705,12 @@ document.addEventListener("DOMContentLoaded", function() {
  </div>
  </div>
 
- <!-- Recent Payments -->
  <div class="admin-card h-100">
- <div class="card-header bg-white py-3 px-3.5 border-bottom d-flex justify-content-between align-items-center">
+ <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
  <div class="fw-bold text-dark d-flex align-items-center gap-2">
  <span>Recent Transactions</span>
  </div>
- <a href="{% url 'admin_payments' %}" class="btn btn-outline-success btn-sm rounded-pill px-2.5 py-0.5" style="font-size: 0.78rem;">
+ <a href="{% url 'admin_payments' %}" class="btn btn-outline-success btn-sm rounded-pill px-3 py-1" style="font-size: 0.78rem;">
  View All
  </a>
  </div>
@@ -752,11 +739,11 @@ document.addEventListener("DOMContentLoaded", function() {
  </td>
  <td class="text-end text-nowrap">
  {% if pay.status == 'paid' or pay.status == 'verified' or pay.status == 'captured' or pay.status == 'success' %}
- <span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-0.5">Verified</span>
+ <span class="badge bg-success-subtle text-success rounded-pill px-3 py-1">Verified</span>
  {% elif pay.status == 'created' %}
- <span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-2.5 py-0.5">Created</span>
+ <span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-3 py-1">Created</span>
  {% else %}
- <span class="badge bg-danger-subtle text-danger rounded-pill px-2.5 py-0.5">{{ pay.status }}</span>
+ <span class="badge bg-danger-subtle text-danger rounded-pill px-3 py-1">{{ pay.status }}</span>
  {% endif %}
  </td>
  </tr>
@@ -771,13 +758,12 @@ document.addEventListener("DOMContentLoaded", function() {
  </div>
  </div>
 
- <!-- RECENT INQUIRIES & MESSAGES -->
  <div class="admin-card mb-4">
- <div class="card-header bg-white py-3 px-3.5 border-bottom d-flex justify-content-between align-items-center">
+ <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
  <div class="fw-bold text-dark d-flex align-items-center gap-2">
  <span>Recent Messages & Inquiries from Students</span>
  </div>
- <span class="badge bg-primary-subtle text-primary rounded-pill px-2.5 py-1 fw-semibold small">
+ <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 fw-semibold small">
  Student Inquiries
  </span>
  </div>
@@ -814,11 +800,11 @@ document.addEventListener("DOMContentLoaded", function() {
  </td>
  <td class="text-nowrap">
  {% if msg.is_replied %}
- <span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-1"> Replied</span>
+ <span class="badge bg-success-subtle text-success rounded-pill px-3 py-1"> Replied</span>
  {% elif not msg.is_read %}
- <span class="badge bg-danger-subtle text-danger rounded-pill px-2.5 py-1"> Unread</span>
+ <span class="badge bg-danger-subtle text-danger rounded-pill px-3 py-1"> Unread</span>
  {% else %}
- <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2.5 py-1">Read</span>
+ <span class="badge bg-secondary-subtle text-secondary rounded-pill px-3 py-1">Read</span>
  {% endif %}
  </td>
  <td class="text-end text-muted small text-nowrap">
@@ -835,13 +821,12 @@ document.addEventListener("DOMContentLoaded", function() {
  </div>
  </div>
 
- <!-- COURSE CATALOG SNAPSHOT -->
  <div class="admin-card">
- <div class="card-header bg-white py-3 px-3.5 border-bottom d-flex justify-content-between align-items-center">
+ <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
  <div class="fw-bold text-dark d-flex align-items-center gap-2">
  <span>Course Catalog Overview</span>
  </div>
- <a href="{% url 'admin_courses' %}" class="btn btn-outline-primary btn-sm rounded-pill px-3 py-0.5" style="font-size: 0.78rem;">
+ <a href="{% url 'admin_courses' %}" class="btn btn-outline-primary btn-sm rounded-pill px-3 py-1" style="font-size: 0.78rem;">
  Manage All Courses ({{ total_courses }})
  </a>
  </div>
@@ -873,29 +858,29 @@ document.addEventListener("DOMContentLoaded", function() {
  </td>
  <td class="fw-bold text-dark text-nowrap">₹{{ course.price }}</td>
  <td class="text-nowrap">
- <span class="badge bg-primary-subtle text-primary rounded-pill px-2.5 py-1 fw-bold">
+ <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 fw-bold">
  {{ course.enrolled_count }} enrolled
  </span>
  </td>
  <td class="text-nowrap">
  {% if course.is_active %}
- <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-0.5">Active</span>
+ <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-1">Active</span>
  {% else %}
- <span class="badge bg-secondary-subtle text-secondary border rounded-pill px-2 py-0.5">Draft</span>
+ <span class="badge bg-secondary-subtle text-secondary border rounded-pill px-2 py-1">Draft</span>
  {% endif %}
  </td>
  <td class="text-end text-nowrap">
-                                        <div class="d-inline-flex align-items-center gap-1.5 justify-content-end">
+                                        <div class="d-inline-flex align-items-center gap-2 justify-content-end">
                                             {% if course.is_active %}
-                                            <a href="{% url 'admin_course_toggle_status' course.course_id %}" class="btn btn-outline-warning text-dark btn-sm rounded-pill px-2.5 py-1 text-nowrap fw-semibold shadow-sm" title="Unpublish to Draft">
+                                            <a href="{% url 'admin_course_toggle_status' course.course_id %}" class="btn btn-outline-warning text-dark btn-sm rounded-pill px-3 py-1 text-nowrap fw-semibold shadow-sm" title="Unpublish to Draft">
                                                 Deactivate
                                             </a>
                                             {% else %}
-                                            <a href="{% url 'admin_course_toggle_status' course.course_id %}" class="btn btn-outline-success btn-sm rounded-pill px-2.5 py-1 text-nowrap fw-semibold shadow-sm" title="Publish Course Active">
+                                            <a href="{% url 'admin_course_toggle_status' course.course_id %}" class="btn btn-outline-success btn-sm rounded-pill px-3 py-1 text-nowrap fw-semibold shadow-sm" title="Publish Course Active">
                                                 Activate
                                             </a>
                                             {% endif %}
-                                            <a href="{% url 'course_content_manage' course.course_id %}" class="btn btn-outline-secondary btn-sm rounded-pill px-2.5 py-1 text-nowrap fw-medium shadow-sm" title="Curriculum Lessons">
+                                            <a href="{% url 'course_content_manage' course.course_id %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3 py-1 text-nowrap fw-medium shadow-sm" title="Curriculum Lessons">
                                                 Lessons
                                             </a>
                                         </div>

@@ -11,7 +11,6 @@
 {% block content %}
 <div class="container" style="max-width: 900px; padding: 2rem 1rem;">
 
- <!-- Breadcrumbs -->
  <div style="margin-bottom: 1.5rem; font-size: 0.88rem; color: var(--slate-500); display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
  <a href="{% url 'home' %}" style="color: var(--primary); text-decoration: none;">Home</a>
  <span>/</span>
@@ -22,7 +21,6 @@
  <span style="color: var(--slate-800); font-weight: 600;">{{ quiz.title }}</span>
  </div>
 
- <!-- Quiz Header Banner -->
  <div class="card" style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-xl); padding: 2rem; box-shadow: var(--shadow-sm); margin-bottom: 2rem;">
  <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; flex-wrap: wrap;">
  <div>
@@ -37,7 +35,6 @@
  </p>
  </div>
 
- <!-- Quiz Timer Pill (if time limit > 0) -->
  {% if quiz.time_limit_minutes > 0 %}
  <div id="quizTimerBox" style="background: linear-gradient(135deg, #0f172a, #1e293b); color: white; border-radius: var(--radius-lg); padding: 0.85rem 1.35rem; display: flex; align-items: center; gap: 0.75rem; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25); flex-shrink: 0;">
  <div>
@@ -48,7 +45,6 @@
  {% endif %}
  </div>
 
- <!-- Meta Indicators Row -->
  <div style="display: flex; gap: 1.25rem; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--slate-100); flex-wrap: wrap; font-size: 0.88rem; color: var(--slate-600);">
  <div style="display: flex; align-items: center; gap: 0.4rem;">
  <span><strong>{{ questions|length }}</strong> Questions</span>
@@ -69,7 +65,6 @@
  </div>
  </div>
 
- <!-- Questions Form -->
  <form method="post" id="quizAttemptForm" novalidate>
  {% csrf_token %}
  <input type="hidden" name="time_spent_seconds" id="timeSpentSeconds" value="0">
@@ -89,7 +84,6 @@
  {{ q.question_text }}
  </h3>
 
- <!-- Options -->
  <div class="options-container" style="display: flex; flex-direction: column; gap: 0.75rem;">
  {% if q.question_type == 'multiple_choice' %}
  {% if q.option_a %}
@@ -123,12 +117,12 @@
  {% elif q.question_type == 'true_false' %}
  <label class="option-label" style="display: flex; align-items: center; gap: 0.85rem; padding: 0.85rem 1.15rem; border: 1.5px solid #e2e8f0; border-radius: var(--radius-md); cursor: pointer; transition: all 0.2s;">
  <input type="radio" name="question_{{ q.question_id }}" value="True" style="width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer;">
- 
+
  <span style="color: var(--slate-800); font-size: 0.95rem; font-weight: 600;">True</span>
  </label>
  <label class="option-label" style="display: flex; align-items: center; gap: 0.85rem; padding: 0.85rem 1.15rem; border: 1.5px solid #e2e8f0; border-radius: var(--radius-md); cursor: pointer; transition: all 0.2s;">
  <input type="radio" name="question_{{ q.question_id }}" value="False" style="width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer;">
- 
+
  <span style="color: var(--slate-800); font-size: 0.95rem; font-weight: 600;">False</span>
  </label>
  {% endif %}
@@ -141,7 +135,6 @@
  </div>
  {% endfor %}
 
- <!-- Submit & Actions Footer -->
  {% if questions %}
  <div class="card" style="background: white; border: 1px solid var(--slate-200); border-radius: var(--radius-xl); padding: 1.5rem 2rem; box-shadow: var(--shadow-md); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; position: sticky; bottom: 1.5rem; z-index: 100;">
  <div>
@@ -154,7 +147,7 @@
  Cancel
  </a>
  <button type="submit" id="submitQuizBtn" class="btn btn-primary" style="padding: 0.75rem 2rem; font-size: 1rem; font-weight: 700; background: linear-gradient(135deg, #4f46e5, #7c3aed); border: none; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);">
- 
+
  <span>Submit Quiz</span>
  </button>
  </div>

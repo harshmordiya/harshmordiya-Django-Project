@@ -286,7 +286,6 @@
 {% block content %}
 <div class="edu-quiz-wrapper container py-4" style="max-width: 1040px;">
 
- <!-- Proper Styled Breadcrumb -->
  <ul class="edu-breadcrumb">
  <li><a href="{% url 'instructor_courses' %}">Instructor Courses</a></li>
  <li><a href="{% url 'course_detail' course.course_id %}">{{ course.title|truncatechars:26 }}</a></li>
@@ -294,7 +293,6 @@
  <li class="active">{{ quiz.title|truncatechars:28 }}</li>
  </ul>
 
- <!-- Quiz Hero Card with Clear White Text & Proper Contrast -->
  <div class="quiz-hero-card">
  <div style="position: relative; z-index: 2;">
  <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-3">
@@ -327,7 +325,6 @@
  </div>
  </div>
 
- <!-- 4-Stat Metric Tiles -->
  <div class="stat-grid-4">
  <div class="stat-tile">
  <div class="stat-tile-val">{{ total_questions }}</div>
@@ -349,26 +346,24 @@
  </div>
  </div>
 
- <!-- Toolbar -->
  <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
  <div class="d-flex align-items-center gap-2">
  <h4 class="fw-bold mb-0 text-slate-800" style="color: #0f172a; font-size: 1.35rem;">
  Questions
  </h4>
- <span class="badge bg-primary rounded-pill px-2.5 py-1">{{ total_questions }}</span>
+ <span class="badge bg-primary rounded-pill px-3 py-1">{{ total_questions }}</span>
  </div>
 
  <div class="d-flex gap-2">
- <a href="{% url 'instructor_course_quizzes' course.course_id %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3 py-1.5 fw-semibold">
+ <a href="{% url 'instructor_course_quizzes' course.course_id %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3 py-2 fw-semibold">
  Back to Quizzes
  </a>
- <a href="{% url 'instructor_question_create' quiz.quiz_id %}" class="btn btn-primary btn-sm rounded-pill px-3.5 py-1.5 fw-bold shadow-sm">
+ <a href="{% url 'instructor_question_create' quiz.quiz_id %}" class="btn btn-primary btn-sm rounded-pill px-4 py-2 fw-bold shadow-sm">
  Add Question
  </a>
  </div>
  </div>
 
- <!-- Questions List -->
  {% if questions %}
  {% for q in questions %}
  <div class="question-card" id="q-{{ q.question_id }}">
@@ -395,16 +390,14 @@
  <a href="{% url 'instructor_question_edit' q.question_id %}" class="btn btn-outline-primary" title="Edit Question">
  Edit
  </a>
- <a href="{% url \'instructor_question_delete\' q.question_id %}" class="btn btn-outline-danger btn-sm rounded-pill px-2.5 py-1 text-nowrap fw-medium shadow-sm" title="Delete Question" onclick="return confirm('Are you sure you want to delete Question #{{ q.order }}?');">Delete</a>
+ <a href="{% url 'instructor_question_delete' q.question_id %}" class="btn btn-outline-danger btn-sm rounded-pill px-3 py-1 text-nowrap fw-medium shadow-sm" title="Delete Question" onclick="return confirm('Are you sure you want to delete Question #{{ q.order }}?');">Delete</a>
  </div>
  </div>
 
- <!-- Question Prompt -->
  <h5 class="fw-bold mb-3" style="color: #0f172a; font-size: 1.12rem; line-height: 1.55;">
  {{ q.question_text }}
  </h5>
 
- <!-- Choices -->
  <div class="mb-2">
  {% if q.question_type == 'multiple_choice' %}
  {% if q.option_a %}
@@ -457,7 +450,7 @@
 
  {% elif q.question_type == 'true_false' %}
  <div class="choice-row {% if q.correct_answer == 'True' %}is-correct{% endif %}">
- 
+
  <span class="flex-grow-1">True</span>
  {% if q.correct_answer == 'True' %}
  <span class="correct-pill">
@@ -466,7 +459,7 @@
  {% endif %}
  </div>
  <div class="choice-row {% if q.correct_answer == 'False' %}is-correct{% endif %}">
- 
+
  <span class="flex-grow-1">False</span>
  {% if q.correct_answer == 'False' %}
  <span class="correct-pill">
@@ -476,13 +469,12 @@
  </div>
  {% else %}
  <div class="choice-row is-correct">
- 
+
  <span class="flex-grow-1">Answer Key: <strong>{{ q.correct_answer }}</strong></span>
  </div>
  {% endif %}
  </div>
 
- <!-- Explanation -->
  {% if q.explanation %}
  <div class="explanation-card">
  <strong style="color: #14532d;"> Solution / Explanation:</strong>
@@ -492,7 +484,6 @@
  </div>
  {% endfor %}
 
- <!-- Bottom Action -->
  <div class="text-center py-4">
  <a href="{% url 'instructor_question_create' quiz.quiz_id %}" class="btn btn-primary btn-lg rounded-pill px-5 fw-bold shadow">
  Add Another Question
@@ -501,7 +492,7 @@
 
  {% else %}
  <div class="text-center py-5 px-3 bg-white border rounded-4 shadow-sm my-4">
- 
+
  <h4 class="fw-bold" style="color: #0f172a;">No Questions Added Yet</h4>
  <p class="text-muted mx-auto mb-4" style="max-width: 500px;">
  Your quiz has been initialized, but it doesn't contain any questions. Add multiple-choice or true/false questions so students can test their knowledge!

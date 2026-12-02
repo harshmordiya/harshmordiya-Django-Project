@@ -570,6 +570,84 @@ class StudentAndInstructorListDirectoryViewsTests(TestCase):
         self.assertEqual(resp_stud.status_code, 200)
         self.assertContains(resp_stud, "Isaac Newton")
 
+    def test_instructor_directory_courses_button_links_by_id_and_filters_accurately(self):
+        """Clicking Courses from instructor directory filters by instructor ID and excludes others/drafts."""
+        extra_course = Course.objects.create(
+            title="Quantum Mechanics",
+            category="data_science",
+            price=Decimal("1299.00"),
+            description="Wave functions and quantum operators.",
+            duration="8 weeks",
+            instructor=self.instructor2,
+            is_active=True,
+        )
+        draft_course = Course.objects.create(
+            title="Unpublished Draft Course",
+            category="programming",
+            price=Decimal("499.00"),
+            description="Draft not yet published.",
+            duration="2 weeks",
+            instructor=self.instructor2,
+            is_active=False,
+        )
+        other_course = Course.objects.create(
+            title="Radioactivity Basics",
+            category="business",
+            price=Decimal("599.00"),
+            description="Foundational chemistry course.",
+            duration="4 weeks",
+            instructor=self.instructor1,
+            is_active=True,
+        )
+
+        # 1. Verify instructor_list and directory render ?instructor=<id> links
+        inst_res = self.client.get(reverse("instructor_list"))
+        self.assertEqual(inst_res.status_code, 200)
+        self.assertContains(inst_res, f'?instructor={self.instructor2.instructor_id}')
+        self.assertContains(inst_res, f'?instructor={self.instructor1.instructor_id}')
+
+        dir_res = self.client.get(reverse("directory"))
+        self.assertContains(dir_res, f'?instructor={self.instructor2.instructor_id}')
+
+        # 2. Filter by instructor2 ID: shows active courses for instructor2 only
+        resp = self.client.get(reverse("course_list") + f"?instructor={self.instructor2.instructor_id}")
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, "Courses by Albert Einstein")
+        self.assertContains(resp, "General Relativity")
+        self.assertContains(resp, "Quantum Mechanics")
+        self.assertContains(resp, "1299.00")
+        self.assertNotContains(resp, "Unpublished Draft Course")
+        self.assertNotContains(resp, "Radioactivity Basics")
+
+        # 3. Search by instructor name (?q=Einstein) also returns Albert Einstein's active courses
+        search_resp = self.client.get(reverse("course_list") + "?q=Einstein")
+        self.assertEqual(search_resp.status_code, 200)
+        self.assertContains(search_resp, "General Relativity")
+        self.assertNotContains(search_resp, "Radioactivity Basics")
+
+    def test_course_list_empty_state_for_instructor_without_published_courses(self):
+        """Instructor with no published courses displays proper message on course_list."""
+        Course.objects.create(
+            title="Marie Draft Only",
+            category="design",
+            price=Decimal("399.00"),
+            description="Only a draft.",
+            duration="3 weeks",
+            instructor=self.instructor1,
+            is_active=False,
+        )
+        resp = self.client.get(reverse("course_list") + f"?instructor={self.instructor1.instructor_id}")
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, "No published courses available for this instructor (Marie Curie).")
+        self.assertNotContains(resp, "Marie Draft Only")
+        self.assertNotContains(resp, "General Relativity")
+
+        # Non-existent or malformed instructor ID safely yields empty state
+        bad_resp = self.client.get(reverse("course_list") + "?instructor=999999")
+        self.assertEqual(bad_resp.status_code, 200)
+        self.assertContains(bad_resp, "No published courses available for this instructor.")
+        self.assertNotContains(bad_resp, "General Relativity")
+
 
 class ManageAllCoursesTests(TestCase):
     def setUp(self):
@@ -3591,6 +3669,37 @@ class CourseCompletionViewTests(TestCase):
         self.assertEqual(fb.rating, 5)
         self.assertEqual(fb.comment, "Updated review")
 
+    def test_numeric_rating_controls_and_displays_and_back_to_home_links(self):
+        """Completion rating selector displays clean 1-5 numbers, 1.0 rating renders across pages, and info pages show Back to Home."""
+        Enrollment.objects.create(student=self.student, course=self.course, status="completed")
+        Feedback.objects.create(student=self.student, course=self.course, rating=1, comment="Needs more examples.")
+
+        self.client.login(username="harsh_student", password="harshpassword123")
+        comp_res = self.client.get(reverse("course_completion", args=[self.course.course_id]))
+        self.assertEqual(comp_res.status_code, 200)
+        for val in range(1, 6):
+            self.assertContains(comp_res, f'data-value="{val}"')
+            self.assertContains(comp_res, f">{val}</button>")
+        self.assertContains(comp_res, "Rating: 1.0 / 5.0")
+        self.assertNotContains(comp_res, "Star - Poor")
+
+        detail_res = self.client.get(reverse("course_detail", args=[self.course.course_id]))
+        self.assertContains(detail_res, "Rating: 1.0 / 5.0")
+        self.assertContains(detail_res, "out of 5.0")
+
+        profile_res = self.client.get(reverse("student_profile"))
+        self.assertContains(profile_res, "Rating: 1.0 / 5.0")
+
+        self.client.login(username="site_admin", password="adminpassword123")
+        admin_fb_res = self.client.get(reverse("admin_feedbacks"))
+        self.assertContains(admin_fb_res, "1.0 / 5.0")
+        self.assertContains(admin_fb_res, "Rating: 1.0 / 5.0")
+
+        for route_name in ("help_center", "privacy_policy", "terms_of_service"):
+            info_res = self.client.get(reverse(route_name))
+            self.assertEqual(info_res.status_code, 200)
+            self.assertContains(info_res, "Back to Home")
+
 
 class HomeViewTests(TestCase):
     def setUp(self):
@@ -3737,3 +3846,14 @@ class HomeViewTests(TestCase):
         self.assertEqual(about_res.context["total_instructors"], 1)
         self.assertEqual(about_res.context["total_enrolled_students"], 2)
         self.assertEqual(about_res.context["total_categories"], len(Course.CATEGORY_CHOICES))
+
+    def test_structural_css_mobile_nav_static_logo_and_login_next(self):
+        home_res = self.client.get(reverse("home"))
+        self.assertContains(home_res, 'id="mobileNavToggle"')
+        self.assertContains(home_res, 'id="mainNavMenu"')
+        self.assertContains(home_res, "core/images/edulogo.png")
+        self.assertNotContains(home_res, "core/imges/")
+
+        detail_url = reverse("course_detail", args=[self.c_most_enrolled.course_id])
+        detail_res = self.client.get(detail_url)
+        self.assertContains(detail_res, f'{reverse("login")}?next={detail_url}')

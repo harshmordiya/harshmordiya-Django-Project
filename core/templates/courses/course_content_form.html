@@ -146,7 +146,7 @@
 
  <div class="form-section-card">
  <div class="form-section-header">
- 
+
  <div>
  <h5 class="mb-0 fw-bold text-dark">1. Lesson Overview & Details</h5>
  <small class="text-muted">Set lesson title, content classification, sequence order, and visibility</small>
@@ -218,7 +218,7 @@
 
  <div class="form-section-card">
  <div class="form-section-header">
- 
+
  <div>
  <h5 class="mb-0 fw-bold text-dark">2. Video Lecture URL</h5>
  <small class="text-muted">Embed video lectures hosted on YouTube, Vimeo, Google Drive, or direct MP4 streams</small>
@@ -230,7 +230,7 @@
  Video Stream or Embed URL <span class="text-muted fw-normal">(Optional)</span>
  </label>
  <div class="input-group">
- 
+
  {{ form.video_url }}
  </div>
  {% if form.video_url.errors %}
@@ -240,14 +240,13 @@
  Supported platforms: <code>https://www.youtube.com/watch?v=...</code>, <code>https://youtu.be/...</code>, <code>https://vimeo.com/...</code>, or direct MP4 URLs.
  </div>
 
- 
  </div>
  </div>
  </div>
 
  <div class="form-section-card">
  <div class="form-section-header">
- 
+
  <div>
  <h5 class="mb-0 fw-bold text-dark">3. Downloadable Notes & Study Materials</h5>
  <small class="text-muted">Upload direct files (PDF, DOCX, TXT, PPTX) up to 50 MB, or link cloud storage</small>
@@ -344,13 +343,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
  if (val.includes('youtube.com') || val.includes('youtu.be')) {
  statusBox.style.display = 'block';
- statusBox.innerHTML = '<span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-2.5 py-1">YouTube Lecture Link Detected</span>';
+ statusBox.innerHTML = '<span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-3 py-1">YouTube Lecture Link Detected</span>';
  } else if (val.includes('vimeo.com')) {
  statusBox.style.display = 'block';
- statusBox.innerHTML = '<span class="badge bg-info-subtle text-info-emphasis border border-info-subtle rounded-pill px-2.5 py-1">Vimeo Video Link Detected</span>';
+ statusBox.innerHTML = '<span class="badge bg-info-subtle text-info-emphasis border border-info-subtle rounded-pill px-3 py-1">Vimeo Video Link Detected</span>';
  } else if (val.endsWith('.mp4') || val.endsWith('.webm')) {
  statusBox.style.display = 'block';
- statusBox.innerHTML = '<span class="badge bg-success-subtle text-success-emphasis border border-success-subtle rounded-pill px-2.5 py-1">Direct Video Stream Detected</span>';
+ statusBox.innerHTML = '<span class="badge bg-success-subtle text-success-emphasis border border-success-subtle rounded-pill px-3 py-1">Direct Video Stream Detected</span>';
  } else {
  statusBox.style.display = 'none';
  }

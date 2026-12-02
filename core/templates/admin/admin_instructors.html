@@ -25,12 +25,12 @@
  <div class="admin-toolbar-box">
  <form method="get" class="d-flex align-items-center justify-content-between flex-wrap gap-3">
  <div class="input-group" style="flex: 1 1 300px; max-width: 440px;">
- 
+
  <input type="text" name="q" value="{{ search_query }}" class="form-control border-start-0 ps-1" placeholder="Search by name, email, or specialization..." aria-label="Search instructors">
  </div>
 
  <div class="d-flex align-items-center gap-2 flex-wrap">
- <div class="d-flex align-items-center gap-1.5">
+ <div class="d-flex align-items-center gap-2">
  <label class="text-muted small fw-semibold text-nowrap d-none d-sm-inline">
  Status:
  </label>
@@ -41,7 +41,7 @@
  </select>
  </div>
 
- <div class="d-flex align-items-center gap-1.5 ms-sm-2 ms-md-3">
+ <div class="d-flex align-items-center gap-2 ms-sm-2 ms-md-3">
  <label class="text-muted small fw-semibold text-nowrap d-none d-sm-inline">
  Sort:
  </label>
@@ -113,7 +113,7 @@
  </td>
 
  <td>
- <div class="d-flex align-items-center gap-2.5">
+ <div class="d-flex align-items-center gap-3">
  <div class="rounded-circle d-inline-flex align-items-center justify-content-center overflow-hidden text-white fw-bold shadow-sm" style="width: 38px; height: 38px; background: linear-gradient(135deg, #0284c7, #4f46e5); font-size: 0.85rem; flex-shrink: 0;">
  {% if instructor.profile_picture %}
  <img src="{{ instructor.profile_picture.url }}" alt="{{ instructor.first_name }}" style="width: 100%; height: 100%; object-fit: cover;">
@@ -122,19 +122,19 @@
  {% endif %}
  </div>
  <div class="min-w-0">
- <div class="d-flex align-items-center gap-2 mb-0.5 flex-wrap">
+ <div class="d-flex align-items-center gap-2 mb-1 flex-wrap">
  <span class="fw-bold text-dark fs-6 text-truncate">{{ instructor.first_name }} {{ instructor.last_name }}</span>
  {% if instructor.is_active %}
- <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-0.5 fw-semibold" style="font-size: 0.68rem;">
+ <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-1 fw-semibold" style="font-size: 0.68rem;">
  Active
  </span>
  {% else %}
- <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-2 py-0.5 fw-semibold" style="font-size: 0.68rem;">
+ <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-2 py-1 fw-semibold" style="font-size: 0.68rem;">
  Deactivated
  </span>
  {% endif %}
  </div>
- <span class="badge bg-light text-muted border rounded-pill px-2 py-0.5" style="font-size: 0.72rem;">
+ <span class="badge bg-light text-muted border rounded-pill px-2 py-1" style="font-size: 0.72rem;">
  Faculty
  </span>
  </div>
@@ -142,53 +142,53 @@
  </td>
 
  <td>
- <div class="d-flex align-items-center gap-1.5 text-dark fw-medium" style="font-size: 0.88rem;">
+ <div class="d-flex align-items-center gap-2 text-dark fw-medium" style="font-size: 0.88rem;">
  <span>{{ instructor.email }}</span>
  </div>
  {% if instructor.phone %}
- <div class="text-muted small mt-0.5" style="font-size: 0.78rem;">
+ <div class="text-muted small mt-1" style="font-size: 0.78rem;">
  {{ instructor.phone }}
  </div>
  {% endif %}
  </td>
 
  <td>
- <span class="badge bg-light text-dark border rounded-pill px-2.5 py-1">
+ <span class="badge bg-light text-dark border rounded-pill px-3 py-1">
  {{ instructor.specialization|default:"General Instruction" }}
  </span>
  </td>
 
  <td>
- <a href="{% url 'admin_courses' %}?q={{ instructor.first_name }}" class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill text-decoration-none px-2.5 py-1.5 fw-bold" title="View courses taught by this instructor">
+ <a href="{% url 'admin_courses' %}?q={{ instructor.first_name }}" class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill text-decoration-none px-3 py-2 fw-bold" title="View courses taught by this instructor">
  {{ instructor.courses_count }} {{ instructor.courses_count|pluralize:"Course,Courses" }}
  </a>
  </td>
 
  <td>
- <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2.5 py-1 fw-semibold">
+ <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-1 fw-semibold">
  {{ instructor.students_count }} {{ instructor.students_count|pluralize:"Learner,Learners" }}
  </span>
  </td>
 
  <td class="text-end text-nowrap">
  <div class="d-inline-flex align-items-center gap-2">
- <a href="{% url 'admin_courses' %}?q={{ instructor.first_name }}" 
- class="btn btn-outline-primary btn-sm rounded-pill px-2.5 py-1 text-nowrap fw-medium" 
+ <a href="{% url 'admin_courses' %}?q={{ instructor.first_name }}"
+ class="btn btn-outline-primary btn-sm rounded-pill px-3 py-1 text-nowrap fw-medium"
  title="View Assigned Courses">
  Courses
  </a>
 
  {% if instructor.linked_user %}
  {% if instructor.is_active %}
- <a href="{% url 'admin_user_toggle_status' instructor.linked_user.id %}" 
- class="btn btn-outline-success btn-sm rounded-pill px-2.5 py-1 text-nowrap fw-semibold shadow-sm" 
+ <a href="{% url 'admin_user_toggle_status' instructor.linked_user.id %}"
+ class="btn btn-outline-success btn-sm rounded-pill px-3 py-1 text-nowrap fw-semibold shadow-sm"
  title="Currently Active - Click to Deactivate"
  onclick="return confirm('Are you sure you want to deactivate instructor {{ instructor.first_name }} {{ instructor.last_name }}? They will not be able to log in until reactivated.');">
  Activate
  </a>
  {% else %}
- <a href="{% url 'admin_user_toggle_status' instructor.linked_user.id %}" 
- class="btn btn-outline-danger btn-sm rounded-pill px-2.5 py-1 text-nowrap fw-semibold shadow-sm" 
+ <a href="{% url 'admin_user_toggle_status' instructor.linked_user.id %}"
+ class="btn btn-outline-danger btn-sm rounded-pill px-3 py-1 text-nowrap fw-semibold shadow-sm"
  title="Currently Deactivated - Click to Activate"
  onclick="return confirm('Reactivate instructor {{ instructor.first_name }} {{ instructor.last_name }}?');">
  Deactivate
@@ -196,9 +196,9 @@
  {% endif %}
  {% endif %}
 
- <a href="{% url 'admin_instructor_delete' instructor.instructor_id %}" 
- class="btn btn-outline-danger btn-sm rounded-pill px-2.5 py-1 text-nowrap fw-medium shadow-sm" 
- title="Permanently Delete Instructor" 
+ <a href="{% url 'admin_instructor_delete' instructor.instructor_id %}"
+ class="btn btn-outline-danger btn-sm rounded-pill px-3 py-1 text-nowrap fw-medium shadow-sm"
+ title="Permanently Delete Instructor"
  onclick="return confirm('Are you sure you want to permanently delete instructor {{ instructor.first_name }} {{ instructor.last_name }} ({{ instructor.email }})? Their courses will be preserved.');">
  Delete
  </a>
@@ -208,7 +208,6 @@
  {% empty %}
  <tr>
  <td colspan="7" class="text-center py-5 text-muted">
- <div class="fs-1 mb-2">‍</div>
  <h5 class="fw-bold text-dark">No instructors found</h5>
  <p class="small mb-3">No instructor profiles match your current search query.</p>
  {% if search_query %}

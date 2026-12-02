@@ -264,12 +264,12 @@
  <div class="upload-controls">
  <div style="display: flex; gap: 0.65rem; align-items: center; flex-wrap: wrap;">
  <label for="id_profile_picture" class="upload-btn-label">
- 
+
  <span id="upload-btn-text">{% if instructor.profile_picture %}Change Photo{% else %}Upload Photo{% endif %}</span>
  </label>
 
  <button type="button" class="btn-remove-pic" id="btn-remove-photo" style="display: {% if instructor.profile_picture %}inline-flex{% else %}none{% endif %};">
- 
+
  <span>Remove Photo</span>
  </button>
 
@@ -283,7 +283,7 @@
 
  {% if form.profile_picture.errors %}
  <div class="form-error">
- 
+
  <span>{{ form.profile_picture.errors.0 }}</span>
  </div>
  {% endif %}
@@ -299,7 +299,7 @@
  {{ form.first_name }}
  {% if form.first_name.errors %}
  <div class="form-error">
- 
+
  <span>{{ form.first_name.errors.0 }}</span>
  </div>
  {% endif %}
@@ -312,7 +312,7 @@
  {{ form.last_name }}
  {% if form.last_name.errors %}
  <div class="form-error">
- 
+
  <span>{{ form.last_name.errors.0 }}</span>
  </div>
  {% endif %}
@@ -330,7 +330,7 @@
  </div>
  {% if form.email.errors %}
  <div class="form-error">
- 
+
  <span>{{ form.email.errors.0 }}</span>
  </div>
  {% endif %}
@@ -346,7 +346,7 @@
  </div>
  {% if form.specialization.errors %}
  <div class="form-error">
- 
+
  <span>{{ form.specialization.errors.0 }}</span>
  </div>
  {% endif %}
@@ -363,7 +363,7 @@
  </div>
  {% if form.phone.errors %}
  <div class="form-error">
- 
+
  <span>{{ form.phone.errors.0 }}</span>
  </div>
  {% endif %}
@@ -379,7 +379,7 @@
  </div>
  {% if form.bio.errors %}
  <div class="form-error">
- 
+
  <span>{{ form.bio.errors.0 }}</span>
  </div>
  {% endif %}

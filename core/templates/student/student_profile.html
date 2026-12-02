@@ -325,7 +325,7 @@
  </div>
  <div style="font-size: 0.82rem; color: var(--slate-500); display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
  {% if enr.course.instructor %}
- <span>‍ {{ enr.course.instructor.full_name }}</span>
+ <span>Instructor: {{ enr.course.instructor.full_name }}</span>
  {% endif %}
  <span> Enrolled {{ enr.enrollment_date|date:"d M, Y" }}</span>
  </div>
@@ -359,7 +359,7 @@
  {% endfor %}
  {% else %}
  <div style="text-align: center; padding: 2.5rem 1rem; color: var(--slate-400);">
- 
+
  <h4 style="color: var(--slate-700); margin-bottom: 0.25rem;">No courses enrolled yet</h4>
  <p style="font-size: 0.88rem; margin-bottom: 1rem;">Browse the course catalog and discover new subjects to master.</p>
  <a href="{% url 'course_list' %}" class="btn btn-primary btn-sm">Explore Courses</a>
@@ -367,7 +367,6 @@
  {% endif %}
  </div>
 
- <!-- Quiz Attempt History Card -->
  <div class="profile-card">
  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--slate-100); flex-wrap: wrap; gap: 0.5rem;">
  <div>
@@ -454,7 +453,7 @@
  </div>
  {% else %}
  <div style="text-align: center; padding: 2.2rem 1rem; color: var(--slate-400);">
- 
+
  <h4 style="color: var(--slate-700); margin-bottom: 0.25rem; font-size: 1.05rem;">No quiz attempts recorded yet</h4>
  <p style="font-size: 0.85rem; margin-bottom: 1rem; color: var(--slate-500);">
  Take quizzes in your enrolled courses to assess your learning and track your performance here.
@@ -464,7 +463,6 @@
  {% endif %}
  </div>
 
- <!-- Course Reviews & Feedback Given -->
  <div class="profile-card">
  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--slate-100);">
  <div>
@@ -497,14 +495,7 @@
  </div>
  </div>
  <div style="background: #ffffff; padding: 0.3rem 0.75rem; border-radius: 9999px; border: 1px solid #e2e8f0; display: flex; align-items: center; gap: 0.35rem;">
- <span style="color: #f59e0b; font-size: 0.9rem;">
- {% if fb.rating == 5 %}5.0
- {% elif fb.rating == 4 %}4.0
- {% elif fb.rating == 3 %}3.0
- {% elif fb.rating == 2 %}2.0
- {% else %}{% endif %}
- </span>
- <span style="font-weight: 700; font-size: 0.85rem; color: var(--slate-800);">{{ fb.rating }}.0</span>
+ <span style="font-weight: 700; font-size: 0.85rem; color: var(--slate-800);">Rating: {{ fb.rating|floatformat:1 }} / 5.0</span>
  </div>
  </div>
  {% if fb.comment %}

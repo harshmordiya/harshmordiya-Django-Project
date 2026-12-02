@@ -304,7 +304,7 @@
  <span class="badge bg-white text-primary rounded-pill px-3 py-1 fw-bold text-uppercase" style="font-size: 0.75rem; letter-spacing: 0.05em;">
  {{ course.get_category_display }}
  </span>
- <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle rounded-pill px-2.5 py-1 fw-semibold" style="font-size: 0.75rem;">
+ <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle rounded-pill px-3 py-1 fw-semibold" style="font-size: 0.75rem;">
  {{ course.price }}
  </span>
  {% if course.duration %}
@@ -321,7 +321,7 @@
  </p>
  </div>
  <div class="col-lg-4 text-lg-end">
-          <a href="{% url 'course_content_add' course.course_id %}" class="btn btn-light btn-sm rounded-pill px-3.5 py-2 fw-semibold text-primary shadow-sm">
+          <a href="{% url 'course_content_add' course.course_id %}" class="btn btn-light btn-sm rounded-pill px-4 py-2 fw-semibold text-primary shadow-sm">
             + Add New Lesson
           </a>
         </div>
@@ -331,7 +331,7 @@
  <div class="row g-3 mb-4">
  <div class="col-6 col-md-3">
  <div class="mgmt-stat-card p-3 d-flex align-items-center gap-3">
- 
+
  <div>
  <div class="fs-4 fw-bold text-dark lh-1">{{ total_lessons|default:0 }}</div>
  <div class="small text-muted mt-1">Total Lessons</div>
@@ -341,7 +341,7 @@
 
  <div class="col-6 col-md-3">
  <div class="mgmt-stat-card p-3 d-flex align-items-center gap-3">
- 
+
  <div>
  <div class="fs-4 fw-bold text-dark lh-1">{{ video_count|default:0 }}</div>
  <div class="small text-muted mt-1">Video Lectures</div>
@@ -351,7 +351,7 @@
 
  <div class="col-6 col-md-3">
  <div class="mgmt-stat-card p-3 d-flex align-items-center gap-3">
- 
+
  <div>
  <div class="fs-4 fw-bold text-dark lh-1">{{ notes_count|default:0 }}</div>
  <div class="small text-muted mt-1">Notes Uploaded</div>
@@ -361,7 +361,7 @@
 
  <div class="col-6 col-md-3">
  <div class="mgmt-stat-card p-3 d-flex align-items-center gap-3">
- 
+
  <div>
  <div class="fs-4 fw-bold text-dark lh-1">{{ preview_count|default:0 }}</div>
  <div class="small text-muted mt-1">Free Previews</div>
@@ -392,8 +392,8 @@
 
  <div class="col-lg-4">
               <div class="input-group input-group-sm">
-                <input type="text" id="lessonSearchInput" class="form-control rounded-pill px-3 py-1.5" placeholder="Search lesson title or topics..." aria-label="Search lessons">
-                <button class="btn btn-outline-secondary btn-sm rounded-pill ms-1 px-2.5" type="button" id="clearSearchBtn" style="display: none;" title="Clear Search">Clear</button>
+                <input type="text" id="lessonSearchInput" class="form-control rounded-pill px-3 py-2" placeholder="Search lesson title or topics..." aria-label="Search lessons">
+                <button class="btn btn-outline-secondary btn-sm rounded-pill ms-1 px-3" type="button" id="clearSearchBtn" style="display: none;" title="Clear Search">Clear</button>
               </div>
             </div>
  </div>
@@ -428,14 +428,14 @@
  </thead>
  <tbody id="lessonTableBody">
  {% for item in contents %}
- <tr class="lesson-row" 
+ <tr class="lesson-row"
  id="lesson-{{ item.content_id }}"
  data-type="{{ item.content_type }}"
  data-has-notes="{% if item.notes_file %}true{% else %}false{% endif %}"
  data-preview="{{ item.is_free_preview|yesno:'true,false' }}"
  data-title="{{ item.title|lower }}"
  data-desc="{{ item.description|default:''|lower }}">
- 
+
  <td class="text-center">
                     <div class="order-pill mx-auto" title="Lesson #{{ item.order }}">
                       {{ item.order }}
@@ -457,27 +457,27 @@
 
  <td>
  {% if item.content_type == 'video' %}
- <span class="badge badge-type-video rounded-pill px-2.5 py-1">
+ <span class="badge badge-type-video rounded-pill px-3 py-1">
  Video
  </span>
  {% elif item.content_type == 'document' %}
- <span class="badge badge-type-document rounded-pill px-2.5 py-1">
+ <span class="badge badge-type-document rounded-pill px-3 py-1">
  Document
  </span>
  {% elif item.content_type == 'article' %}
- <span class="badge badge-type-article rounded-pill px-2.5 py-1">
+ <span class="badge badge-type-article rounded-pill px-3 py-1">
  Reading
  </span>
  {% elif item.content_type == 'quiz' %}
- <span class="badge badge-type-quiz rounded-pill px-2.5 py-1">
+ <span class="badge badge-type-quiz rounded-pill px-3 py-1">
  Quiz
  </span>
  {% elif item.content_type == 'assignment' %}
- <span class="badge badge-type-assignment rounded-pill px-2.5 py-1">
+ <span class="badge badge-type-assignment rounded-pill px-3 py-1">
  Assignment
  </span>
  {% else %}
- <span class="badge bg-light text-dark border rounded-pill px-2.5 py-1">
+ <span class="badge bg-light text-dark border rounded-pill px-3 py-1">
  Other
  </span>
  {% endif %}
@@ -495,11 +495,11 @@
 
  <td>
  {% if item.is_free_preview %}
- <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle rounded-pill px-2.5 py-1 fw-bold">
+ <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle rounded-pill px-3 py-1 fw-bold">
  Free Preview
  </span>
  {% else %}
- <span class="badge bg-light text-secondary border rounded-pill px-2.5 py-1">
+ <span class="badge bg-light text-secondary border rounded-pill px-3 py-1">
  Enrolled Only
  </span>
  {% endif %}
@@ -508,9 +508,9 @@
  <td>
  <div class="d-flex flex-wrap gap-1 align-items-center">
  {% if item.video_url %}
- <button type="button" 
- class="btn btn-outline-danger btn-sm py-1 px-2 rounded-pill btn-preview-video" 
- data-bs-toggle="modal" 
+ <button type="button"
+ class="btn btn-outline-danger btn-sm py-1 px-2 rounded-pill btn-preview-video"
+ data-bs-toggle="modal"
  data-bs-target="#mediaPreviewModal"
  data-title="{{ item.title }}"
  data-type="video"
@@ -521,29 +521,29 @@
  {% endif %}
 
  {% if item.notes_file %}
- <a href="{{ item.notes_file.url }}" 
- target="_blank" 
- download 
- class="btn btn-outline-success btn-sm py-1 px-2 rounded-pill" 
+ <a href="{{ item.notes_file.url }}"
+ target="_blank"
+ download
+ class="btn btn-outline-success btn-sm py-1 px-2 rounded-pill"
  title="Download Attached Notes File: {{ item.notes_file.name }}">
  Notes
  </a>
  {% endif %}
 
  {% if item.file_url %}
- <a href="{{ item.file_url }}" 
- target="_blank" 
- rel="noopener noreferrer" 
- class="btn btn-outline-primary btn-sm py-1 px-2 rounded-pill" 
+ <a href="{{ item.file_url }}"
+ target="_blank"
+ rel="noopener noreferrer"
+ class="btn btn-outline-primary btn-sm py-1 px-2 rounded-pill"
  title="Open Cloud Resource">
  Link
  </a>
  {% endif %}
 
  {% if item.text_content %}
- <button type="button" 
- class="btn btn-outline-secondary btn-sm py-1 px-2 rounded-pill btn-preview-text" 
- data-bs-toggle="modal" 
+ <button type="button"
+ class="btn btn-outline-secondary btn-sm py-1 px-2 rounded-pill btn-preview-text"
+ data-bs-toggle="modal"
  data-bs-target="#mediaPreviewModal"
  data-title="{{ item.title }}"
  data-type="text"
@@ -560,35 +560,34 @@
  </td>
 
  <td class="text-end text-nowrap">
-                    <div class="d-inline-flex align-items-center gap-1.5 justify-content-end">
+                    <div class="d-inline-flex align-items-center gap-2 justify-content-end">
                       {% if item.content_type == 'quiz' %}
-                        <a href="{% url 'instructor_content_quiz_manage' item.content_id %}" 
-                           class="btn btn-outline-primary btn-sm rounded-pill px-2.5 py-1 text-nowrap fw-medium shadow-sm" 
+                        <a href="{% url 'instructor_content_quiz_manage' item.content_id %}"
+                           class="btn btn-outline-primary btn-sm rounded-pill px-3 py-1 text-nowrap fw-medium shadow-sm"
                            title="Manage Questions with Choices & Answers">
                           Questions
                         </a>
-                        <a href="{% url 'content_quiz_dispatch' item.content_id %}" 
-                           class="btn btn-outline-success btn-sm rounded-pill px-2.5 py-1 text-nowrap fw-medium shadow-sm" 
+                        <a href="{% url 'content_quiz_dispatch' item.content_id %}"
+                           class="btn btn-outline-success btn-sm rounded-pill px-3 py-1 text-nowrap fw-medium shadow-sm"
                            title="Preview & Attempt Quiz"
                            target="_blank">
                           Attempt
                         </a>
                       {% endif %}
-                      <a href="{% url 'course_content_edit' item.content_id %}" 
-                         class="btn btn-outline-primary btn-sm rounded-pill px-2.5 py-1 text-nowrap fw-medium shadow-sm" 
+                      <a href="{% url 'course_content_edit' item.content_id %}"
+                         class="btn btn-outline-primary btn-sm rounded-pill px-3 py-1 text-nowrap fw-medium shadow-sm"
                          title="Edit Lesson Content">
                         Edit
                       </a>
-                      <button type="button" 
-                              class="btn btn-outline-danger btn-sm rounded-pill px-2.5 py-1 text-nowrap fw-medium shadow-sm" 
-                              data-bs-toggle="modal" 
-                              data-bs-target="#deleteLessonModal{{ item.content_id }}" 
+                      <button type="button"
+                              class="btn btn-outline-danger btn-sm rounded-pill px-3 py-1 text-nowrap fw-medium shadow-sm"
+                              data-bs-toggle="modal"
+                              data-bs-target="#deleteLessonModal{{ item.content_id }}"
                               title="Delete Lesson">
                         Delete
                       </button>
                     </div>
 
-                    <!-- Delete Lesson Confirmation Modal -->
                     <div class="modal fade text-start" id="deleteLessonModal{{ item.content_id }}" tabindex="-1" aria-labelledby="deleteLessonModalLabel{{ item.content_id }}" aria-hidden="true">
                       <div class="modal-dialog modal-dialog-centered">
                         <div class="modal-content rounded-4 border-0 shadow">
@@ -606,7 +605,7 @@
                               All associated lecture notes, video links, and lesson materials will also be permanently removed. This action cannot be reversed.
                             </div>
                           </div>
-                          <div class="modal-footer border-top py-2.5 px-4 bg-light">
+                          <div class="modal-footer border-top py-3 px-4 bg-light">
                             <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3" data-bs-dismiss="modal">Cancel</button>
                             <form method="post" action="{% url 'course_content_delete' item.content_id %}" class="d-inline m-0">
                               {% csrf_token %}
@@ -636,7 +635,7 @@
  </div>
 
  <div id="noFilterResults" class="empty-curriculum-card my-4" style="display: none;">
- 
+
  <h4 class="fw-bold text-dark mb-1">No matching lessons found</h4>
  <p class="text-muted mb-3">Try adjusting your search terms or clearing selected filter pills.</p>
  <button class="btn btn-outline-primary btn-sm rounded-pill px-3" onclick="resetFilters()">
@@ -646,7 +645,7 @@
 
  {% else %}
  <div class="empty-curriculum-card shadow-sm mb-4">
- 
+
  <h3 class="fw-bold text-dark mb-2">Build Your Course Curriculum</h3>
  <p class="text-muted mx-auto mb-4" style="max-width: 520px;">
  You haven't added any lessons or study materials to <strong>{{ course.title }}</strong> yet. Upload lecture videos, PDF slides, or lecture notes to get started.
@@ -673,7 +672,7 @@
  </h5>
  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
  </div>
- 
+
  <div class="modal-footer border-top py-2 px-4 bg-light">
  <button type="button" class="btn btn-secondary btn-sm rounded-pill px-3" data-bs-dismiss="modal">Close</button>
  </div>

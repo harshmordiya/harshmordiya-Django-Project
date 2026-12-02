@@ -7,18 +7,29 @@
 <div class="container">
 
  <div class="section-header" style="margin-bottom: 2rem;">
+ {% if selected_instructor %}
+ <span class="section-tag">Instructor Courses</span>
+ <h1 class="section-title">Courses by {{ selected_instructor.first_name }} {{ selected_instructor.last_name }}</h1>
+ <p class="section-desc">
+ Showing active courses taught by {{ selected_instructor.full_name }}{% if selected_instructor.specialization %} ({{ selected_instructor.specialization }}){% endif %}.
+ </p>
+ {% else %}
  <span class="section-tag">Course Catalog</span>
  <h1 class="section-title">Explore Available Courses</h1>
  <p class="section-desc">Search across all subjects or filter by category to find your next course.</p>
+ {% endif %}
  </div>
 
  <div class="filter-bar">
  <form method="get" class="search-form">
+ {% if instructor_filter_id %}
+ <input type="hidden" name="instructor" value="{{ instructor_filter_id }}">
+ {% endif %}
  <div class="search-input-wrap">
  <input
  type="text"
  name="q"
- placeholder="Search by title or category..."
+ placeholder="Search by title, category, or instructor..."
  value="{{ search_query }}"
  >
  </div>
@@ -38,7 +49,7 @@
  <span>Search</span>
  </button>
 
- {% if search_query or category_filter %}
+ {% if search_query or category_filter or instructor_filter_id %}
  <a href="{% url 'course_list' %}" class="btn btn-secondary">Clear Filters</a>
  {% endif %}
 
@@ -132,7 +143,7 @@
  {% if page_obj.has_other_pages %}
  <div class="pagination">
  {% if page_obj.has_previous %}
- <a href="?page={{ page_obj.previous_page_number }}{% if search_query %}&q={{ search_query|urlencode }}{% endif %}{% if category_filter %}&category={{ category_filter|urlencode }}{% endif %}">
+ <a href="?page={{ page_obj.previous_page_number }}{% if instructor_filter_id %}&instructor={{ instructor_filter_id|urlencode }}{% endif %}{% if search_query %}&q={{ search_query|urlencode }}{% endif %}{% if category_filter %}&category={{ category_filter|urlencode }}{% endif %}">
  ← Previous
  </a>
  {% endif %}
@@ -142,7 +153,7 @@
  </span>
 
  {% if page_obj.has_next %}
- <a href="?page={{ page_obj.next_page_number }}{% if search_query %}&q={{ search_query|urlencode }}{% endif %}{% if category_filter %}&category={{ category_filter|urlencode }}{% endif %}">
+ <a href="?page={{ page_obj.next_page_number }}{% if instructor_filter_id %}&instructor={{ instructor_filter_id|urlencode }}{% endif %}{% if search_query %}&q={{ search_query|urlencode }}{% endif %}{% if category_filter %}&category={{ category_filter|urlencode }}{% endif %}">
  Next →
  </a>
  {% endif %}
@@ -152,7 +163,11 @@
  {% else %}
  <div class="empty-state">
  <h3>No courses found</h3>
- {% if search_query %}
+ {% if selected_instructor and not search_query and not category_filter %}
+ <p>No published courses available for this instructor ({{ selected_instructor.full_name }}).</p>
+ {% elif instructor_filter_id and not selected_instructor %}
+ <p>No published courses available for this instructor.</p>
+ {% elif search_query %}
  <p>We couldn't find any courses matching "<strong>{{ search_query }}</strong>". Try searching for different keywords.</p>
  {% elif category_filter %}
  <p>No courses are currently available in this category. Check back soon!</p>

@@ -63,7 +63,7 @@
  <div class="admin-toolbar-box bg-white p-3 rounded-3 border mb-4">
  <form method="get" class="d-flex align-items-center justify-content-between flex-wrap gap-3">
  <div class="input-group" style="flex: 1 1 280px; max-width: 420px;">
- 
+
  <input type="text" name="q" class="form-control border-start-0 ps-0" placeholder="Search by student, email, course, comment..." value="{{ q }}">
  {% if q or rating_filter != 'all' %}
  <a href="{% url 'admin_feedbacks' %}" class="btn btn-outline-secondary" title="Clear Filters">Clear</a>
@@ -108,7 +108,7 @@
  {% for fb in feedbacks %}
  <tr>
  <td style="padding-left: 1.25rem;">
- <div class="d-flex align-items-center gap-2.5">
+ <div class="d-flex align-items-center gap-3">
  <div style="width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.95rem; flex-shrink: 0;">
  {{ fb.student.first_name|first|upper }}
  </div>
@@ -135,18 +135,9 @@
  </td>
 
  <td>
- <div class="d-flex align-items-center gap-1.5">
- <span class="text-warning fw-bold">
- {% if fb.rating == 5 %}5.0
- {% elif fb.rating == 4 %}4.0
- {% elif fb.rating == 3 %}3.0
- {% elif fb.rating == 2 %}2.0
- {% else %}{% endif %}
+ <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill px-2 py-1 small fw-bold">
+ {{ fb.rating|floatformat:1 }} / 5.0
  </span>
- <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill px-2 py-0.5 small fw-bold">
- {{ fb.rating }}.0
- </span>
- </div>
  </td>
 
  <td style="max-width: 320px;">
@@ -160,7 +151,7 @@
 
  {% if fb.reply_text %}
  <div class="mt-2 p-2 rounded" style="background: #f1f5f9; border-left: 3px solid #3b82f6; font-size: 0.8rem;">
- <div class="fw-bold text-primary mb-0.5 d-flex align-items-center gap-1">
+ <div class="fw-bold text-primary mb-1 d-flex align-items-center gap-1">
  Faculty Reply:
  {% if fb.replied_at %}<span class="text-muted fw-normal" style="font-size: 0.72rem;">({{ fb.replied_at|date:"d M Y" }})</span>{% endif %}
  </div>
@@ -175,12 +166,12 @@
 
  <td class="text-end text-nowrap" style="padding-right: 1.25rem;">
                             <div class="d-inline-flex align-items-center gap-2">
-                                <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-2.5 py-1 text-nowrap fw-medium shadow-sm" data-bs-toggle="modal" data-bs-target="#replyModal{{ fb.feedback_id }}" title="{% if fb.is_replied %}Edit Reply{% else %}Reply to Feedback{% endif %}">
+                                <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3 py-1 text-nowrap fw-medium shadow-sm" data-bs-toggle="modal" data-bs-target="#replyModal{{ fb.feedback_id }}" title="{% if fb.is_replied %}Edit Reply{% else %}Reply to Feedback{% endif %}">
                                     {% if fb.is_replied %}Edit Reply{% else %}Reply{% endif %}
                                 </button>
                                 <form method="post" action="{% url 'admin_feedback_delete' fb.feedback_id %}" onsubmit="return confirm('Are you sure you want to delete this feedback from {{ fb.student.full_name }}?');" class="d-inline m-0">
                                     {% csrf_token %}
-                                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-2.5 py-1 text-nowrap fw-medium shadow-sm" title="Delete Feedback">
+                                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3 py-1 text-nowrap fw-medium shadow-sm" title="Delete Feedback">
                                         Delete
                                     </button>
                                 </form>
@@ -197,12 +188,12 @@
  </div>
  <form method="post" action="{% url 'admin_feedback_reply' fb.feedback_id %}">
  {% csrf_token %}
- <div class="modal-body p-3.5">
+ <div class="modal-body p-4">
  <div class="mb-3 p-3 bg-light rounded border">
  <div class="d-flex justify-content-between align-items-center mb-1">
  <strong class="text-dark small">{{ fb.course.title }}</strong>
- <span class="text-warning small">
- {% if fb.rating == 5 %}5.0{% elif fb.rating == 4 %}4.0{% elif fb.rating == 3 %}3.0{% elif fb.rating == 2 %}2.0{% else %}{% endif %}
+ <span class="text-warning-emphasis fw-bold small">
+ Rating: {{ fb.rating|floatformat:1 }} / 5.0
  </span>
  </div>
  <p class="text-muted small mb-0 fst-italic">"{{ fb.comment|default:'No comment provided' }}"</p>

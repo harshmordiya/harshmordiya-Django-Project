@@ -25,12 +25,12 @@
  <div class="admin-toolbar-box">
  <form method="get" class="d-flex align-items-center justify-content-between flex-wrap gap-3">
  <div class="input-group" style="flex: 1 1 300px; max-width: 440px;">
- 
+
  <input type="text" name="q" value="{{ search_query }}" class="form-control border-start-0 ps-1" placeholder="Search by name, email, or phone..." aria-label="Search students">
  </div>
 
  <div class="d-flex align-items-center gap-2 flex-wrap">
- <div class="d-flex align-items-center gap-1.5">
+ <div class="d-flex align-items-center gap-2">
  <label class="text-muted small fw-semibold text-nowrap d-none d-sm-inline">
  Status:
  </label>
@@ -41,7 +41,7 @@
  </select>
  </div>
 
- <div class="d-flex align-items-center gap-1.5 ms-sm-2 ms-md-3">
+ <div class="d-flex align-items-center gap-2 ms-sm-2 ms-md-3">
  <label class="text-muted small fw-semibold text-nowrap d-none d-sm-inline">
  Sort:
  </label>
@@ -116,22 +116,22 @@
  </div>
  </a>
  <div class="min-w-0">
- <div class="d-flex align-items-center gap-2 mb-0.5 flex-wrap">
+ <div class="d-flex align-items-center gap-2 mb-1 flex-wrap">
  <a href="{% url 'student_profile_detail' student.student_id %}" class="fw-bold text-dark text-decoration-none fs-6 text-truncate" title="Click to view student profile">
  {{ student.first_name }} {{ student.last_name }}
  </a>
- <span class="badge bg-light text-secondary border rounded-pill px-1.5 py-0.5" style="font-size: 0.7rem;">#{{ student.student_id }}</span>
+ <span class="badge bg-light text-secondary border rounded-pill px-2 py-1" style="font-size: 0.7rem;">#{{ student.student_id }}</span>
  {% if student.is_active %}
- <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-0.5 fw-semibold" style="font-size: 0.68rem;">
+ <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-1 fw-semibold" style="font-size: 0.68rem;">
  Active
  </span>
  {% else %}
- <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-2 py-0.5 fw-semibold" style="font-size: 0.68rem;">
+ <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-2 py-1 fw-semibold" style="font-size: 0.68rem;">
  Deactivated
  </span>
  {% endif %}
  </div>
- <div class="text-muted small text-truncate d-flex align-items-center gap-1.5" style="font-size: 0.82rem;">
+ <div class="text-muted small text-truncate d-flex align-items-center gap-2" style="font-size: 0.82rem;">
  <span>{{ student.email }}</span>
  {% if student.phone %}
  <span class="text-muted-50">•</span>
@@ -139,7 +139,7 @@
  {% endif %}
  </div>
  {% if student.address %}
- <div class="text-muted small text-truncate mt-0.5" style="font-size: 0.75rem;">
+ <div class="text-muted small text-truncate mt-1" style="font-size: 0.75rem;">
  {{ student.address }}
  </div>
  {% endif %}
@@ -148,7 +148,7 @@
  </td>
 
  <td>
- <a href="{% url 'admin_enrollments' %}?q={{ student.email }}" class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill text-decoration-none px-2.5 py-1.5 fw-bold" title="View enrollments for this student">
+ <a href="{% url 'admin_enrollments' %}?q={{ student.email }}" class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill text-decoration-none px-3 py-2 fw-bold" title="View enrollments for this student">
  {{ student.enrollments_count }} {{ student.enrollments_count|pluralize:"Course,Courses" }}
  </a>
  </td>
@@ -167,33 +167,33 @@
 
  <td class="text-end text-nowrap">
  <div class="d-inline-flex align-items-center gap-2">
- <a href="{% url 'admin_enrollments' %}?q={{ student.email }}" 
- class="btn btn-outline-primary btn-sm rounded-pill px-2.5 py-1 text-nowrap fw-medium" 
+ <a href="{% url 'admin_enrollments' %}?q={{ student.email }}"
+ class="btn btn-outline-primary btn-sm rounded-pill px-3 py-1 text-nowrap fw-medium"
  title="View Course Enrollments for {{ student.first_name }}">
  Enrollments
  </a>
 
  {% if student.linked_user %}
  {% if student.is_active %}
- <a href="{% url 'admin_user_toggle_status' student.linked_user.id %}" 
- class="btn btn-outline-success btn-sm rounded-pill px-2.5 py-1 text-nowrap fw-semibold shadow-sm" 
- title="Currently Active - Click to Deactivate" 
+ <a href="{% url 'admin_user_toggle_status' student.linked_user.id %}"
+ class="btn btn-outline-success btn-sm rounded-pill px-3 py-1 text-nowrap fw-semibold shadow-sm"
+ title="Currently Active - Click to Deactivate"
  onclick="return confirm('Deactivate student account for {{ student.first_name }} {{ student.last_name }}? They will not be able to log in until reactivated.');">
  Activate
  </a>
  {% else %}
- <a href="{% url 'admin_user_toggle_status' student.linked_user.id %}" 
- class="btn btn-outline-danger btn-sm rounded-pill px-2.5 py-1 text-nowrap fw-semibold shadow-sm" 
- title="Currently Deactivated - Click to Activate" 
+ <a href="{% url 'admin_user_toggle_status' student.linked_user.id %}"
+ class="btn btn-outline-danger btn-sm rounded-pill px-3 py-1 text-nowrap fw-semibold shadow-sm"
+ title="Currently Deactivated - Click to Activate"
  onclick="return confirm('Activate student account for {{ student.first_name }} {{ student.last_name }}?');">
  Deactivate
  </a>
  {% endif %}
  {% endif %}
 
- <a href="{% url 'admin_student_delete' student.student_id %}" 
- class="btn btn-outline-danger btn-sm rounded-pill px-2.5 py-1 text-nowrap fw-medium shadow-sm" 
- title="Permanently Delete Student" 
+ <a href="{% url 'admin_student_delete' student.student_id %}"
+ class="btn btn-outline-danger btn-sm rounded-pill px-3 py-1 text-nowrap fw-medium shadow-sm"
+ title="Permanently Delete Student"
  onclick="return confirm('Are you sure you want to permanently delete student {{ student.first_name }} {{ student.last_name }} ({{ student.email }})? All their enrollments and cart items will be removed permanently.');">
  Delete
  </a>
@@ -203,7 +203,7 @@
  {% empty %}
  <tr>
  <td colspan="5" class="text-center py-5 text-muted">
- 
+
  <h5 class="fw-bold text-dark">No students found</h5>
  <p class="small mb-3">No student records match your current search query.</p>
  {% if search_query or status_filter != 'all' %}

@@ -33,13 +33,13 @@
  <div class="admin-stat-card">
  <div class="admin-stat-top">
  <span class="admin-stat-label">Gross Order Volume</span>
- 
+
  </div>
  <div class="admin-stat-value text-dark">
  ₹{{ total_volume|floatformat:2 }}
  </div>
  <div class="admin-stat-footer">
- <span class="badge bg-light text-secondary border rounded-pill px-2 py-0.5">All Orders</span>
+ <span class="badge bg-light text-secondary border rounded-pill px-2 py-1">All Orders</span>
  <span class="text-muted small">Cart checkouts</span>
  </div>
  </div>
@@ -52,7 +52,7 @@
  {{ paid_tx }}
  </div>
  <div class="admin-stat-footer">
- <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-0.5">Paid Orders</span>
+ <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-1">Paid Orders</span>
  <span class="text-muted small">Completed payments</span>
  </div>
  </div>
@@ -65,7 +65,7 @@
  {{ total_tx }}
  </div>
  <div class="admin-stat-footer">
- <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2 py-0.5">Gateway Records</span>
+ <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2 py-1">Gateway Records</span>
  <span class="text-muted small">Total attempts</span>
  </div>
  </div>
@@ -74,12 +74,12 @@
  <div class="admin-toolbar-box">
  <form method="get" class="d-flex align-items-center justify-content-between flex-wrap gap-3">
  <div class="input-group" style="flex: 1 1 320px; max-width: 480px;">
- 
+
  <input type="text" name="q" value="{{ search_query }}" class="form-control border-start-0 ps-1" placeholder="Search order ID, payment ID, or email..." aria-label="Search payments">
  </div>
 
- <div class="d-flex align-items-center gap-2.5 flex-wrap">
- <div class="d-flex align-items-center gap-1.5">
+ <div class="d-flex align-items-center gap-3 flex-wrap">
+ <div class="d-flex align-items-center gap-2">
  <label class="text-muted small fw-semibold text-nowrap d-none d-sm-inline">
  Status:
  </label>
@@ -137,7 +137,7 @@
  </td>
 
  <td>
- <div class="d-flex align-items-center gap-2.5">
+ <div class="d-flex align-items-center gap-3">
  <div class="rounded-circle d-inline-flex align-items-center justify-content-center text-white fw-bold shadow-sm" style="width: 34px; height: 34px; background: linear-gradient(135deg, #10b981, #059669); font-size: 0.8rem; flex-shrink: 0;">
  {{ pay.student.first_name|first|upper }}{{ pay.student.last_name|first|upper }}
  </div>
@@ -170,15 +170,15 @@
 
  <td>
  {% if pay.status == 'paid' or pay.status == 'verified' or pay.status == 'captured' or pay.status == 'success' %}
- <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2.5 py-1 fw-semibold">
+ <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-1 fw-semibold">
  {{ pay.status|title }}
  </span>
  {% elif pay.status == 'created' %}
- <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill px-2.5 py-1">
+ <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill px-3 py-1">
  Created
  </span>
  {% else %}
- <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-2.5 py-1">
+ <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-3 py-1">
  {{ pay.status|title }}
  </span>
  {% endif %}
@@ -190,7 +190,7 @@
  </td>
 
  <td class="text-end text-nowrap">
- <a href="{% url 'admin_enrollments' %}?q={{ pay.student.email }}" class="btn btn-outline-primary btn-sm rounded-pill px-2.5 py-1 text-nowrap" title="View Associated Enrollments">
+ <a href="{% url 'admin_enrollments' %}?q={{ pay.student.email }}" class="btn btn-outline-primary btn-sm rounded-pill px-3 py-1 text-nowrap" title="View Associated Enrollments">
  Enrollments
  </a>
  </td>
@@ -198,7 +198,7 @@
  {% empty %}
  <tr>
  <td colspan="8" class="text-center py-5 text-muted">
- 
+
  <h5 class="fw-bold text-dark">No transactions found</h5>
  <p class="small mb-3">No payment records match your current filter or search criteria.</p>
  {% if search_query or status_filter != 'all' %}

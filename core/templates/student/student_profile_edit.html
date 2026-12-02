@@ -287,13 +287,13 @@
 
  <div class="picture-preview-row">
  <div class="preview-container" id="previewContainer">
- <img id="previewImg" 
- class="preview-img" 
- src="{% if student.profile_picture %}{{ student.profile_picture.url }}{% endif %}" 
- alt="{{ student.full_name }}" 
+ <img id="previewImg"
+ class="preview-img"
+ src="{% if student.profile_picture %}{{ student.profile_picture.url }}{% endif %}"
+ alt="{{ student.full_name }}"
  style="{% if not student.profile_picture %}display: none;{% endif %}">
- <div id="previewFallback" 
- class="preview-initials" 
+ <div id="previewFallback"
+ class="preview-initials"
  style="{% if student.profile_picture %}display: none;{% endif %}">
  {{ student.first_name|first|upper }}{{ student.last_name|first|upper }}
  </div>
@@ -312,10 +312,10 @@
  Choose New Photo
  </button>
 
- <button type="button" 
- class="btn-remove-photo" 
- id="removePhotoBtn" 
- onclick="markPhotoForRemoval();" 
+ <button type="button"
+ class="btn-remove-photo"
+ id="removePhotoBtn"
+ onclick="markPhotoForRemoval();"
  style="{% if not student.profile_picture %}display: none;{% endif %}">
  Remove Photo
  </button>

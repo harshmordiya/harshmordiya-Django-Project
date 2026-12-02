@@ -150,13 +150,13 @@
  {% if instructor_messages %}
  {% for msg in instructor_messages %}
  <div class="message-item {% if msg.is_replied %}replied{% elif not msg.is_read %}unread{% endif %}">
- 
+
  <div class="message-top-row">
  <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
  <span class="msg-sender">{{ msg.sender_name }}</span>
  <span style="color: var(--slate-400); font-size: 0.85rem;">&bull;</span>
  <span style="color: var(--slate-500); font-size: 0.85rem;">{{ msg.sender_email }}</span>
- 
+
  {% if msg.course %}
  <span class="badge" style="background: #e0e7ff; color: #3730a3; font-weight: 600; font-size: 0.78rem;">
  {{ msg.course.title }}
@@ -199,8 +199,8 @@
  {% endif %}
 
  <div class="msg-actions">
- <button type="button" 
- class="btn btn-primary btn-sm" 
+ <button type="button"
+ class="btn btn-primary btn-sm"
  onclick="toggleReplyDrawer('drawer-{{ msg.message_id }}');">
  {% if msg.reply_text %}Update Reply{% else %}Quick Reply{% endif %}
  </button>
@@ -230,19 +230,19 @@
  Your Reply to {{ msg.sender_name }}:
  </label>
 
- <textarea name="reply_text" 
- rows="4" 
- class="form-textarea" 
- placeholder="Type your response here... It will be saved and emailed directly to {{ msg.sender_email }}" 
- required 
+ <textarea name="reply_text"
+ rows="4"
+ class="form-textarea"
+ placeholder="Type your response here... It will be saved and emailed directly to {{ msg.sender_email }}"
+ required
  style="width: 100%; margin-bottom: 0.75rem;">{{ msg.reply_text }}</textarea>
 
  <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
  <button type="submit" class="btn btn-primary btn-sm" style="padding: 0.5rem 1.25rem; font-weight: 700;">
  Send Reply to {{ msg.sender_name }}
  </button>
- <button type="button" 
- class="btn btn-secondary btn-sm" 
+ <button type="button"
+ class="btn btn-secondary btn-sm"
  onclick="toggleReplyDrawer('drawer-{{ msg.message_id }}');">
  Cancel
  </button>
@@ -267,7 +267,7 @@
 
  {% else %}
  <div class="inbox-card" style="text-align: center; padding: 3.5rem 1.5rem;">
- 
+
  <h3 style="font-size: 1.35rem; font-weight: 700; color: var(--slate-800); margin-bottom: 0.35rem;">
  No messages found
  </h3>

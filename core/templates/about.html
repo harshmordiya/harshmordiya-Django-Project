@@ -14,7 +14,12 @@
 
   .site-header .navbar {
     padding: 0.9rem 1.5rem;
-    flex-wrap: nowrap;
+  }
+
+  @media (min-width: 769px) {
+    .site-header .navbar {
+      flex-wrap: nowrap;
+    }
   }
 
   .site-header ul.nav-links,
@@ -82,7 +87,6 @@
 {% block content %}
 <div class="about-bs-wrapper">
 
-  <!-- About Hero -->
   <section class="py-5 bg-white border-bottom">
     <div class="container py-lg-3">
       <div class="about-hero-banner rounded-4 p-4 p-md-5 text-white shadow-sm">
@@ -133,7 +137,6 @@
     </div>
   </section>
 
-  <!-- Mission & Vision -->
   <section class="py-5 bg-light border-bottom">
     <div class="container">
       <div class="row g-4 align-items-stretch">
@@ -179,7 +182,6 @@
     </div>
   </section>
 
-  <!-- How EduLearn Works -->
   <section class="py-5 bg-white">
     <div class="container">
       <div class="text-center mb-4">

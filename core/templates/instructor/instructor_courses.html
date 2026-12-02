@@ -121,7 +121,7 @@ document.addEventListener("DOMContentLoaded", function() {
  {{ instructor.first_name }} {{ instructor.last_name }}
  </h1>
  <span class="badge-category" style="background: var(--primary-light); color: var(--primary-dark); font-size: 0.8rem;">
- ‍ Instructor
+ Instructor
  </span>
  {% if instructor.specialization %}
  <span class="badge-category" style="background: #e0e7ff; color: #3730a3; font-size: 0.8rem;">
@@ -146,15 +146,15 @@ document.addEventListener("DOMContentLoaded", function() {
 
  <div style="display: flex; gap: 0.75rem; margin-top: 1rem; align-items: center; flex-wrap: wrap;">
  <a href="{% url 'instructor_course_create' %}" class="btn btn-primary btn-lg">
- 
+
  <span>Create New Course</span>
  </a>
  <a href="{% url 'instructor_profile_edit' %}" class="btn btn-outline btn-lg" title="Edit Bio and Profile Picture">
- 
+
  <span>Edit Profile</span>
  </a>
  <a href="{% url 'instructor_messages' %}" class="btn btn-secondary btn-lg">
- 
+
  <span>Student Messages</span>
  {% if unread_messages_count > 0 %}
  <span class="badge" style="background: #ef4444; color: white; border-radius: 9999px; font-size: 0.75rem; margin-left: 0.35rem;">
@@ -172,7 +172,7 @@ document.addEventListener("DOMContentLoaded", function() {
  <div class="feature-box" style="padding: 1.6rem; border-left: 4px solid var(--primary);">
  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
  <span style="font-size: 0.88rem; font-weight: 700; color: var(--slate-500); text-transform: uppercase; letter-spacing: 0.05em;">Total Courses</span>
- 
+
  </div>
  <div style="font-size: 2.25rem; font-weight: 800; font-family: var(--font-heading); color: var(--slate-900);">
  {{ total_courses }}
@@ -185,7 +185,7 @@ document.addEventListener("DOMContentLoaded", function() {
  <div class="feature-box" style="padding: 1.6rem; border-left: 4px solid var(--success);">
  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
  <span style="font-size: 0.88rem; font-weight: 700; color: var(--slate-500); text-transform: uppercase; letter-spacing: 0.05em;">Live / Active</span>
- 
+
  </div>
  <div style="font-size: 2.25rem; font-weight: 800; font-family: var(--font-heading); color: var(--slate-900);">
  {{ active_courses }}
@@ -198,7 +198,6 @@ document.addEventListener("DOMContentLoaded", function() {
  <div class="feature-box" style="padding: 1.6rem; border-left: 4px solid #06b6d4;">
  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
  <span style="font-size: 0.88rem; font-weight: 700; color: var(--slate-500); text-transform: uppercase; letter-spacing: 0.05em;">Unique Students</span>
- <span style="font-size: 1.5rem;">‍</span>
  </div>
  <div style="font-size: 2.25rem; font-weight: 800; font-family: var(--font-heading); color: var(--slate-900);">
  {{ unique_students }}
@@ -211,7 +210,7 @@ document.addEventListener("DOMContentLoaded", function() {
  <div class="feature-box" style="padding: 1.6rem; border-left: 4px solid #f59e0b;">
  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
  <span style="font-size: 0.88rem; font-weight: 700; color: var(--slate-500); text-transform: uppercase; letter-spacing: 0.05em;">Total Enrollments</span>
- 
+
  </div>
  <div style="font-size: 2.25rem; font-weight: 800; font-family: var(--font-heading); color: var(--slate-900);">
  {{ total_enrollments }}
@@ -224,7 +223,7 @@ document.addEventListener("DOMContentLoaded", function() {
  <div class="feature-box" style="padding: 1.6rem; border-left: 4px solid #8b5cf6;">
  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
  <span style="font-size: 0.88rem; font-weight: 700; color: var(--slate-500); text-transform: uppercase; letter-spacing: 0.05em;">Course Quizzes</span>
- 
+
  </div>
  <div style="font-size: 2.25rem; font-weight: 800; font-family: var(--font-heading); color: var(--slate-900);">
  {{ total_quizzes }}
@@ -267,10 +266,8 @@ document.addEventListener("DOMContentLoaded", function() {
  </div>
  {% endif %}
 
- <!-- Recent Activity & Student Inquiries Feed -->
  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
- 
- <!-- Recent Student Feedback & Ratings -->
+
  <div class="feature-box" style="padding: 1.5rem; background: var(--white); display: flex; flex-direction: column;">
  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--slate-100);">
  <div>
@@ -328,13 +325,12 @@ document.addEventListener("DOMContentLoaded", function() {
  </div>
  {% else %}
  <div style="text-align: center; padding: 2.5rem 1rem; color: var(--slate-400);">
- 
+
  <p style="margin: 0; font-size: 0.9rem;">No student reviews received yet.</p>
  </div>
  {% endif %}
  </div>
 
- <!-- Recent Student Activity -->
  <div class="feature-box" style="padding: 1.5rem; background: var(--white); display: flex; flex-direction: column;">
  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--slate-100);">
  <div>
@@ -377,13 +373,12 @@ document.addEventListener("DOMContentLoaded", function() {
  </div>
  {% else %}
  <div style="text-align: center; padding: 2.5rem 1rem; color: var(--slate-400);">
- 
+
  <p style="margin: 0; font-size: 0.9rem;">No student activity recorded yet.</p>
  </div>
  {% endif %}
  </div>
 
- <!-- Recent Messages from Students -->
  <div class="feature-box" style="padding: 1.5rem; background: var(--white); display: flex; flex-direction: column;">
  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--slate-100);">
  <div>
@@ -456,7 +451,7 @@ document.addEventListener("DOMContentLoaded", function() {
  </div>
  {% else %}
  <div style="text-align: center; padding: 2.5rem 1rem; color: var(--slate-400);">
- 
+
  <p style="margin: 0; font-size: 0.9rem;">No messages from students yet.</p>
  </div>
  {% endif %}
@@ -545,7 +540,7 @@ document.addEventListener("DOMContentLoaded", function() {
  </td>
  <td style="padding: 1.25rem 1.25rem; text-align: center;">
  <span style="display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 700; color: var(--slate-800); background: #f0fdf4; padding: 0.3rem 0.75rem; border-radius: var(--radius-full); border: 1px solid #bbf7d0;">
- ‍ {{ course.active_enrollments|default:"0" }}
+ {{ course.active_enrollments|default:"0" }} Enrolled
  </span>
  </td>
 
@@ -577,7 +572,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
  {% else %}
  <div class="empty-state">
- 
+
  <h3>No courses created yet</h3>
  <p>You haven't added any courses to your instructor portfolio. Share your expertise and start teaching students today!</p>
  <a href="{% url 'instructor_course_create' %}" class="btn btn-primary btn-lg">

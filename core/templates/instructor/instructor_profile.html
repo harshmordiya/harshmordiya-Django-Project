@@ -137,7 +137,7 @@
  </h1>
  <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
  <span style="background: rgba(255, 255, 255, 0.2); color: white; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.82rem; font-weight: 700; border: 1px solid rgba(255, 255, 255, 0.3);">
- ‍ Faculty Instructor
+ Faculty Instructor
  </span>
  <span style="background: rgba(238, 242, 255, 0.25); color: #e0e7ff; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.82rem; font-weight: 600;">
  {{ instructor.specialization|default:"Specialist" }}
@@ -180,7 +180,7 @@
  </div>
 
  <div style="display: grid; grid-template-columns: 360px 1fr; gap: 1.75rem; align-items: start;">
- 
+
  <div>
  <div class="profile-card">
  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--slate-100);">
@@ -260,7 +260,6 @@
  </div>
  </div>
 
- 
  <div>
  <div class="profile-card">
  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.75rem; padding-bottom: 0.85rem; border-bottom: 1px solid var(--slate-100);">
@@ -312,7 +311,7 @@
  ₹{{ course.price }}
  </div>
  <div style="font-size: 0.8rem; color: #059669; font-weight: 700; margin-top: 0.2rem;">
- ‍ {{ course.active_enrollments|default:"0" }} Enrolled
+ {{ course.active_enrollments|default:"0" }} Enrolled
  </div>
  </div>
  </div>
@@ -339,7 +338,7 @@
  </div>
  {% else %}
  <div class="empty-state" style="padding: 3rem 1.5rem; text-align: center;">
- 
+
  <h4 style="font-size: 1.15rem; color: var(--slate-900); margin-bottom: 0.35rem;">No Courses Created Yet</h4>
  <p style="color: var(--slate-500); max-width: 420px; margin: 0 auto 1.25rem; font-size: 0.9rem;">
  Share your technical expertise with thousands of eager learners. Create your first course syllabus now!
@@ -350,7 +349,6 @@
  </div>
  {% endif %}
  </div>
-
 
  <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--slate-100);">
  <a href="{% url 'instructor_courses' %}"
