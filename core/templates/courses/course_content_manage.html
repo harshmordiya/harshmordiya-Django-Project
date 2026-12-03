@@ -156,33 +156,33 @@
 
 /* Content Type Badges */
 .badge-type-video {
- background-color: #fee2e2;
  color: #b91c1c;
- border: 1px solid #fca5a5;
+ font-weight: 600;
+ font-size: 0.85rem;
 }
 
 .badge-type-document {
- background-color: #dbeafe;
  color: #1d4ed8;
- border: 1px solid #93c5fd;
+ font-weight: 600;
+ font-size: 0.85rem;
 }
 
 .badge-type-article {
- background-color: #fef3c7;
  color: #b45309;
- border: 1px solid #fcd34d;
+ font-weight: 600;
+ font-size: 0.85rem;
 }
 
 .badge-type-quiz {
- background-color: #ede9fe;
  color: #6d28d9;
- border: 1px solid #c4b5fd;
+ font-weight: 600;
+ font-size: 0.85rem;
 }
 
 .badge-type-assignment {
- background-color: #ccfbf1;
  color: #0f766e;
- border: 1px solid #5eead4;
+ font-weight: 600;
+ font-size: 0.85rem;
 }
 
 /* Filter Nav Pills */
@@ -301,15 +301,15 @@
  <div class="row align-items-center g-3">
  <div class="col-lg-8">
  <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
- <span class="badge bg-white text-primary rounded-pill px-3 py-1 fw-bold text-uppercase" style="font-size: 0.75rem; letter-spacing: 0.05em;">
+ <span class="text-white small fw-bold text-uppercase" style="letter-spacing: 0.05em;">
  {{ course.get_category_display }}
  </span>
- <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle rounded-pill px-3 py-1 fw-semibold" style="font-size: 0.75rem;">
- {{ course.price }}
+ <span class="text-white-50 small fw-semibold">
+ &middot; ₹{{ course.price }}
  </span>
  {% if course.duration %}
  <span class="text-white-50 small">
- {{ course.duration }} total length
+ &middot; {{ course.duration }} total length
  </span>
  {% endif %}
  </div>
@@ -376,16 +376,16 @@
  <div class="col-lg-8">
  <div class="nav filter-pills" id="contentFilters">
  <button class="nav-link active" data-filter="all">
- All Lessons <span class="badge bg-secondary-subtle text-secondary rounded-pill ms-1">{{ total_lessons|default:0 }}</span>
+ All Lessons ({{ total_lessons|default:0 }})
  </button>
  <button class="nav-link" data-filter="video">
- Videos <span class="badge bg-secondary-subtle text-secondary rounded-pill ms-1">{{ video_count|default:0 }}</span>
+ Videos ({{ video_count|default:0 }})
  </button>
  <button class="nav-link" data-filter="document">
- Documents & Notes <span class="badge bg-secondary-subtle text-secondary rounded-pill ms-1">{{ document_count|default:0 }}</span>
+ Documents & Notes ({{ document_count|default:0 }})
  </button>
  <button class="nav-link" data-filter="preview">
- Free Previews <span class="badge bg-secondary-subtle text-secondary rounded-pill ms-1">{{ preview_count|default:0 }}</span>
+ Free Previews ({{ preview_count|default:0 }})
  </button>
  </div>
  </div>
@@ -407,7 +407,7 @@
  <h5 class="mb-0 fw-bold text-dark">
  Syllabus Structure
  </h5>
- <span class="badge bg-light text-muted border rounded-pill">
+ <span class="text-muted small fw-normal">
  {{ contents|length }} items
  </span>
  </div>
@@ -457,27 +457,27 @@
 
  <td>
  {% if item.content_type == 'video' %}
- <span class="badge badge-type-video rounded-pill px-3 py-1">
+ <span class="badge-type-video">
  Video
  </span>
  {% elif item.content_type == 'document' %}
- <span class="badge badge-type-document rounded-pill px-3 py-1">
+ <span class="badge-type-document">
  Document
  </span>
  {% elif item.content_type == 'article' %}
- <span class="badge badge-type-article rounded-pill px-3 py-1">
+ <span class="badge-type-article">
  Reading
  </span>
  {% elif item.content_type == 'quiz' %}
- <span class="badge badge-type-quiz rounded-pill px-3 py-1">
+ <span class="badge-type-quiz">
  Quiz
  </span>
  {% elif item.content_type == 'assignment' %}
- <span class="badge badge-type-assignment rounded-pill px-3 py-1">
+ <span class="badge-type-assignment">
  Assignment
  </span>
  {% else %}
- <span class="badge bg-light text-dark border rounded-pill px-3 py-1">
+ <span class="text-muted fw-medium small">
  Other
  </span>
  {% endif %}
@@ -495,11 +495,11 @@
 
  <td>
  {% if item.is_free_preview %}
- <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle rounded-pill px-3 py-1 fw-bold">
+ <span class="text-success fw-semibold small">
  Free Preview
  </span>
  {% else %}
- <span class="badge bg-light text-secondary border rounded-pill px-3 py-1">
+ <span class="text-muted fw-medium small">
  Enrolled Only
  </span>
  {% endif %}

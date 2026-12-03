@@ -82,22 +82,24 @@
  position: sticky !important;
  top: 0 !important;
  z-index: 100 !important;
- background: rgba(255, 255, 255, 0.95) !important;
+ background: rgba(255, 255, 255, 0.96) !important;
  backdrop-filter: blur(12px);
  -webkit-backdrop-filter: blur(12px);
  border-bottom: 1px solid #e2e8f0 !important;
+ box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
  font-family: var(--font-body, 'Inter', system-ui, sans-serif);
  }
 
  .site-header .navbar {
- max-width: 1240px !important;
+ max-width: 1280px !important;
  margin: 0 auto !important;
- padding: 0.9rem 1.5rem !important;
+ padding: 0.7rem 1.5rem !important;
  display: flex !important;
  align-items: center !important;
  justify-content: space-between !important;
  gap: 1rem !important;
- min-height: 64px !important;
+ min-height: 66px !important;
+ position: relative;
  }
 
  .site-header a,
@@ -115,29 +117,32 @@
  .site-header .nav-links {
  display: flex;
  align-items: center;
- gap: 1.25rem;
+ gap: 1.15rem;
  }
 
  .site-header .nav-link {
- display: inline-block !important;
- padding: 0.4rem 0.2rem !important;
+ display: inline-flex !important;
+ align-items: center;
+ padding: 0.42rem 0.25rem !important;
  font-weight: 500 !important;
  color: #475569 !important;
- font-size: 0.95rem !important;
+ font-size: 0.92rem !important;
  line-height: 1.4 !important;
  white-space: nowrap !important;
  position: relative;
+ transition: color 0.15s ease;
  }
 
  .site-header .nav-link:hover,
  .site-header .nav-link.active {
  color: #4f46e5 !important;
+ font-weight: 600 !important;
  }
 
  .site-header .nav-actions {
  display: flex !important;
  align-items: center !important;
- gap: 0.6rem !important;
+ gap: 0.65rem !important;
  flex-shrink: 0;
  }
 
@@ -151,9 +156,9 @@
  }
 
  .site-header .btn-sm {
- padding: 0.4rem 0.85rem !important;
- font-size: 0.82rem !important;
- border-radius: 6px !important;
+ padding: 0.42rem 0.9rem !important;
+ font-size: 0.84rem !important;
+ border-radius: 8px !important;
  }
 
  .site-header .btn-secondary {
@@ -173,7 +178,7 @@
  background: linear-gradient(135deg, #4f46e5, #6366f1) !important;
  color: #ffffff !important;
  border: 1px solid transparent !important;
- box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25) !important;
+ box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22) !important;
  }
 
  .site-header .btn-primary:hover {
@@ -185,18 +190,344 @@
  display: contents;
  }
 
- @media (max-width: 768px) {
+ /* Modern Search Bar in Authenticated Header */
+ .edu-header-search {
+ display: flex;
+ align-items: center;
+ gap: 0.4rem;
+ background: #f8fafc;
+ border: 1px solid #e2e8f0;
+ border-radius: 9999px;
+ padding: 0.34rem 0.75rem;
+ width: 195px;
+ transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+ flex-shrink: 1;
+ }
+
+ .edu-header-search:focus-within {
+ background: #ffffff;
+ border-color: #4f46e5;
+ box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+ }
+
+ .edu-header-search svg {
+ color: #64748b;
+ flex-shrink: 0;
+ }
+
+ .edu-header-search input[type="search"] {
+ border: none !important;
+ background: transparent !important;
+ outline: none !important;
+ box-shadow: none !important;
+ width: 100%;
+ min-width: 0;
+ padding: 0 !important;
+ font-size: 0.85rem;
+ color: #0f172a;
+ font-family: inherit;
+ }
+
+ .edu-header-search input[type="search"]::placeholder {
+ color: #94a3b8;
+ }
+
+ /* Icon Buttons (Notifications & Cart) */
+ .edu-icon-btn {
+ position: relative;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ width: 38px;
+ height: 38px;
+ border-radius: 9999px;
+ background: #f8fafc;
+ border: 1px solid #e2e8f0;
+ color: #475569 !important;
+ transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+ flex-shrink: 0;
+ }
+
+ .edu-icon-btn:hover {
+ background: #eef2ff;
+ border-color: #c7d2fe;
+ color: #4f46e5 !important;
+ }
+
+ .edu-icon-count {
+ position: absolute;
+ top: -5px;
+ right: -5px;
+ min-width: 18px;
+ height: 18px;
+ padding: 0 5px;
+ border-radius: 9999px;
+ background: #64748b;
+ color: #ffffff;
+ font-size: 0.68rem;
+ font-weight: 700;
+ line-height: 18px;
+ text-align: center;
+ border: 2px solid #ffffff;
+ }
+
+ .edu-icon-count.has-items {
+ background: #4f46e5;
+ }
+
+ /* Modern Profile Dropdown Trigger & Menu */
+ .edu-profile-wrapper {
+ position: relative;
+ }
+
+ .edu-profile-trigger {
+ display: inline-flex;
+ align-items: center;
+ gap: 0.55rem;
+ padding: 0.28rem 0.7rem 0.28rem 0.32rem;
+ background: #ffffff;
+ border: 1px solid #e2e8f0;
+ border-radius: 9999px;
+ cursor: pointer;
+ font-family: inherit;
+ transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+ max-width: 260px;
+ }
+
+ .edu-profile-trigger:hover,
+ .edu-profile-trigger[aria-expanded="true"] {
+ border-color: #c7d2fe;
+ background: #f8fafc;
+ box-shadow: 0 2px 8px rgba(79, 70, 229, 0.08);
+ }
+
+ .edu-avatar-circle {
+ width: 32px;
+ height: 32px;
+ border-radius: 50%;
+ background: linear-gradient(135deg, #4f46e5, #6366f1);
+ color: #ffffff;
+ font-size: 0.84rem;
+ font-weight: 700;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ overflow: hidden;
+ flex-shrink: 0;
+ }
+
+ .edu-avatar-circle img {
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+ display: block;
+ }
+
+ .edu-profile-meta {
+ display: inline-flex;
+ align-items: center;
+ gap: 0.4rem;
+ min-width: 0;
+ }
+
+ .edu-profile-name {
+ font-size: 0.86rem;
+ font-weight: 600;
+ color: #0f172a;
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ max-width: 110px;
+ }
+
+ .edu-role-pill {
+ display: inline-block;
+ padding: 0.14rem 0.48rem;
+ border-radius: 9999px;
+ font-size: 0.65rem;
+ font-weight: 700;
+ letter-spacing: 0.04em;
+ text-transform: uppercase;
+ line-height: 1.3;
+ white-space: nowrap;
+ flex-shrink: 0;
+ }
+
+ .edu-role-student {
+ background: #eef2ff;
+ color: #4338ca;
+ border: 1px solid #c7d2fe;
+ }
+
+ .edu-role-instructor {
+ background: #ecfdf5;
+ color: #047857;
+ border: 1px solid #a7f3d0;
+ }
+
+ .edu-role-admin {
+ background: #fee2e2;
+ color: #b91c1c;
+ border: 1px solid #fecaca;
+ }
+
+ .edu-profile-chevron {
+ color: #64748b;
+ transition: transform 0.2s ease;
+ flex-shrink: 0;
+ }
+
+ .edu-profile-trigger[aria-expanded="true"] .edu-profile-chevron {
+ transform: rotate(180deg);
+ }
+
+ .edu-profile-dropdown {
+ position: absolute;
+ top: calc(100% + 0.55rem);
+ right: 0;
+ width: 268px;
+ background: #ffffff;
+ border: 1px solid #e2e8f0;
+ border-radius: 14px;
+ box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(15, 23, 42, 0.06);
+ padding: 0.5rem;
+ display: none;
+ z-index: 1050;
+ }
+
+ .edu-profile-dropdown.is-open {
+ display: block;
+ }
+
+ .edu-dropdown-header {
+ display: flex;
+ align-items: center;
+ gap: 0.7rem;
+ padding: 0.65rem 0.7rem 0.75rem;
+ border-bottom: 1px solid #f1f5f9;
+ margin-bottom: 0.35rem;
+ }
+
+ .edu-dropdown-user-info {
+ min-width: 0;
+ flex: 1;
+ }
+
+ .edu-dropdown-user-name {
+ font-size: 0.9rem;
+ font-weight: 700;
+ color: #0f172a;
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ margin-bottom: 0.2rem;
+ }
+
+ .edu-dropdown-user-email {
+ font-size: 0.75rem;
+ color: #64748b;
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ margin-bottom: 0.3rem;
+ }
+
+ .edu-dropdown-item {
+ display: flex;
+ align-items: center;
+ gap: 0.65rem;
+ width: 100%;
+ padding: 0.55rem 0.75rem;
+ border-radius: 9px;
+ font-size: 0.87rem;
+ font-weight: 500;
+ color: #334155 !important;
+ background: transparent;
+ border: none;
+ text-align: left;
+ cursor: pointer;
+ font-family: inherit;
+ transition: background-color 0.15s ease, color 0.15s ease;
+ text-decoration: none !important;
+ }
+
+ .edu-dropdown-item svg {
+ color: #64748b;
+ flex-shrink: 0;
+ }
+
+ .edu-dropdown-item:hover {
+ background: #f8fafc;
+ color: #4f46e5 !important;
+ }
+
+ .edu-dropdown-item:hover svg {
+ color: #4f46e5;
+ }
+
+ .edu-dropdown-divider {
+ height: 1px;
+ background: #f1f5f9;
+ margin: 0.35rem 0;
+ }
+
+ .edu-dropdown-logout {
+ color: #dc2626 !important;
+ font-weight: 600;
+ }
+
+ .edu-dropdown-logout svg {
+ color: #dc2626;
+ }
+
+ .edu-dropdown-logout:hover {
+ background: #fef2f2;
+ color: #b91c1c !important;
+ }
+
+ .mobile-nav-toggle {
+ display: none;
+ align-items: center;
+ gap: 0.4rem;
+ padding: 0.45rem 0.85rem;
+ border-radius: 8px;
+ background: #ffffff;
+ border: 1px solid #cbd5e1;
+ color: #1e293b;
+ font-size: 0.85rem;
+ font-weight: 600;
+ cursor: pointer;
+ font-family: inherit;
+ }
+
+ @media (max-width: 1120px) {
+ .edu-header-search {
+ width: 155px;
+ }
+ .site-header .nav-links {
+ gap: 0.85rem;
+ }
+ .edu-profile-name {
+ max-width: 85px;
+ }
+ }
+
+ @media (max-width: 960px) {
  .site-header .navbar {
  flex-wrap: wrap !important;
  gap: 0.75rem !important;
+ padding: 0.7rem 1rem !important;
+ }
+ .mobile-nav-toggle {
+ display: inline-flex;
  }
  .site-header .nav-collapse-menu {
  display: none;
  width: 100%;
  flex-direction: column;
- align-items: flex-start;
- gap: 1rem;
- padding-top: 0.75rem;
+ align-items: stretch;
+ gap: 0.9rem;
+ padding-top: 0.85rem;
  border-top: 1px solid #e2e8f0;
  }
  .site-header .nav-collapse-menu.is-open {
@@ -206,12 +537,37 @@
  width: 100%;
  flex-direction: column;
  align-items: flex-start;
- gap: 0.5rem;
+ gap: 0.35rem;
+ }
+ .edu-header-search {
+ width: 100%;
  }
  .site-header .nav-actions {
  width: 100%;
  justify-content: flex-start;
  flex-wrap: wrap;
+ gap: 0.75rem !important;
+ }
+ .edu-profile-wrapper {
+ margin-left: auto;
+ }
+ }
+
+ @media (max-width: 480px) {
+ .edu-profile-wrapper {
+ width: 100%;
+ margin-left: 0;
+ }
+ .edu-profile-trigger {
+ width: 100%;
+ justify-content: space-between;
+ max-width: none;
+ }
+ .edu-profile-dropdown {
+ position: static;
+ width: 100%;
+ margin-top: 0.5rem;
+ box-shadow: none;
  }
  }
  </style>
@@ -219,7 +575,7 @@
 <body>
 
  <header class="site-header">
- <nav class="navbar">
+ <nav class="navbar" aria-label="Primary Navigation">
  <a href="{% url 'home' %}" class="brand-logo" style="text-decoration: none !important; display: inline-flex; align-items: center; gap: 0.65rem;">
  <img src="{% static 'core/images/edulogo.png' %}?v=5.0" alt="EduLearn Logo" class="brand-logo-img" height="42" width="42" style="height: 42px !important; width: 42px !important; max-height: 42px !important; max-width: 42px !important; object-fit: contain !important; display: inline-block !important; vertical-align: middle !important; border-radius: 8px !important; flex-shrink: 0 !important;">
  <span style="text-decoration: none !important; font-size: 1.35rem; font-weight: 800; color: #1e293b; letter-spacing: -0.02em;">EduLearn</span>
@@ -233,62 +589,170 @@
  <ul class="nav-links">
  <li><a href="{% url 'home' %}" class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a></li>
  <li><a href="{% url 'course_list' %}" class="nav-link {% if request.resolver_match.url_name == 'course_list' %}active{% endif %}">Explore Courses</a></li>
+ {% if user.is_authenticated and nav_user_role == 'instructor' %}
+ <li><a href="{% url 'instructor_courses' %}" class="nav-link {% if 'instructor' in request.resolver_match.url_name and request.resolver_match.url_name != 'instructor_list' %}active{% endif %}">Instructor Portal</a></li>
+ <li><a href="{% url 'student_list' %}" class="nav-link {% if request.resolver_match.url_name == 'student_list' %}active{% endif %}">Students</a></li>
+ <li><a href="{% url 'about' %}" class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}">About Us</a></li>
+ {% elif user.is_authenticated and nav_user_role == 'admin' %}
  <li><a href="{% url 'instructor_list' %}" class="nav-link {% if request.resolver_match.url_name == 'instructor_list' %}active{% endif %}">Instructors</a></li>
  <li><a href="{% url 'student_list' %}" class="nav-link {% if request.resolver_match.url_name == 'student_list' %}active{% endif %}">Students</a></li>
  <li><a href="{% url 'about' %}" class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}">About Us</a></li>
- {% if user.is_authenticated and nav_user_role == 'instructor' %}
- <li><a href="{% url 'instructor_courses' %}" class="nav-link {% if 'instructor' in request.resolver_match.url_name and request.resolver_match.url_name != 'instructor_list' %}active{% endif %}">Instructor Portal</a></li>
- {% endif %}
- {% if user.is_authenticated and nav_user_role == 'admin' %}
  <li><a href="{% url 'admin_dashboard' %}" class="nav-link {% if 'admin' in request.resolver_match.url_name %}active{% endif %}">Admin Dashboard</a></li>
+ {% elif user.is_authenticated %}
+ <li><a href="{% url 'dashboard' %}" class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">My Learning</a></li>
+ <li><a href="{% url 'instructor_list' %}" class="nav-link {% if request.resolver_match.url_name == 'instructor_list' %}active{% endif %}">Instructors</a></li>
+ <li><a href="{% url 'about' %}" class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}">About Us</a></li>
+ {% else %}
+ <li><a href="{% url 'instructor_list' %}" class="nav-link {% if request.resolver_match.url_name == 'instructor_list' %}active{% endif %}">Instructors</a></li>
+ <li><a href="{% url 'student_list' %}" class="nav-link {% if request.resolver_match.url_name == 'student_list' %}active{% endif %}">Students</a></li>
+ <li><a href="{% url 'about' %}" class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}">About Us</a></li>
  {% endif %}
  </ul>
 
+ {% if user.is_authenticated %}
+ <form action="{% url 'course_list' %}" method="get" class="edu-header-search" role="search">
+ <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ <circle cx="11" cy="11" r="8"></circle>
+ <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+ </svg>
+ <input type="search" name="q" value="{% if search_query %}{{ search_query }}{% elif request.GET.q %}{{ request.GET.q }}{% endif %}" placeholder="Search courses..." aria-label="Search courses">
+ </form>
+ {% endif %}
+
  <div class="nav-actions">
  {% if user.is_authenticated %}
- <a href="{% url 'notifications_list' %}" class="cart-pill" title="View Notifications" style="text-decoration: none !important;">
- <span style="text-decoration: none !important;">Notifications</span>
- <span class="cart-badge">{{ nav_unread_notifications_count|default:"0" }}</span>
+ <a href="{% url 'notifications_list' %}" class="edu-icon-btn" title="Notifications" aria-label="Notifications ({{ nav_unread_notifications_count|default:'0' }} unread)">
+ <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+ <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+ </svg>
+ <span class="edu-icon-count {% if nav_unread_notifications_count > 0 %}has-items{% endif %}">{{ nav_unread_notifications_count|default:"0" }}</span>
  </a>
+
  {% if nav_user_role == 'student' or not nav_user_role %}
- <a href="{% url 'cart' %}" class="cart-pill" title="View Cart" style="text-decoration: none !important;">
- <span style="text-decoration: none !important;"> Cart</span>
- <span class="cart-badge">{{ nav_cart_count|default:"0" }}</span>
+ <a href="{% url 'cart' %}" class="edu-icon-btn" title="Shopping Cart" aria-label="Shopping Cart ({{ nav_cart_count|default:'0' }} items)">
+ <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ <circle cx="9" cy="21" r="1"></circle>
+ <circle cx="20" cy="21" r="1"></circle>
+ <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+ </svg>
+ <span class="edu-icon-count {% if nav_cart_count > 0 %}has-items{% endif %}">{{ nav_cart_count|default:"0" }}</span>
  </a>
  {% endif %}
 
- {% if nav_user_role == 'admin' %}
- <a href="{% url 'admin_dashboard' %}" class="user-badge" title="Administrator Dashboard" style="text-decoration: none !important;">
- <span style="text-decoration: none !important;"> {{ user.username }}</span>
- <span class="user-role-tag" style="background: #fee2e2; color: #b91c1c; font-weight: 700;">admin</span>
- </a>
- {% elif nav_user_role == 'instructor' %}
- <a href="{% url 'instructor_courses' %}" class="user-badge" title="Instructor Portal" style="display: inline-flex; align-items: center; gap: 0.45rem; text-decoration: none !important;">
+ <div class="edu-profile-wrapper" id="headerProfileWrapper">
+ <button type="button" class="edu-profile-trigger" id="headerProfileToggle" aria-expanded="false" aria-haspopup="true" aria-controls="headerProfileMenu">
+ <span class="edu-avatar-circle">
  {% if nav_profile_picture_url %}
- <img src="{{ nav_profile_picture_url }}" alt="{{ user.username }}" style="width: 22px; height: 22px; border-radius: 50%; object-fit: cover; border: 1.5px solid #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.15);">
+ <img src="{{ nav_profile_picture_url }}" alt="{{ user.get_full_name|default:user.username }}">
  {% else %}
-
+ {{ user.first_name|default:user.username|first|upper }}
  {% endif %}
- <span style="text-decoration: none !important;">{{ user.username }}</span>
- <span class="user-role-tag">{{ nav_user_role }}</span>
- </a>
- <a href="{% url 'instructor_profile' %}" class="btn btn-secondary btn-sm" title="My Faculty Profile">Profile</a>
+ </span>
+ <span class="edu-profile-meta">
+ <span class="edu-profile-name">{{ user.get_full_name|default:user.username }}</span>
+ {% if nav_user_role == 'instructor' %}
+ <span class="edu-role-pill edu-role-instructor">INSTRUCTOR</span>
+ {% elif nav_user_role == 'admin' %}
+ <span class="edu-role-pill edu-role-admin">ADMIN</span>
  {% else %}
- <a href="{% url 'dashboard' %}" class="user-badge" title="User Dashboard" style="display: inline-flex; align-items: center; gap: 0.45rem; text-decoration: none !important;">
+ <span class="edu-role-pill edu-role-student">STUDENT</span>
+ {% endif %}
+ </span>
+ <svg class="edu-profile-chevron" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ <polyline points="6 9 12 15 18 9"></polyline>
+ </svg>
+ </button>
+
+ <div class="edu-profile-dropdown" id="headerProfileMenu" role="menu" aria-labelledby="headerProfileToggle">
+ <div class="edu-dropdown-header">
+ <span class="edu-avatar-circle" style="width: 38px; height: 38px; font-size: 0.95rem;">
  {% if nav_profile_picture_url %}
- <img src="{{ nav_profile_picture_url }}" alt="{{ user.username }}" style="width: 22px; height: 22px; border-radius: 50%; object-fit: cover; border: 1.5px solid #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.15);">
+ <img src="{{ nav_profile_picture_url }}" alt="{{ user.get_full_name|default:user.username }}">
  {% else %}
+ {{ user.first_name|default:user.username|first|upper }}
+ {% endif %}
+ </span>
+ <div class="edu-dropdown-user-info">
+ <div class="edu-dropdown-user-name">{{ user.get_full_name|default:user.username }}</div>
+ {% if user.email %}
+ <div class="edu-dropdown-user-email">{{ user.email }}</div>
+ {% endif %}
+ {% if nav_user_role == 'instructor' %}
+ <span class="edu-role-pill edu-role-instructor">INSTRUCTOR</span>
+ {% elif nav_user_role == 'admin' %}
+ <span class="edu-role-pill edu-role-admin">ADMIN</span>
+ {% else %}
+ <span class="edu-role-pill edu-role-student">STUDENT</span>
+ {% endif %}
+ </div>
+ </div>
 
- {% endif %}
- <span style="text-decoration: none !important;">{{ user.username }}</span>
- {% if nav_user_role %}
- <span class="user-role-tag">{{ nav_user_role }}</span>
- {% endif %}
+ {% if nav_user_role == 'instructor' %}
+ <a href="{% url 'instructor_dashboard' %}" class="edu-dropdown-item" role="menuitem">
+ <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+ <span>Instructor Dashboard</span>
  </a>
- <a href="{% url 'student_profile' %}" class="btn btn-secondary btn-sm" title="My Profile">Profile</a>
+ <a href="{% url 'instructor_courses' %}" class="edu-dropdown-item" role="menuitem">
+ <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+ <span>My Courses</span>
+ </a>
+ <a href="{% url 'instructor_course_create' %}" class="edu-dropdown-item" role="menuitem">
+ <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+ <span>Create / Publish Course</span>
+ </a>
+ <a href="{% url 'instructor_profile' %}" class="edu-dropdown-item" role="menuitem">
+ <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+ <span>My Profile</span>
+ </a>
+ <a href="{% url 'instructor_profile_edit' %}" class="edu-dropdown-item" role="menuitem">
+ <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+ <span>Settings</span>
+ </a>
+ {% elif nav_user_role == 'admin' %}
+ <a href="{% url 'admin_dashboard' %}" class="edu-dropdown-item" role="menuitem">
+ <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+ <span>Admin Dashboard</span>
+ </a>
+ <a href="{% url 'dashboard' %}" class="edu-dropdown-item" role="menuitem">
+ <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+ <span>User Dashboard</span>
+ </a>
+ {% else %}
+ <a href="{% url 'dashboard' %}" class="edu-dropdown-item" role="menuitem">
+ <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+ <span>My Dashboard</span>
+ </a>
+ <a href="{% url 'dashboard' %}?tab=courses" class="edu-dropdown-item" role="menuitem">
+ <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+ <span>My Courses</span>
+ </a>
+ <a href="{% url 'student_profile' %}" class="edu-dropdown-item" role="menuitem">
+ <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+ <span>My Profile</span>
+ </a>
+ <a href="{% url 'student_profile_edit' %}" class="edu-dropdown-item" role="menuitem">
+ <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+ <span>Settings</span>
+ </a>
  {% endif %}
 
- <a href="{% url 'logout' %}" class="btn btn-secondary btn-sm">Logout</a>
+ <a href="{% url 'help_center' %}" class="edu-dropdown-item" role="menuitem">
+ <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+ <span>Help &amp; Support</span>
+ </a>
+
+ <div class="edu-dropdown-divider"></div>
+
+ <form method="post" action="{% url 'logout' %}" style="margin: 0;">
+ {% csrf_token %}
+ <button type="submit" class="edu-dropdown-item edu-dropdown-logout" role="menuitem">
+ <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+ <span>Logout</span>
+ </button>
+ </form>
+ </div>
+ </div>
  {% else %}
  <a href="{% url 'login' %}" class="btn btn-secondary btn-sm">Login</a>
  <a href="{% url 'register' %}" class="btn btn-primary btn-sm">Create Account</a>
@@ -484,6 +948,34 @@
  var isOpen = mainNavMenu.classList.toggle("is-open");
  mobileNavToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
  mobileNavToggle.textContent = isOpen ? "Close" : "Menu";
+ });
+ }
+
+ var profileToggle = document.getElementById("headerProfileToggle");
+ var profileMenu = document.getElementById("headerProfileMenu");
+ var profileWrapper = document.getElementById("headerProfileWrapper");
+ if (profileToggle && profileMenu && profileWrapper) {
+ function closeProfileMenu() {
+ profileMenu.classList.remove("is-open");
+ profileToggle.setAttribute("aria-expanded", "false");
+ }
+
+ profileToggle.addEventListener("click", function(e) {
+ e.stopPropagation();
+ var isOpen = profileMenu.classList.toggle("is-open");
+ profileToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+ });
+
+ document.addEventListener("click", function(e) {
+ if (!profileWrapper.contains(e.target)) {
+ closeProfileMenu();
+ }
+ });
+
+ document.addEventListener("keydown", function(e) {
+ if (e.key === "Escape") {
+ closeProfileMenu();
+ }
  });
  }
  });

@@ -263,7 +263,7 @@
               <input
                 type="text"
                 name="q"
-                placeholder="What skill or course are you looking for? (e.g. Django, Data Science)"
+                placeholder="What skill or course are you looking for?"
                 autocomplete="off"
                 aria-label="Search courses"
               >
@@ -349,27 +349,27 @@
         <div class="col">
           <div class="card h-100 rounded-4 overflow-hidden shadow-sm bg-white top-course-card">
             <div class="course-banner-{{ course.category|default:'other' }} px-4 py-3 d-flex justify-content-between align-items-center gap-2">
-              <span class="badge bg-white text-dark rounded-pill px-3 py-1 fw-semibold">
+              <span class="text-white small fw-bold text-uppercase" style="letter-spacing: 0.05em;">
                 {{ course.get_category_display }}
               </span>
               {% if course.duration %}
-              <span class="badge bg-dark bg-opacity-25 text-white rounded-pill px-3 py-1 fw-medium">
+              <span class="text-white-50 small fw-semibold" style="color: rgba(255, 255, 255, 0.92) !important;">
                 {{ course.duration }}
               </span>
               {% endif %}
             </div>
 
             <div class="card-body p-4 d-flex flex-column">
-              <div class="d-flex justify-content-between align-items-center gap-2 mb-2 flex-wrap">
-                <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-1 fw-semibold">
+              <div class="d-flex justify-content-between align-items-center gap-2 mb-2 flex-wrap small">
+                <span class="text-primary fw-semibold">
                   {{ course.top_enrolled_count }} Enrolled
                 </span>
                 {% if course.top_feedback_count > 0 %}
-                <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill px-3 py-1 fw-semibold">
+                <span class="fw-semibold" style="color: #b45309;">
                   {{ course.top_avg_rating|floatformat:1 }} / 5.0 ({{ course.top_feedback_count }})
                 </span>
                 {% else %}
-                <span class="badge bg-secondary-subtle text-secondary border rounded-pill px-3 py-1">
+                <span class="text-muted fw-medium">
                   New
                 </span>
                 {% endif %}
@@ -408,7 +408,7 @@
                 </a>
                 {% if user.is_authenticated %}
                   {% if course.course_id in enrolled_course_ids %}
-                  <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-1 fw-semibold text-nowrap">
+                  <span class="text-success small fw-semibold text-nowrap">
                     Enrolled
                   </span>
                   {% elif nav_user_role == 'student' or not nav_user_role %}
@@ -543,7 +543,7 @@
         <div class="col">
           <div class="card h-100 border rounded-4 p-4 shadow-sm bg-white d-flex flex-column">
             <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
-              <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill px-3 py-1 fw-bold">
+              <span class="small fw-semibold" style="color: #b45309;">
                 Rating: {{ fb.rating|floatformat:1 }} / 5.0
               </span>
               <span class="text-muted small">{{ fb.created_at|date:"d M Y" }}</span>

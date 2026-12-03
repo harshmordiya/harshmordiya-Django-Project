@@ -1485,6 +1485,81 @@ class StudentModelAndProfileTests(TestCase):
         self.student.refresh_from_db()
         self.assertFalse(bool(self.student.profile_picture))
 
+    def test_student_profile_edit_renders_security_password_card(self):
+        self.client.login(username="john_doe", password="securepassword123")
+        response = self.client.get(reverse("student_profile_edit"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Security &amp; Password")
+        self.assertContains(response, 'id="id_current_password"')
+        self.assertContains(response, 'id="id_new_password"')
+        self.assertContains(response, 'id="id_confirm_new_password"')
+        self.assertContains(response, "Update Password")
+
+    def test_student_change_password_validation_errors(self):
+        self.client.login(username="john_doe", password="securepassword123")
+
+        # 1. Incorrect current password
+        bad_current = self.client.post(reverse("student_profile_edit"), {
+            "form_action": "change_password",
+            "current_password": "wrongpassword",
+            "new_password": "StrongNewPassword!987",
+            "confirm_new_password": "StrongNewPassword!987",
+        })
+        self.assertEqual(bad_current.status_code, 200)
+        self.assertContains(bad_current, "Current password is incorrect.")
+        self.student_user.refresh_from_db()
+        self.assertTrue(self.student_user.check_password("securepassword123"))
+
+        # 2. Mismatched new passwords
+        mismatch = self.client.post(reverse("student_profile_edit"), {
+            "form_action": "change_password",
+            "current_password": "securepassword123",
+            "new_password": "StrongNewPassword!987",
+            "confirm_new_password": "DifferentPassword!123",
+        })
+        self.assertEqual(mismatch.status_code, 200)
+        self.assertContains(mismatch, "New password and Confirm New Password do not match.")
+        self.student_user.refresh_from_db()
+        self.assertTrue(self.student_user.check_password("securepassword123"))
+
+        # 3. Weak password blocked by Django validators
+        weak = self.client.post(reverse("student_profile_edit"), {
+            "form_action": "change_password",
+            "current_password": "securepassword123",
+            "new_password": "123",
+            "confirm_new_password": "123",
+        })
+        self.assertEqual(weak.status_code, 200)
+        self.student_user.refresh_from_db()
+        self.assertTrue(self.student_user.check_password("securepassword123"))
+
+    def test_student_change_password_success_keeps_session_active(self):
+        self.client.login(username="john_doe", password="securepassword123")
+        response = self.client.post(
+            reverse("student_profile_edit"),
+            {
+                "form_action": "change_password",
+                "current_password": "securepassword123",
+                "new_password": "EduLearnStrongPass!2026",
+                "confirm_new_password": "EduLearnStrongPass!2026",
+            },
+            follow=True,
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Your password has been updated successfully!")
+
+        self.student_user.refresh_from_db()
+        self.assertTrue(self.student_user.check_password("EduLearnStrongPass!2026"))
+        self.assertFalse(self.student_user.check_password("securepassword123"))
+
+        # Session stays authenticated after password update
+        profile_resp = self.client.get(reverse("student_profile"))
+        self.assertEqual(profile_resp.status_code, 200)
+
+        # Fresh login succeeds with new password
+        self.client.logout()
+        self.assertTrue(self.client.login(username="john_doe", password="EduLearnStrongPass!2026"))
+
 
 class ContactInstructorTests(TestCase):
     def setUp(self):

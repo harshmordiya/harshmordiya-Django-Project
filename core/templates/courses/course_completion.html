@@ -249,18 +249,16 @@
  position: relative;
  }
  .feedback-header-badge {
- display: inline-flex;
- align-items: center;
- gap: 0.4rem;
- background: #fef3c7;
- color: #92400e;
- padding: 0.35rem 0.85rem;
- border-radius: 9999px;
- font-size: 0.82rem;
+ display: block;
+ background: transparent;
+ color: #b45309;
+ padding: 0;
+ border-radius: 0;
+ font-size: 0.78rem;
  font-weight: 700;
  text-transform: uppercase;
- letter-spacing: 0.04em;
- margin-bottom: 0.75rem;
+ letter-spacing: 0.06em;
+ margin-bottom: 0.45rem;
  }
  .feedback-section-title {
  font-size: 1.4rem;
@@ -514,8 +512,8 @@
  </div>
 
  {% if user_feedback %}
- <span style="background: #dcfce7; color: #15803d; border: 1px solid #86efac; font-weight: 700; font-size: 0.85rem; padding: 0.45rem 1rem; border-radius: 9999px; display: inline-flex; align-items: center; gap: 0.4rem;">
-  Verified Review Submitted
+ <span style="color: #15803d; font-weight: 600; font-size: 0.85rem;">
+ Verified Review Submitted
  </span>
  {% endif %}
  </div>

@@ -60,17 +60,17 @@
  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
 }
 .form-hero-badge {
- background: #eef2ff;
+ background: transparent;
  color: #4338ca;
  font-weight: 700;
- font-size: 0.82rem;
- padding: 0.35rem 0.85rem;
- border-radius: 9999px;
- display: inline-flex;
- align-items: center;
- gap: 0.35rem;
- margin-bottom: 0.65rem;
- border: 1px solid #c7d2fe;
+ font-size: 0.8rem;
+ text-transform: uppercase;
+ letter-spacing: 0.05em;
+ padding: 0;
+ border-radius: 0;
+ display: block;
+ margin-bottom: 0.5rem;
+ border: none;
 }
 
 /* Form Controls */
@@ -275,28 +275,28 @@
 
  <div class="mb-3">
  <label for="{{ form.option_a.id_for_label }}" class="form-label fw-semibold text-slate-700">
- <span class="badge bg-secondary me-1 px-2 py-1">A</span> Choice A <span class="text-danger">*</span>
+ <span class="text-secondary fw-bold me-1">A.</span> Choice A <span class="text-danger">*</span>
  </label>
  {{ form.option_a }}
  </div>
 
  <div class="mb-3">
  <label for="{{ form.option_b.id_for_label }}" class="form-label fw-semibold text-slate-700">
- <span class="badge bg-secondary me-1 px-2 py-1">B</span> Choice B <span class="text-danger">*</span>
+ <span class="text-secondary fw-bold me-1">B.</span> Choice B <span class="text-danger">*</span>
  </label>
  {{ form.option_b }}
  </div>
 
  <div class="mb-3" id="groupOptionC">
  <label for="{{ form.option_c.id_for_label }}" class="form-label fw-semibold text-slate-700">
- <span class="badge bg-secondary me-1 px-2 py-1">C</span> Choice C
+ <span class="text-secondary fw-bold me-1">C.</span> Choice C
  </label>
  {{ form.option_c }}
  </div>
 
  <div class="mb-3" id="groupOptionD">
  <label for="{{ form.option_d.id_for_label }}" class="form-label fw-semibold text-slate-700">
- <span class="badge bg-secondary me-1 px-2 py-1">D</span> Choice D
+ <span class="text-secondary fw-bold me-1">D.</span> Choice D
  </label>
  {{ form.option_d }}
  </div>

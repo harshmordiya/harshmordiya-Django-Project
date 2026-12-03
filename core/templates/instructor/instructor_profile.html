@@ -283,16 +283,16 @@
  <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap;">
  <div>
  <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; flex-wrap: wrap;">
- <span class="badge-category" style="font-size: 0.75rem; padding: 0.15rem 0.55rem;">
+ <span style="color: var(--slate-500); font-size: 0.82rem; font-weight: 600;">
  {{ course.get_category_display }}
  </span>
  {% if course.is_active %}
- <span style="background: #dcfce7; color: #166534; font-size: 0.75rem; font-weight: 700; padding: 0.15rem 0.55rem; border-radius: 9999px;">
- Active
+ <span style="color: #15803d; font-size: 0.82rem; font-weight: 600;">
+ &middot; Active
  </span>
  {% else %}
- <span style="background: #f1f5f9; color: #475569; font-size: 0.75rem; font-weight: 700; padding: 0.15rem 0.55rem; border-radius: 9999px;">
- Draft
+ <span style="color: var(--slate-500); font-size: 0.82rem; font-weight: 600;">
+ &middot; Draft
  </span>
  {% endif %}
  </div>

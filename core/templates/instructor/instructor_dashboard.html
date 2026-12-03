@@ -16,12 +16,12 @@
  <h1 style="font-size: 2rem; font-weight: 800; color: var(--slate-900); margin: 0;">
  {{ instructor.first_name }} {{ instructor.last_name }}
  </h1>
- <span class="badge-category" style="background: var(--primary-light); color: var(--primary-dark); font-size: 0.8rem;">
+ <span style="color: var(--primary); font-weight: 600; font-size: 0.85rem;">
  Instructor
  </span>
  {% if instructor.specialization %}
- <span class="badge-category" style="background: #e0e7ff; color: #3730a3; font-size: 0.8rem;">
- {{ instructor.specialization }}
+ <span style="color: var(--slate-500); font-weight: 500; font-size: 0.85rem;">
+ &middot; {{ instructor.specialization }}
  </span>
  {% endif %}
  </div>
@@ -139,7 +139,7 @@
  </td>
 
  <td style="padding: 1.25rem 1.25rem;">
- <span class="badge-category" style="font-size: 0.72rem;">
+ <span style="color: var(--slate-600); font-size: 0.85rem; font-weight: 500;">
  {{ course.get_category_display }}
  </span>
  </td>

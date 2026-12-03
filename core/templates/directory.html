@@ -123,10 +123,12 @@
  font-size: 1.15rem;
 }
 .directory-count-badge {
- padding: 0.25rem 0.65rem;
- border-radius: var(--radius-full);
- font-size: 0.75rem;
- font-weight: 700;
+ padding: 0;
+ border-radius: 0;
+ font-size: 0.85rem;
+ font-weight: 500;
+ color: var(--slate-500);
+ background: transparent !important;
 }
 
 /* Grid & Cards */
@@ -227,26 +229,24 @@
  font-family: var(--font-heading);
 }
 .member-badge {
- display: inline-block;
- padding: 0.25rem 0.65rem;
- border-radius: var(--radius-full);
- font-size: 0.75rem;
- font-weight: 700;
- background: var(--primary-light);
- color: var(--primary-dark);
- margin-bottom: 0.85rem;
- align-self: flex-start;
+ display: block;
+ padding: 0;
+ border-radius: 0;
+ font-size: 0.82rem;
+ font-weight: 600;
+ background: transparent;
+ color: var(--primary);
+ margin-bottom: 0.65rem;
 }
 .member-badge-student {
- display: inline-block;
- padding: 0.25rem 0.65rem;
- border-radius: var(--radius-full);
- font-size: 0.75rem;
- font-weight: 700;
- background: #ecfdf5;
- color: #065f46;
- margin-bottom: 0.85rem;
- align-self: flex-start;
+ display: block;
+ padding: 0;
+ border-radius: 0;
+ font-size: 0.82rem;
+ font-weight: 600;
+ background: transparent;
+ color: var(--slate-500);
+ margin-bottom: 0.65rem;
 }
 .member-meta {
  display: flex;
@@ -373,7 +373,7 @@
  <h2 class="directory-section-title">
  Registered Instructors
  </h2>
- <span class="directory-count-badge" style="background: var(--primary-light); color: var(--primary-dark);">
+ <span class="directory-count-badge">
  {{ instructors|length }} Found
  </span>
  </div>
@@ -462,7 +462,7 @@
 
  Registered Students
  </h2>
- <span class="directory-count-badge" style="background: #ecfdf5; color: #065f46;">
+ <span class="directory-count-badge">
  {{ students|length }} Found
  </span>
  </div>

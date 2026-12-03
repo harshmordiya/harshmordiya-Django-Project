@@ -39,8 +39,8 @@
  ₹{{ total_volume|floatformat:2 }}
  </div>
  <div class="admin-stat-footer">
- <span class="badge bg-light text-secondary border rounded-pill px-2 py-1">All Orders</span>
- <span class="text-muted small">Cart checkouts</span>
+ <span class="text-secondary small fw-medium">All Orders</span>
+ <span class="text-muted small">&middot; Cart checkouts</span>
  </div>
  </div>
 
@@ -52,8 +52,8 @@
  {{ paid_tx }}
  </div>
  <div class="admin-stat-footer">
- <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-1">Paid Orders</span>
- <span class="text-muted small">Completed payments</span>
+ <span class="text-primary small fw-medium">Paid Orders</span>
+ <span class="text-muted small">&middot; Completed payments</span>
  </div>
  </div>
 
@@ -65,8 +65,8 @@
  {{ total_tx }}
  </div>
  <div class="admin-stat-footer">
- <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2 py-1">Gateway Records</span>
- <span class="text-muted small">Total attempts</span>
+ <span class="text-secondary small fw-medium">Gateway Records</span>
+ <span class="text-muted small">&middot; Total attempts</span>
  </div>
  </div>
  </div>
@@ -106,7 +106,7 @@
  <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
  <div class="fw-bold text-dark d-flex align-items-center gap-2">
  <span>Transaction History</span>
- <span class="badge bg-light text-muted border rounded-pill">{{ payments|length }} records</span>
+ <span class="text-muted small fw-normal">{{ payments|length }} records</span>
  </div>
  <div class="text-muted small">
  All records backed by live Razorpay payment orders
@@ -131,7 +131,7 @@
  {% for pay in payments %}
  <tr>
  <td>
- <span class="badge bg-light text-secondary border rounded-pill px-2 py-1">
+ <span class="text-muted small fw-medium">
  #{{ pay.payment_id }}
  </span>
  </td>
@@ -170,15 +170,15 @@
 
  <td>
  {% if pay.status == 'paid' or pay.status == 'verified' or pay.status == 'captured' or pay.status == 'success' %}
- <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-1 fw-semibold">
+ <span class="text-success fw-medium">
  {{ pay.status|title }}
  </span>
  {% elif pay.status == 'created' %}
- <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill px-3 py-1">
+ <span class="fw-medium" style="color: #d97706;">
  Created
  </span>
  {% else %}
- <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-3 py-1">
+ <span class="text-danger fw-medium">
  {{ pay.status|title }}
  </span>
  {% endif %}

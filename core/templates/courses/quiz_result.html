@@ -24,18 +24,18 @@
  <div style="display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap;">
  <div>
  {% if attempt.passed %}
- <span class="badge" style="background: #dcfce7; color: #15803d; font-size: 0.82rem; font-weight: 700; padding: 0.4rem 0.85rem; border-radius: 9999px; display: inline-flex; align-items: center; gap: 0.35rem;">
- <span>Passed Assessment</span>
+ <span style="color: #15803d; font-size: 0.84rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">
+ Passed Assessment
  </span>
- <h1 style="font-size: 2rem; font-weight: 800; color: var(--slate-900); margin: 0.75rem 0 0.35rem 0;">
+ <h1 style="font-size: 2rem; font-weight: 800; color: var(--slate-900); margin: 0.5rem 0 0.35rem 0;">
  Congratulations! You Passed.
  </h1>
  <p style="color: var(--slate-600); margin: 0; font-size: 0.95rem;">
  You have successfully met the passing criteria for <strong>{{ quiz.title }}</strong>.
  </p>
  {% else %}
- <span class="badge" style="background: #fee2e2; color: #b91c1c; font-size: 0.82rem; font-weight: 700; padding: 0.4rem 0.85rem; border-radius: 9999px; display: inline-flex; align-items: center; gap: 0.35rem;">
- <span>Did Not Pass</span>
+ <span style="color: #b91c1c; font-size: 0.84rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">
+ Did Not Pass
  </span>
  <h1 style="font-size: 2rem; font-weight: 800; color: var(--slate-900); margin: 0.75rem 0 0.35rem 0;">
  Keep Learning & Try Again!
@@ -110,12 +110,12 @@
  Question {{ forloop.counter }} of {{ total_questions }}
  </span>
  {% if item.is_correct %}
- <span class="badge" style="background: #dcfce7; color: #15803d; font-weight: 700; font-size: 0.75rem; padding: 0.25rem 0.65rem; border-radius: 9999px;">
- Correct (+{{ item.question.marks }} pt{{ item.question.marks|pluralize }})
+ <span style="color: #15803d; font-weight: 600; font-size: 0.82rem;">
+ &middot; Correct (+{{ item.question.marks }} pt{{ item.question.marks|pluralize }})
  </span>
  {% else %}
- <span class="badge" style="background: #fee2e2; color: #b91c1c; font-weight: 700; font-size: 0.75rem; padding: 0.25rem 0.65rem; border-radius: 9999px;">
- Incorrect (0 pts)
+ <span style="color: #b91c1c; font-weight: 600; font-size: 0.82rem;">
+ &middot; Incorrect (0 pts)
  </span>
  {% endif %}
  </div>
@@ -149,11 +149,11 @@
 
  <div>
  {% if opt.code == item.correct_answer and opt.code == item.chosen %}
- <span class="badge bg-success" style="font-size: 0.75rem;">Your Correct Answer </span>
+ <span style="color: #15803d; font-weight: 700; font-size: 0.8rem;">Your Correct Answer</span>
  {% elif opt.code == item.correct_answer %}
- <span class="badge bg-success" style="font-size: 0.75rem;">Correct Answer Key</span>
+ <span style="color: #15803d; font-weight: 700; font-size: 0.8rem;">Correct Answer Key</span>
  {% elif opt.code == item.chosen %}
- <span class="badge bg-danger" style="font-size: 0.75rem;">Your Selected Answer </span>
+ <span style="color: #b91c1c; font-weight: 700; font-size: 0.8rem;">Your Selected Answer</span>
  {% endif %}
  </div>
  </div>

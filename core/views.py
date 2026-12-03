@@ -6,7 +6,7 @@ import razorpay
 from decimal import Decimal
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import Http404
-from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth import authenticate, login, logout, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.core.mail import send_mail
@@ -22,7 +22,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.urls import reverse
 from .models import Quiz
 
-from .forms import RegistrationForm, CourseForm, CourseContentForm, StudentProfileForm, InstructorProfileForm, ContactInstructorForm, InstructorReplyForm, QuizForm, QuestionForm, FeedbackForm
+from .forms import RegistrationForm, CourseForm, CourseContentForm, StudentProfileForm, StudentPasswordChangeForm, InstructorProfileForm, ContactInstructorForm, InstructorReplyForm, QuizForm, QuestionForm, FeedbackForm
 from .models import Cart, Course, CourseContent, PasswordResetOTP, Student, UserProfile, Payment, Enrollment, Instructor, InstructorMessage, Quiz, Question, QuizAttempt, Feedback, Notification
 from .email_utils import (
     send_payment_confirmation_email,
@@ -474,8 +474,19 @@ def student_profile_edit_view(request):
         messages.error(request, "Student profile not found.")
         return redirect("dashboard")
 
-    if request.method == "POST":
+    if request.method == "POST" and request.POST.get("form_action") == "change_password":
+        form = StudentProfileForm(instance=student, user=request.user)
+        password_form = StudentPasswordChangeForm(request.POST, user=request.user)
+        if password_form.is_valid():
+            password_form.save()
+            update_session_auth_hash(request, request.user)
+            messages.success(request, "Your password has been updated successfully!")
+            return redirect("student_profile_edit")
+        else:
+            messages.error(request, "Please correct the password errors below and try again.")
+    elif request.method == "POST":
         form = StudentProfileForm(request.POST, request.FILES, instance=student, user=request.user)
+        password_form = StudentPasswordChangeForm(user=request.user)
         if form.is_valid():
             form.save()
             messages.success(request, "Your student profile has been updated successfully!")
@@ -484,12 +495,14 @@ def student_profile_edit_view(request):
             messages.error(request, "Please review the highlighted errors below and try again.")
     else:
         form = StudentProfileForm(instance=student, user=request.user)
+        password_form = StudentPasswordChangeForm(user=request.user)
 
     return render(
         request,
         "student_profile_edit.html",
         {
             "form": form,
+            "password_form": password_form,
             "student": student,
         }
     )

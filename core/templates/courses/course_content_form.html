@@ -203,8 +203,8 @@
  {{ form.is_free_preview }}
  <label class="form-check-label fw-bold text-dark cursor-pointer mb-0" for="{{ form.is_free_preview.id_for_label }}">
  Enable Free Preview
- <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle rounded-pill ms-2" style="font-size: 0.72rem;">
- Recommended for Lesson 1
+ <span class="text-success fw-medium ms-2" style="font-size: 0.78rem;">
+ (Recommended for Lesson 1)
  </span>
  </label>
  </div>
@@ -274,7 +274,7 @@
  <span class="format-pill">Word (.docx)</span>
  <span class="format-pill">Text (.txt)</span>
  <span class="format-pill">Slides (.pptx)</span>
- <span class="badge bg-secondary-subtle text-secondary rounded-pill ms-auto">
+ <span class="small text-muted ms-auto">
  Max File Size: 50 MB
  </span>
  </div>
@@ -343,13 +343,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
  if (val.includes('youtube.com') || val.includes('youtu.be')) {
  statusBox.style.display = 'block';
- statusBox.innerHTML = '<span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-3 py-1">YouTube Lecture Link Detected</span>';
+ statusBox.innerHTML = '<span class="small fw-semibold text-danger">YouTube Lecture Link Detected</span>';
  } else if (val.includes('vimeo.com')) {
  statusBox.style.display = 'block';
- statusBox.innerHTML = '<span class="badge bg-info-subtle text-info-emphasis border border-info-subtle rounded-pill px-3 py-1">Vimeo Video Link Detected</span>';
+ statusBox.innerHTML = '<span class="small fw-semibold text-info-emphasis">Vimeo Video Link Detected</span>';
  } else if (val.endsWith('.mp4') || val.endsWith('.webm')) {
  statusBox.style.display = 'block';
- statusBox.innerHTML = '<span class="badge bg-success-subtle text-success-emphasis border border-success-subtle rounded-pill px-3 py-1">Direct Video Stream Detected</span>';
+ statusBox.innerHTML = '<span class="small fw-semibold text-success">Direct Video Stream Detected</span>';
  } else {
  statusBox.style.display = 'none';
  }

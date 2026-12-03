@@ -17,7 +17,7 @@
  <div class="cart-card">
  <div style="padding-bottom: 1rem; border-bottom: 1px solid var(--slate-200); font-weight: 700; color: var(--slate-900); display: flex; align-items: center; justify-content: space-between;">
  <span>Courses in Cart ({{ cart_items|length }})</span>
- <span class="badge" style="background: #e0e7ff; color: #4338ca; font-weight: 700; font-size: 0.8rem; border-radius: 9999px; padding: 0.3rem 0.75rem;">
+ <span style="color: var(--slate-500); font-weight: 500; font-size: 0.85rem;">
  {{ cart_items|length }} Item{{ cart_items|length|pluralize }}
  </span>
  </div>
@@ -31,7 +31,7 @@
  </a>
  </div>
  <div class="cart-item-meta" style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; margin-top: 0.35rem;">
- <span class="badge-category" style="font-size: 0.72rem; padding: 0.2rem 0.55rem;">
+ <span style="font-size: 0.8rem; font-weight: 600; color: var(--slate-600);">
  {{ item.course.get_category_display }}
  </span>
  <span style="display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.82rem; color: var(--slate-500);">

@@ -115,15 +115,15 @@ document.addEventListener("DOMContentLoaded", function() {
  </h1>
  <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
  {% if is_admin or user_role == 'admin' or profile.role == 'admin' %}
- <span class="badge-category" style="background: #fee2e2; color: #b91c1c; font-weight: 700; border: 1px solid #fecaca;">
+ <span style="color: #b91c1c; font-weight: 600; font-size: 0.88rem;">
  Role: Administrator
  </span>
  {% elif user_role == 'instructor' or profile.role == 'instructor' %}
- <span class="badge-category" style="background: #e0e7ff; color: #3730a3; font-weight: 700;">
+ <span style="color: #4338ca; font-weight: 600; font-size: 0.88rem;">
  Role: Instructor
  </span>
  {% else %}
- <span class="badge-category" style="background: var(--primary-light); color: var(--primary-dark);">
+ <span style="color: var(--primary); font-weight: 600; font-size: 0.88rem;">
  Role: Student
  </span>
  {% endif %}
@@ -290,7 +290,7 @@ document.addEventListener("DOMContentLoaded", function() {
  </div>
  </div>
  <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem; flex-shrink: 0;">
- <span class="badge-status status-{{ act.status }}" style="font-size: 0.72rem; padding: 0.2rem 0.55rem;">
+ <span class="status-{{ act.status }}" style="background: transparent; border: none; font-size: 0.78rem; font-weight: 600;">
  {{ act.get_status_display }}
  </span>
  <span style="font-size: 0.75rem; color: var(--slate-400);">
@@ -320,7 +320,7 @@ document.addEventListener("DOMContentLoaded", function() {
  </div>
  <div style="display: flex; align-items: center; gap: 0.5rem;">
  {% if instructor_unread_messages_count > 0 %}
- <span class="badge" style="background: #ef4444; color: white; border-radius: 9999px; font-size: 0.72rem; padding: 0.25rem 0.6rem;">
+ <span style="color: #dc2626; font-weight: 600; font-size: 0.8rem;">
  {{ instructor_unread_messages_count }} New
  </span>
  {% endif %}
@@ -335,27 +335,27 @@ document.addEventListener("DOMContentLoaded", function() {
  {% for msg in instructor_recent_messages %}
  <div style="display: flex; flex-direction: column; gap: 0.4rem; padding: 0.85rem; background: var(--slate-50); border-radius: var(--radius-md); border: 1px solid var(--slate-100);">
  <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
- <div style="display: flex; align-items: center; gap: 0.5rem; min-width: 0;">
+ <div style="display: flex; align-items: center; gap: 0.5rem; min-width: 0; flex-wrap: wrap;">
  <span style="font-weight: 700; font-size: 0.92rem; color: var(--slate-900);">
  {{ msg.sender_name }}
  </span>
  {% if msg.course %}
- <span class="badge-category" style="font-size: 0.68rem; padding: 0.15rem 0.5rem;">
- {{ msg.course.title|truncatechars:20 }}
+ <span style="font-size: 0.78rem; color: var(--slate-500); font-weight: 500;">
+ &middot; {{ msg.course.title|truncatechars:20 }}
  </span>
  {% endif %}
  </div>
  <div style="display: flex; align-items: center; gap: 0.35rem; flex-shrink: 0;">
  {% if msg.is_replied %}
- <span class="badge" style="background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; font-size: 0.7rem; padding: 0.2rem 0.5rem; border-radius: 9999px;">
+ <span style="color: #15803d; font-size: 0.78rem; font-weight: 600;">
  Replied
  </span>
  {% elif not msg.is_read %}
- <span class="badge" style="background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; font-size: 0.7rem; padding: 0.2rem 0.5rem; border-radius: 9999px;">
+ <span style="color: #b91c1c; font-size: 0.78rem; font-weight: 600;">
  Unread
  </span>
  {% else %}
- <span class="badge" style="background: #f1f5f9; color: #475569; font-size: 0.7rem; padding: 0.2rem 0.5rem; border-radius: 9999px;">
+ <span style="color: #64748b; font-size: 0.78rem; font-weight: 500;">
  Read
  </span>
  {% endif %}
@@ -396,7 +396,7 @@ document.addEventListener("DOMContentLoaded", function() {
  </p>
  </div>
  <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
- <span class="badge-category" style="background: var(--primary-light); color: var(--primary-dark); font-size: 0.8rem;">
+ <span style="color: var(--slate-600); font-weight: 600; font-size: 0.85rem;">
  {{ total_authored }} {{ total_authored|pluralize:"Course,Courses" }} Created
  </span>
  <a href="{% url 'instructor_course_create' %}" class="btn btn-primary btn-sm">
@@ -492,7 +492,7 @@ document.addEventListener("DOMContentLoaded", function() {
  Courses you are studying as a student.
  </p>
  </div>
- <span class="badge-category" style="background: var(--primary-light); color: var(--primary-dark); font-size: 0.8rem;">
+ <span style="color: var(--slate-600); font-weight: 600; font-size: 0.85rem;">
  {{ total_enrolled }} {{ total_enrolled|pluralize:"Course,Courses" }} Enrolled
  </span>
  </div>
@@ -576,7 +576,7 @@ document.addEventListener("DOMContentLoaded", function() {
  Track your assessment performance, review answers, and retake quizzes.
  </p>
  </div>
- <span class="badge" style="background: #e0e7ff; color: #4338ca; font-weight: 700; font-size: 0.8rem; padding: 0.35rem 0.75rem; border-radius: 9999px;">
+ <span style="color: var(--slate-600); font-weight: 600; font-size: 0.85rem;">
  {{ student_recent_quiz_attempts|length }} Attempt{{ student_recent_quiz_attempts|length|pluralize }}
  </span>
  </div>
@@ -597,9 +597,9 @@ document.addEventListener("DOMContentLoaded", function() {
  {{ att.percentage|floatformat:0 }}%
  </span>
  {% if att.passed %}
- <span class="badge" style="background: #dcfce7; color: #15803d; font-size: 0.75rem; padding: 0.25rem 0.65rem; border-radius: 9999px;"> Passed</span>
+ <span style="color: #15803d; font-size: 0.82rem; font-weight: 600;">Passed</span>
  {% else %}
- <span class="badge" style="background: #fee2e2; color: #b91c1c; font-size: 0.75rem; padding: 0.25rem 0.65rem; border-radius: 9999px;"> Retake Needed</span>
+ <span style="color: #b91c1c; font-size: 0.82rem; font-weight: 600;">Retake Needed</span>
  {% endif %}
  <a href="{% url 'quiz_result' att.attempt_id %}" class="btn btn-outline btn-sm" style="font-size: 0.8rem; padding: 0.3rem 0.75rem;">
  Review Answers →
@@ -689,7 +689,7 @@ document.addEventListener("DOMContentLoaded", function() {
  <h3 style="font-size: 1.15rem; color: var(--slate-800); margin: 0;">
  My Personal Enrolled Courses (Learner Preview)
  </h3>
- <span class="badge-category" style="background: var(--primary-light); color: var(--primary-dark); font-size: 0.8rem;">
+ <span style="color: var(--slate-600); font-weight: 600; font-size: 0.85rem;">
  {{ total_enrolled }} {{ total_enrolled|pluralize:"Course,Courses" }} Enrolled
  </span>
  </div>
@@ -761,7 +761,7 @@ document.addEventListener("DOMContentLoaded", function() {
  </p>
  </div>
  {% if enrollments %}
- <span class="badge-category" style="background: var(--primary-light); color: var(--primary-dark); font-size: 0.8rem;">
+ <span style="color: var(--slate-600); font-weight: 600; font-size: 0.85rem;">
  {{ total_enrolled }} {{ total_enrolled|pluralize:"Course,Courses" }} Enrolled
  </span>
  {% endif %}
@@ -866,7 +866,7 @@ document.addEventListener("DOMContentLoaded", function() {
  {% endif %}
  </h4>
  {% if enrollment.feedback %}
- <span style="font-size: 0.76rem; color: #15803d; font-weight: 600; background: #dcfce7; padding: 0.22rem 0.6rem; border-radius: 999px;">Submitted</span>
+ <span style="font-size: 0.8rem; color: #15803d; font-weight: 600;">Submitted</span>
  {% endif %}
  </div>
 
@@ -930,13 +930,13 @@ document.addEventListener("DOMContentLoaded", function() {
  </p>
  </div>
  {% if sent_messages %}
- <div style="display: flex; align-items: center; gap: 0.5rem;">
- <span class="badge-category" style="background: var(--slate-100); color: var(--slate-700); font-size: 0.8rem;">
+ <div style="display: flex; align-items: center; gap: 0.65rem;">
+ <span style="color: var(--slate-600); font-weight: 600; font-size: 0.84rem;">
  {{ sent_messages_count }} {{ sent_messages_count|pluralize:"Message,Messages" }}
  </span>
  {% if replied_messages_count > 0 %}
- <span class="tab-subbadge" style="font-size: 0.8rem; padding: 0.25rem 0.65rem;">
- {{ replied_messages_count }} Replied
+ <span style="color: #15803d; font-weight: 600; font-size: 0.84rem;">
+ &middot; {{ replied_messages_count }} Replied
  </span>
  {% endif %}
  </div>
@@ -954,12 +954,12 @@ document.addEventListener("DOMContentLoaded", function() {
  To: {{ msg.instructor.full_name }}
  </span>
  {% if msg.course %}
- <span class="badge-category" style="font-size: 0.75rem; padding: 0.15rem 0.55rem; background: #e0e7ff; color: #3730a3;">
- {{ msg.course.title }}
+ <span style="font-size: 0.8rem; color: var(--primary); font-weight: 600;">
+ &middot; {{ msg.course.title }}
  </span>
  {% else %}
- <span class="badge-category" style="font-size: 0.75rem; padding: 0.15rem 0.55rem; background: var(--slate-100); color: var(--slate-600);">
- General Inquiry
+ <span style="font-size: 0.8rem; color: var(--slate-500); font-weight: 500;">
+ &middot; General Inquiry
  </span>
  {% endif %}
  </div>
@@ -971,15 +971,15 @@ document.addEventListener("DOMContentLoaded", function() {
 
  <div>
  {% if msg.reply_text %}
- <span style="background: #dcfce7; color: #166534; font-weight: 700; padding: 0.3rem 0.75rem; border-radius: 9999px; font-size: 0.8rem; display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid #86efac;">
+ <span style="color: #15803d; font-weight: 600; font-size: 0.84rem;">
  Replied
  </span>
  {% elif msg.is_read %}
- <span style="background: #e0f2fe; color: #0369a1; font-weight: 700; padding: 0.3rem 0.75rem; border-radius: 9999px; font-size: 0.8rem; display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid #bae6fd;">
+ <span style="color: #0369a1; font-weight: 600; font-size: 0.84rem;">
  Read by Instructor
  </span>
  {% else %}
- <span style="background: #fef3c7; color: #92400e; font-weight: 700; padding: 0.3rem 0.75rem; border-radius: 9999px; font-size: 0.8rem; display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid #fde68a;">
+ <span style="color: #b45309; font-weight: 600; font-size: 0.84rem;">
  Delivered (Unread)
  </span>
  {% endif %}
@@ -1069,30 +1069,27 @@ document.addEventListener("DOMContentLoaded", function() {
  font-weight: 700;
  }
  .tab-badge {
- display: inline-flex;
- align-items: center;
- justify-content: center;
- background: var(--slate-100);
- color: var(--slate-700);
- padding: 0.15rem 0.5rem;
- border-radius: 9999px;
- font-size: 0.78rem;
- font-weight: 700;
+ display: inline;
+ background: transparent;
+ color: var(--slate-500);
+ padding: 0;
+ border-radius: 0;
+ font-size: 0.85rem;
+ font-weight: 600;
  }
  .dashboard-tab-btn.active .tab-badge {
- background: var(--primary-light);
- color: var(--primary-dark);
+ background: transparent;
+ color: var(--primary);
  }
  .tab-subbadge {
- display: inline-flex;
- align-items: center;
- background: #dcfce7;
- color: #166534;
- padding: 0.15rem 0.5rem;
- border-radius: 9999px;
- font-size: 0.72rem;
- font-weight: 700;
- border: 1px solid #bbf7d0;
+ display: inline;
+ background: transparent;
+ color: #15803d;
+ padding: 0;
+ border-radius: 0;
+ font-size: 0.82rem;
+ font-weight: 600;
+ border: none;
  }
  </style>
 

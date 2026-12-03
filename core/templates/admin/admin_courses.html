@@ -78,7 +78,7 @@
  <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
  <div class="fw-bold text-dark d-flex align-items-center gap-2">
  <span>Course Directory</span>
- <span class="badge bg-light text-muted border rounded-pill">{{ courses|length }} displaying</span>
+ <span class="text-muted small fw-normal">{{ courses|length }} displaying</span>
  </div>
  <div class="text-muted small">
  Showing live catalog courses from database
@@ -115,7 +115,7 @@
  {% for course in courses %}
  <tr>
  <td>
- <span class="badge bg-light text-secondary border rounded-pill px-2 py-1">
+ <span class="text-muted small fw-medium">
  #{{ course.course_id }}
  </span>
  </td>
@@ -123,17 +123,17 @@
  <td>
  <a href="{% url 'course_detail' course.course_id %}" target="_blank" class="fw-bold text-dark text-decoration-none fs-6 mb-1 d-inline-block hover-primary" title="Click to view public course page">{{ course.title }}</a>
  <div class="d-flex align-items-center gap-2 flex-wrap">
- <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2 py-1" style="font-size: 0.72rem;">
+ <span class="text-muted small" style="font-size: 0.78rem;">
  {{ course.get_category_display }}
  </span>
  {% if course.duration %}
  <span class="text-muted small" style="font-size: 0.75rem;">
- {{ course.duration }}
+ &middot; {{ course.duration }}
  </span>
  {% endif %}
  {% if course.feedback_count > 0 %}
- <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill px-2 py-1 fw-bold" style="font-size: 0.72rem;">
- {{ course.average_rating }} ({{ course.feedback_count }})
+ <span class="small fw-semibold" style="color: #b45309; font-size: 0.78rem;">
+ &middot; {{ course.average_rating }} ({{ course.feedback_count }})
  </span>
  {% endif %}
  </div>
@@ -144,7 +144,7 @@
  <div class="fw-semibold text-dark">{{ course.instructor.first_name }} {{ course.instructor.last_name }}</div>
  <div class="text-muted small" style="font-size: 0.78rem;">{{ course.instructor.email }}</div>
  {% else %}
- <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill px-2 py-1">
+ <span class="fw-medium" style="color: #d97706;">
  Unassigned
  </span>
  {% endif %}
@@ -161,18 +161,18 @@
  </td>
 
  <td>
- <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-1 fw-bold">
+ <span class="fw-medium text-dark">
  {{ course.active_enrollments }} Enrolled
  </span>
  </td>
 
  <td>
  {% if course.is_active %}
- <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-1 fw-semibold">
+ <span class="fw-medium text-success">
  Active
  </span>
  {% else %}
- <span class="badge bg-secondary-subtle text-secondary border rounded-pill px-3 py-1">
+ <span class="fw-medium text-secondary">
  Draft
  </span>
  {% endif %}

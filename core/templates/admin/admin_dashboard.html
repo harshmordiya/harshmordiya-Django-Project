@@ -157,6 +157,43 @@
  color: #64748b;
  margin-top: 0.15rem;
 }
+
+.overview-category-text {
+ font-size: 0.82rem;
+ font-weight: 400;
+ color: #64748b;
+ margin-top: 0.15rem;
+}
+.overview-enrolled-text {
+ font-size: 0.88rem;
+ font-weight: 500;
+ color: #0f172a;
+}
+.overview-text-green {
+ font-size: 0.88rem;
+ font-weight: 500;
+ color: #15803d;
+}
+.overview-text-muted {
+ font-size: 0.88rem;
+ font-weight: 500;
+ color: #64748b;
+}
+.overview-text-red {
+ font-size: 0.88rem;
+ font-weight: 500;
+ color: #b91c1c;
+}
+.overview-text-orange {
+ font-size: 0.88rem;
+ font-weight: 500;
+ color: #d97706;
+}
+.overview-text-primary {
+ font-size: 0.88rem;
+ font-weight: 500;
+ color: #4338ca;
+}
 </style>
 {% endblock %}
 
@@ -432,7 +469,7 @@ document.addEventListener("DOMContentLoaded", function() {
  <div>
  <div class="d-flex align-items-center gap-2 mb-1">
  <h1 class="h3 fw-bold text-dark mb-0">EduLearn Operations Hub</h1>
- <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-1 fw-semibold small">
+ <span class="overview-text-green small">
  Live System
  </span>
  </div>
@@ -532,7 +569,7 @@ document.addEventListener("DOMContentLoaded", function() {
  </h5>
  <div class="text-muted small">Dual-axis trajectory over the past 6 billing cycles</div>
  </div>
- <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 fw-semibold small">
+ <span class="overview-text-muted small">
  Live Metrics
  </span>
  </div>
@@ -684,11 +721,11 @@ document.addEventListener("DOMContentLoaded", function() {
  </td>
  <td class="text-nowrap">
  {% if enr.status == 'active' %}
- <span class="badge bg-success-subtle text-success rounded-pill px-2 py-1">Active</span>
+ <span class="overview-text-green">Active</span>
  {% elif enr.status == 'completed' %}
- <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-1">Completed</span>
+ <span class="overview-text-primary">Completed</span>
  {% else %}
- <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2 py-1">{{ enr.status|title }}</span>
+ <span class="overview-text-muted">{{ enr.status|title }}</span>
  {% endif %}
  </td>
  <td class="text-end text-muted small text-nowrap">
@@ -739,11 +776,11 @@ document.addEventListener("DOMContentLoaded", function() {
  </td>
  <td class="text-end text-nowrap">
  {% if pay.status == 'paid' or pay.status == 'verified' or pay.status == 'captured' or pay.status == 'success' %}
- <span class="badge bg-success-subtle text-success rounded-pill px-3 py-1">Verified</span>
+ <span class="overview-text-green">Verified</span>
  {% elif pay.status == 'created' %}
- <span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-3 py-1">Created</span>
+ <span class="overview-text-orange">Created</span>
  {% else %}
- <span class="badge bg-danger-subtle text-danger rounded-pill px-3 py-1">{{ pay.status }}</span>
+ <span class="overview-text-red">{{ pay.status }}</span>
  {% endif %}
  </td>
  </tr>
@@ -763,7 +800,7 @@ document.addEventListener("DOMContentLoaded", function() {
  <div class="fw-bold text-dark d-flex align-items-center gap-2">
  <span>Recent Messages & Inquiries from Students</span>
  </div>
- <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 fw-semibold small">
+ <span class="overview-text-muted small">
  Student Inquiries
  </span>
  </div>
@@ -786,7 +823,7 @@ document.addEventListener("DOMContentLoaded", function() {
  <div class="text-muted small">{{ msg.sender_email }}</div>
  </td>
  <td>
- <span class="badge bg-light text-dark border">{{ msg.instructor.full_name }}</span>
+ <span class="fw-medium text-dark">{{ msg.instructor.full_name }}</span>
  </td>
  <td>
  <div class="fw-semibold text-dark text-truncate" style="max-width: 240px;" title="{{ msg.subject }}">
@@ -800,11 +837,11 @@ document.addEventListener("DOMContentLoaded", function() {
  </td>
  <td class="text-nowrap">
  {% if msg.is_replied %}
- <span class="badge bg-success-subtle text-success rounded-pill px-3 py-1"> Replied</span>
+ <span class="overview-text-green">Replied</span>
  {% elif not msg.is_read %}
- <span class="badge bg-danger-subtle text-danger rounded-pill px-3 py-1"> Unread</span>
+ <span class="overview-text-red">Unread</span>
  {% else %}
- <span class="badge bg-secondary-subtle text-secondary rounded-pill px-3 py-1">Read</span>
+ <span class="overview-text-muted">Read</span>
  {% endif %}
  </td>
  <td class="text-end text-muted small text-nowrap">
@@ -847,26 +884,26 @@ document.addEventListener("DOMContentLoaded", function() {
  <tr>
  <td>
  <div class="fw-bold text-dark">{{ course.title }}</div>
- <span class="badge bg-light text-muted border rounded-pill small">{{ course.get_category_display }}</span>
+ <div class="overview-category-text">{{ course.get_category_display }}</div>
  </td>
  <td>
  {% if course.instructor %}
  <span class="fw-semibold text-dark">{{ course.instructor.first_name }} {{ course.instructor.last_name }}</span>
  {% else %}
- <span class="badge bg-warning-subtle text-warning-emphasis">Unassigned</span>
+ <span class="overview-text-orange">Unassigned</span>
  {% endif %}
  </td>
  <td class="fw-bold text-dark text-nowrap">₹{{ course.price }}</td>
  <td class="text-nowrap">
- <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 fw-bold">
+ <span class="overview-enrolled-text">
  {{ course.enrolled_count }} enrolled
  </span>
  </td>
  <td class="text-nowrap">
  {% if course.is_active %}
- <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-1">Active</span>
+ <span class="overview-text-green">Active</span>
  {% else %}
- <span class="badge bg-secondary-subtle text-secondary border rounded-pill px-2 py-1">Draft</span>
+ <span class="overview-text-muted">Draft</span>
  {% endif %}
  </td>
  <td class="text-end text-nowrap">

@@ -16,7 +16,7 @@
  </p>
  </div>
  <div class="d-flex align-items-center gap-2">
- <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle rounded-pill px-3 py-2 fw-bold">
+ <span class="text-muted small fw-semibold">
  {{ total_count }} Total Instructors
  </span>
  </div>
@@ -71,7 +71,7 @@
  <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
  <div class="fw-bold text-dark d-flex align-items-center gap-2">
  <span>Registered Faculty</span>
- <span class="badge bg-light text-muted border rounded-pill">{{ instructors|length }} records</span>
+ <span class="text-muted small fw-normal">{{ instructors|length }} records</span>
  </div>
  <div class="text-muted small">
  Data synchronized live from instructor records and user accounts
@@ -107,7 +107,7 @@
  {% for instructor in instructors %}
  <tr>
  <td>
- <span class="badge bg-light text-secondary border rounded-pill px-2 py-1">
+ <span class="text-muted small fw-medium">
  #{{ instructor.instructor_id }}
  </span>
  </td>
@@ -125,18 +125,18 @@
  <div class="d-flex align-items-center gap-2 mb-1 flex-wrap">
  <span class="fw-bold text-dark fs-6 text-truncate">{{ instructor.first_name }} {{ instructor.last_name }}</span>
  {% if instructor.is_active %}
- <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-1 fw-semibold" style="font-size: 0.68rem;">
+ <span class="text-success fw-medium small">
  Active
  </span>
  {% else %}
- <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-2 py-1 fw-semibold" style="font-size: 0.68rem;">
+ <span class="text-danger fw-medium small">
  Deactivated
  </span>
  {% endif %}
  </div>
- <span class="badge bg-light text-muted border rounded-pill px-2 py-1" style="font-size: 0.72rem;">
+ <div class="text-muted small" style="font-size: 0.76rem;">
  Faculty
- </span>
+ </div>
  </div>
  </div>
  </td>
@@ -153,19 +153,19 @@
  </td>
 
  <td>
- <span class="badge bg-light text-dark border rounded-pill px-3 py-1">
+ <span class="text-dark fw-medium small">
  {{ instructor.specialization|default:"General Instruction" }}
  </span>
  </td>
 
  <td>
- <a href="{% url 'admin_courses' %}?q={{ instructor.first_name }}" class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill text-decoration-none px-3 py-2 fw-bold" title="View courses taught by this instructor">
+ <a href="{% url 'admin_courses' %}?q={{ instructor.first_name }}" class="text-primary text-decoration-none fw-medium" title="View courses taught by this instructor">
  {{ instructor.courses_count }} {{ instructor.courses_count|pluralize:"Course,Courses" }}
  </a>
  </td>
 
  <td>
- <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-1 fw-semibold">
+ <span class="text-success fw-medium">
  {{ instructor.students_count }} {{ instructor.students_count|pluralize:"Learner,Learners" }}
  </span>
  </td>

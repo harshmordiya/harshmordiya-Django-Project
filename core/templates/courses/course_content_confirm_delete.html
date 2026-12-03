@@ -54,21 +54,21 @@
  </p>
 
  <div class="card border bg-light rounded-4 text-start p-3 p-md-4 mb-4">
- <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
- <span class="badge bg-primary rounded-pill px-3 py-1">
+ <div class="d-flex align-items-center gap-2 mb-2 flex-wrap small">
+ <span class="text-primary fw-semibold">
  Lesson #{{ content.order }}
  </span>
- <span class="badge bg-secondary-subtle text-secondary border rounded-pill px-3 py-1">
- {{ content.get_content_type_display }}
+ <span class="text-muted">
+ &middot; {{ content.get_content_type_display }}
  </span>
  {% if content.duration %}
- <span class="small text-muted">
- {{ content.duration }}
+ <span class="text-muted">
+ &middot; {{ content.duration }}
  </span>
  {% endif %}
  {% if content.is_free_preview %}
- <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle rounded-pill px-3 py-1">
- Free Preview
+ <span class="text-success fw-semibold">
+ &middot; Free Preview
  </span>
  {% endif %}
  </div>

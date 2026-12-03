@@ -1,6 +1,8 @@
 import os
 from django import forms
 from django.contrib.auth.models import User
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
 from django.utils import timezone
 
 from .models import UserProfile, Student, Instructor, Course, CourseContent, InstructorMessage, Quiz, Question, Feedback
@@ -465,6 +467,82 @@ class StudentProfileForm(forms.ModelForm):
             if commit:
                 self.user.save(update_fields=["first_name", "last_name", "email"])
         return student
+
+
+class StudentPasswordChangeForm(forms.Form):
+    """Form to validate and securely update an authenticated student's password."""
+
+    current_password = forms.CharField(
+        label="Current Password",
+        strip=False,
+        widget=forms.PasswordInput(attrs={
+            "class": "form-input password-input-field",
+            "id": "id_current_password",
+            "placeholder": "Enter current password",
+            "autocomplete": "current-password",
+            "required": True,
+        }),
+    )
+
+    new_password = forms.CharField(
+        label="New Password",
+        strip=False,
+        widget=forms.PasswordInput(attrs={
+            "class": "form-input password-input-field",
+            "id": "id_new_password",
+            "placeholder": "Enter new password",
+            "autocomplete": "new-password",
+            "required": True,
+        }),
+    )
+
+    confirm_new_password = forms.CharField(
+        label="Confirm New Password",
+        strip=False,
+        widget=forms.PasswordInput(attrs={
+            "class": "form-input password-input-field",
+            "id": "id_confirm_new_password",
+            "placeholder": "Confirm new password",
+            "autocomplete": "new-password",
+            "required": True,
+        }),
+    )
+
+    def __init__(self, *args, user=None, **kwargs):
+        self.user = user
+        super().__init__(*args, **kwargs)
+
+    def clean_current_password(self):
+        current_password = self.cleaned_data.get("current_password")
+        if not self.user or not self.user.check_password(current_password):
+            raise forms.ValidationError("Current password is incorrect.")
+        return current_password
+
+    def clean(self):
+        cleaned_data = super().clean()
+        new_password = cleaned_data.get("new_password")
+        confirm_new_password = cleaned_data.get("confirm_new_password")
+
+        if new_password and confirm_new_password and new_password != confirm_new_password:
+            self.add_error(
+                "confirm_new_password",
+                "New password and Confirm New Password do not match.",
+            )
+        elif new_password:
+            try:
+                validate_password(new_password, user=self.user)
+            except ValidationError as exc:
+                for message in exc.messages:
+                    self.add_error("new_password", message)
+
+        return cleaned_data
+
+    def save(self, commit=True):
+        new_password = self.cleaned_data["new_password"]
+        self.user.set_password(new_password)
+        if commit:
+            self.user.save(update_fields=["password"])
+        return self.user
 
 
 class InstructorProfileForm(forms.ModelForm):

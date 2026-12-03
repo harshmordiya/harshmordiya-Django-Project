@@ -158,22 +158,22 @@
  <span style="color: var(--slate-500); font-size: 0.85rem;">{{ msg.sender_email }}</span>
 
  {% if msg.course %}
- <span class="badge" style="background: #e0e7ff; color: #3730a3; font-weight: 600; font-size: 0.78rem;">
- {{ msg.course.title }}
+ <span style="color: var(--primary); font-weight: 600; font-size: 0.82rem;">
+ &middot; {{ msg.course.title }}
  </span>
  {% else %}
- <span class="badge" style="background: var(--slate-100); color: var(--slate-600); font-size: 0.78rem;">
- General Inquiry
+ <span style="color: var(--slate-500); font-size: 0.82rem;">
+ &middot; General Inquiry
  </span>
  {% endif %}
 
  {% if msg.is_replied %}
- <span class="badge" style="background: #dcfce7; color: #15803d; font-weight: 700; font-size: 0.75rem;">
- Replied
+ <span style="color: #15803d; font-weight: 600; font-size: 0.82rem;">
+ &middot; Replied
  </span>
  {% elif not msg.is_read %}
- <span class="badge" style="background: #fee2e2; color: #b91c1c; font-weight: 700; font-size: 0.75rem;">
- New
+ <span style="color: #b91c1c; font-weight: 600; font-size: 0.82rem;">
+ &middot; New
  </span>
  {% endif %}
  </div>
