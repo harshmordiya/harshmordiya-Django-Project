@@ -452,6 +452,8 @@ document.addEventListener("DOMContentLoaded", function() {
  {% endif %}
  </div>
 
+ {% include "_dashboard_notifications.html" with next_url=request.get_full_path %}
+
  </div>
 
  <div style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">

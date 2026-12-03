@@ -4253,3 +4253,87 @@ class NotificationTests(TestCase):
         )
         self.assertEqual(del_res.status_code, 200)
         self.assertFalse(Notification.objects.filter(notification_id=created_notif.notification_id).exists())
+
+    def test_student_and_instructor_dashboards_list_notifications(self):
+        student_notif = Notification.objects.create(
+            user=self.u1,
+            title="Student Dashboard Alert",
+            message="Your enrollment is active.",
+            link="/courses/",
+        )
+        broadcast_notif = Notification.objects.create(
+            user=None,
+            title="Platform Maintenance Notice",
+            message="Scheduled upgrade on Sunday.",
+        )
+        Notification.objects.create(
+            user=self.u2,
+            title="Other User Secret",
+            message="Should not appear for student 1.",
+        )
+
+        # Student Dashboard renders notifications list directly
+        self.client.login(username="notif_student", password="pw123456")
+        stu_res = self.client.get(reverse("dashboard"))
+        self.assertEqual(stu_res.status_code, 200)
+        self.assertContains(stu_res, "dashboard-notifications-panel")
+        self.assertContains(stu_res, "Student Dashboard Alert")
+        self.assertContains(stu_res, "Platform Maintenance Notice")
+        self.assertContains(stu_res, "2 Unread")
+        self.assertContains(stu_res, reverse("notifications_list"))
+        self.assertNotContains(stu_res, "Other User Secret")
+
+        # Mark single notification read from Student Dashboard redirects back cleanly
+        mark_res = self.client.post(
+            reverse("notification_mark_read", args=[student_notif.notification_id]),
+            {"next": reverse("dashboard")},
+            follow=True,
+        )
+        self.assertRedirects(mark_res, reverse("dashboard"))
+        student_notif.refresh_from_db()
+        self.assertTrue(student_notif.is_read)
+        self.assertContains(mark_res, "1 Unread")
+
+        # Mark broadcast unread again and test Instructor Dashboard notifications panel
+        broadcast_notif.is_read = False
+        broadcast_notif.save(update_fields=["is_read"])
+
+        inst_user = User.objects.create_user(
+            username="notif_instructor",
+            email="ninst@edulearn.test",
+            password="pw123456",
+        )
+        UserProfile.objects.create(user=inst_user, role="instructor")
+        Instructor.objects.create(
+            first_name="Ada",
+            last_name="Lovelace",
+            email="ninst@edulearn.test",
+            specialization="Computing",
+        )
+        inst_notif = Notification.objects.create(
+            user=inst_user,
+            title="Instructor Enrollment Alert",
+            message="A new learner joined your course.",
+            link="/instructor/messages/",
+        )
+
+        self.client.login(username="notif_instructor", password="pw123456")
+        inst_res = self.client.get(reverse("instructor_dashboard"))
+        self.assertEqual(inst_res.status_code, 200)
+        self.assertContains(inst_res, "dashboard-notifications-panel")
+        self.assertContains(inst_res, "Instructor Enrollment Alert")
+        self.assertContains(inst_res, "Platform Maintenance Notice")
+        self.assertContains(inst_res, "2 Unread")
+        self.assertNotContains(inst_res, "Other User Secret")
+
+        # Mark all read from Instructor Dashboard keeps user on instructor_dashboard
+        mark_all_res = self.client.post(
+            reverse("notifications_mark_all_read"),
+            {"next": reverse("instructor_dashboard")},
+            follow=True,
+        )
+        self.assertRedirects(mark_all_res, reverse("instructor_dashboard"))
+        inst_notif.refresh_from_db()
+        self.assertTrue(inst_notif.is_read)
+        self.assertNotContains(mark_all_res, "Mark All Read")
+

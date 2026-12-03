@@ -1078,6 +1078,10 @@ document.addEventListener("DOMContentLoaded", function() {
  {% endif %}
  </div>
  </div>
+
+ <div style="margin-top: 2rem;">
+ {% include "_dashboard_notifications.html" with next_url=request.get_full_path %}
+ </div>
  {% endif %}
 
 <style>

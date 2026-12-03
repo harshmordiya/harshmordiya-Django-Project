@@ -119,6 +119,14 @@ def create_user_notification(target_user_or_student, title, message, link=""):
     )
 
 
+def _get_dashboard_notifications(user, limit=6):
+    """Return recent user/broadcast notifications and unread count for dashboards."""
+    notifications_qs = Notification.objects.filter(
+        Q(user=user) | Q(user__isnull=True)
+    ).order_by("-timestamp", "-notification_id")
+    return list(notifications_qs[:limit]), notifications_qs.filter(is_read=False).count()
+
+
 def get_platform_stats_context():
     """Return shared live platform metrics for homepage and About Us pages."""
     return {
@@ -425,6 +433,10 @@ def dashboard_view(request):
     if active_tab not in ["courses", "messages"]:
         active_tab = "courses"
 
+    dashboard_notifications, dashboard_unread_notifications_count = _get_dashboard_notifications(
+        request.user, limit=6
+    )
+
     return render(
         request,
         "dashboard.html",
@@ -456,6 +468,8 @@ def dashboard_view(request):
             "instructor_recent_activity": instructor_recent_activity,
             "instructor_unread_messages_count": instructor_unread_messages_count,
             "student_recent_activity": student_recent_activity,
+            "dashboard_notifications": dashboard_notifications,
+            "dashboard_unread_notifications_count": dashboard_unread_notifications_count,
         }
     )
 
@@ -1703,6 +1717,10 @@ def instructor_courses_view(request):
         .order_by("-created_at")[:8]
     )
 
+    dashboard_notifications, dashboard_unread_notifications_count = _get_dashboard_notifications(
+        request.user, limit=6
+    )
+
     context = {
         "recent_student_activity": recent_student_activity,
         "recent_student_messages": recent_student_messages,
@@ -1720,6 +1738,8 @@ def instructor_courses_view(request):
         "chart_course_enrollments": json.dumps(inst_course_enrollments),
         "chart_curriculum_labels": json.dumps(["Video Lessons", "Documents & Notes", "Quizzes & Tests", "Assignments"]),
         "chart_curriculum_data": json.dumps([inst_videos, inst_docs, inst_quizzes, inst_assignments]),
+        "dashboard_notifications": dashboard_notifications,
+        "dashboard_unread_notifications_count": dashboard_unread_notifications_count,
     }
 
     return render(request, "instructor_courses.html", context)
@@ -3595,7 +3615,7 @@ def notifications_mark_all_read_view(request):
             is_read=False,
         ).update(is_read=True)
         messages.success(request, "All notifications marked as read.")
-    return redirect("notifications_list")
+    return redirect(request.POST.get("next") or "notifications_list")
 
 
 @admin_required
