@@ -133,7 +133,7 @@
  {% endif %}
  {% if course.feedback_count > 0 %}
  <span class="small fw-semibold" style="color: #b45309; font-size: 0.78rem;">
- &middot; {{ course.average_rating }} ({{ course.feedback_count }})
+ &middot; {{ course.average_rating|floatformat:1 }} ({{ course.feedback_count }})
  </span>
  {% endif %}
  </div>

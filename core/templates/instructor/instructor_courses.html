@@ -303,12 +303,7 @@ document.addEventListener("DOMContentLoaded", function() {
  </div>
  <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.15rem; flex-shrink: 0;">
  <span style="color: #f59e0b; font-weight: 700; font-size: 0.85rem;">
- {% if fb.rating == 5 %}5.0
- {% elif fb.rating == 4 %}4.0
- {% elif fb.rating == 3 %}3.0
- {% elif fb.rating == 2 %}2.0
- {% else %}{% endif %}
- {{ fb.rating }}/5
+ {{ fb.rating|floatformat:1 }}
  </span>
  <span style="font-size: 0.72rem; color: var(--slate-400);">
  {{ fb.created_at|date:"d M Y" }}
@@ -532,7 +527,7 @@ document.addEventListener("DOMContentLoaded", function() {
  <td style="padding: 1.25rem 1.25rem; text-align: center;">
  {% if course.feedback_count > 0 %}
  <span style="font-weight: 600; color: #b45309; font-size: 0.85rem;">
- {{ course.average_rating }} ({{ course.feedback_count }})
+ {{ course.average_rating|floatformat:1 }} ({{ course.feedback_count }})
  </span>
  {% else %}
  <span style="color: var(--slate-400); font-size: 0.82rem;">No reviews</span>

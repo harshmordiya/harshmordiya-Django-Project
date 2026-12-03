@@ -523,7 +523,7 @@
  <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem;">
  <div style="display: flex; align-items: center; gap: 0.5rem;">
  <span style="background: #ffffff; border: 1px solid #a7f3d0; border-radius: 9999px; padding: 0.25rem 0.85rem; font-weight: 800; color: #065f46; font-size: 1rem;">
- Rating: {{ user_feedback.rating|floatformat:1 }} / 5.0
+ Rating: {{ user_feedback.rating|floatformat:1 }}
  </span>
  </div>
  <div style="font-size: 0.82rem; color: #047857;">
@@ -581,7 +581,7 @@
  <button type="button" class="star-btn" data-value="5" title="5 - Exceptional" aria-label="Rate 5 out of 5">5</button>
  </div>
  <span class="rating-feedback-label" id="ratingLabelDisplay">
- 5.0 / 5.0 - Exceptional
+ 5.0 - Exceptional
  </span>
  </div>
  </div>
@@ -643,11 +643,11 @@
 <script>
 // Interactive Numeric Rating Logic
 const ratingLabels = {
- 1: "1.0 / 5.0 - Poor / Needs Improvement",
- 2: "2.0 / 5.0 - Fair / Met Some Goals",
- 3: "3.0 / 5.0 - Good / Met Expectations",
- 4: "4.0 / 5.0 - Very Good / Highly Recommended",
- 5: "5.0 / 5.0 - Exceptional / Exceeded Expectations"
+ 1: "1.0 - Poor / Needs Improvement",
+ 2: "2.0 - Fair / Met Some Goals",
+ 3: "3.0 - Good / Met Expectations",
+ 4: "4.0 - Very Good / Highly Recommended",
+ 5: "5.0 - Exceptional / Exceeded Expectations"
 };
 
 const starBtns = document.querySelectorAll(".star-btn");
@@ -664,7 +664,7 @@ function updateStarDisplay(val) {
  if (ratingLabels[val]) {
  ratingLabelDisplay.textContent = ratingLabels[val];
  } else if (ratingInput.value) {
- ratingLabelDisplay.textContent = ratingInput.value + " / 5.0";
+ ratingLabelDisplay.textContent = parseFloat(ratingInput.value).toFixed(1);
  }
 }
 

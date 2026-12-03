@@ -366,7 +366,7 @@
                 </span>
                 {% if course.top_feedback_count > 0 %}
                 <span class="fw-semibold" style="color: #b45309;">
-                  {{ course.top_avg_rating|floatformat:1 }} / 5.0 ({{ course.top_feedback_count }})
+                  {{ course.top_avg_rating|floatformat:1 }} ({{ course.top_feedback_count }})
                 </span>
                 {% else %}
                 <span class="text-muted fw-medium">
@@ -544,7 +544,7 @@
           <div class="card h-100 border rounded-4 p-4 shadow-sm bg-white d-flex flex-column">
             <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
               <span class="small fw-semibold" style="color: #b45309;">
-                Rating: {{ fb.rating|floatformat:1 }} / 5.0
+                Rating: {{ fb.rating|floatformat:1 }}
               </span>
               <span class="text-muted small">{{ fb.created_at|date:"d M Y" }}</span>
             </div>

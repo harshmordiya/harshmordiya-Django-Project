@@ -788,125 +788,167 @@ document.addEventListener("DOMContentLoaded", function() {
  </div>
  </div>
 
- <div class="course-grid">
+ <div class="course-grid student-my-courses-grid">
  {% for enrollment in enrollments %}
- <div class="course-card">
- <div class="course-card-top bg-{{ enrollment.course.category }}">
+ <div class="course-card student-course-card">
+ <div class="course-card-top bg-{{ enrollment.course.category }}" style="height: 114px;">
  <span class="badge-category">{{ enrollment.course.get_category_display }}</span>
- <span class="badge-status status-{{ enrollment.status }}">
- {% if enrollment.status == 'active' %}
- Active
- {% elif enrollment.status == 'completed' %}
+ <span class="badge-status status-{{ enrollment.learning_state|default:enrollment.status }}">
+ {% if enrollment.learning_state == 'completed' or enrollment.status == 'completed' %}
  Completed
+ {% elif enrollment.learning_state == 'not_started' %}
+ Not Started
  {% else %}
- {{ enrollment.get_status_display }}
+ Active
  {% endif %}
  </span>
  </div>
 
- <div class="course-card-body">
+ <div class="course-card-body student-course-body">
  <h3 class="course-title">
  <a href="{% url 'course_detail' enrollment.course.course_id %}">
  {{ enrollment.course.title }}
  </a>
  </h3>
 
- <p class="course-description">
+ <p class="course-description student-course-desc">
  {{ enrollment.course.description }}
  </p>
 
- <div style="display: flex; flex-direction: column; gap: 0.6rem; padding: 0.85rem 0; margin-top: auto; border-top: 1px solid var(--slate-100); font-size: 0.86rem;">
- <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
- <div class="course-instructor">
- <span>
+ <div class="student-course-meta-row">
+ <span class="course-instructor">
  {% if enrollment.course.instructor %}
  {{ enrollment.course.instructor.first_name }} {{ enrollment.course.instructor.last_name }}
  {% else %}
  Staff Instructor
  {% endif %}
  </span>
- </div>
- <div style="color: var(--slate-600); display: flex; align-items: center; gap: 0.35rem; font-size: 0.84rem;">
- <span>{{ enrollment.course.duration }}</span>
- </div>
- </div>
-
- <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; color: var(--slate-500); font-size: 0.82rem; padding-top: 0.25rem;">
- <div>
- <strong style="color: var(--slate-700);">{{ enrollment.enrollment_date|date:"d M Y" }}</strong>
- </div>
- <div>
- <span>Status:</span>
- <strong style="text-transform: capitalize; color: {% if enrollment.status == 'active' %}#059669{% else %}#4f46e5{% endif %};">
- {{ enrollment.get_status_display }}
- </strong>
- </div>
- </div>
- </div>
-
- <div class="course-card-footer" style="padding-top: 0.85rem; border-top: 1px solid var(--slate-100); display: flex; flex-direction: row; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
- <a href="{% url 'course_detail' enrollment.course.course_id %}" class="btn btn-primary" style="flex: 1 1 auto; min-height: 40px; padding: 0.6rem 1rem; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; font-size: 0.88rem; font-weight: 600; line-height: 1.25; white-space: nowrap;">
- <span>Continue Learning</span>
- <span>→</span>
- </a>
- {% if enrollment.status == 'completed' %}
- <a href="{% url 'course_completion' enrollment.course.course_id %}" class="btn btn-success" style="flex: 0 1 auto; min-height: 40px; padding: 0.6rem 1rem; background: linear-gradient(135deg, #10b981, #059669); border: none; font-weight: 600; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; font-size: 0.88rem; line-height: 1.25; white-space: nowrap; color: white;">
- <span>Certificate</span>
- </a>
- {% endif %}
- </div>
-
- <div style="margin-top: 1rem; padding: 1.1rem; background: #f8fafc; border: 1px solid var(--slate-200); border-radius: 12px;">
- <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.85rem; gap: 0.5rem;">
- <h4 style="font-size: 0.98rem; font-weight: 700; margin: 0; color: var(--slate-900);">
- {% if enrollment.feedback %}
- Your Feedback ({{ enrollment.feedback.rating }}/5)
- {% else %}
- Share Your Feedback
- {% endif %}
- </h4>
- {% if enrollment.feedback %}
- <span style="font-size: 0.8rem; color: #15803d; font-weight: 600;">Submitted</span>
- {% endif %}
- </div>
-
- {% if enrollment.feedback and enrollment.feedback.reply_text %}
- <div style="margin-bottom: 0.9rem; padding: 0.8rem 0.9rem; background: #f0fdf4; border-radius: 8px; border: 1px solid #bbf7d0;">
- <div style="font-weight: 700; font-size: 0.8rem; color: #065f46; margin-bottom: 0.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.35rem;">
- <span>Faculty Response:</span>
- {% if enrollment.feedback.replied_at %}
- <span style="font-weight: 500; font-size: 0.74rem; color: #059669;">
- {{ enrollment.feedback.replied_at|date:"d M Y" }}
+ <span style="color: var(--slate-500); font-size: 0.82rem; white-space: nowrap;">
+ {{ enrollment.course.duration }}
  </span>
- {% endif %}
  </div>
- <p style="margin: 0; font-size: 0.85rem; color: #064e3b; line-height: 1.5;">
- "{{ enrollment.feedback.reply_text }}"
- </p>
- </div>
- {% endif %}
 
- <form method="POST" action="{% url 'submit_feedback' enrollment.course.course_id %}">
- {% csrf_token %}
- <label for="rating-{{ enrollment.course.course_id }}" style="display: block; margin-bottom: 0.35rem; font-size: 0.84rem; font-weight: 600; color: var(--slate-700);">Your Rating</label>
- <select name="rating" id="rating-{{ enrollment.course.course_id }}" required style="width: 100%; box-sizing: border-box; padding: 0.62rem 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 0.85rem; background: #ffffff; color: #0f172a; font-size: 0.88rem; font-family: inherit;">
- <option value="">Select Rating</option>
- <option value="1" {% if enrollment.feedback and enrollment.feedback.rating == 1 %}selected{% endif %}>1 - Poor</option>
- <option value="2" {% if enrollment.feedback and enrollment.feedback.rating == 2 %}selected{% endif %}>2 - Fair</option>
- <option value="3" {% if enrollment.feedback and enrollment.feedback.rating == 3 %}selected{% endif %}>3 - Good</option>
- <option value="4" {% if enrollment.feedback and enrollment.feedback.rating == 4 %}selected{% endif %}>4 - Very Good</option>
- <option value="5" {% if enrollment.feedback and enrollment.feedback.rating == 5 %}selected{% endif %}>5 - Excellent</option>
- </select>
- <label for="comment-{{ enrollment.course.course_id }}" style="display: block; margin-bottom: 0.35rem; font-size: 0.84rem; font-weight: 600; color: var(--slate-700);">Your Comment</label>
- <textarea name="comment" id="comment-{{ enrollment.course.course_id }}" rows="3" maxlength="2000" placeholder="Write your feedback about this course..." style="width: 100%; box-sizing: border-box; padding: 0.65rem 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; resize: vertical; background: #ffffff; color: #0f172a; font-size: 0.88rem; font-family: inherit; line-height: 1.5;">{{ enrollment.feedback.comment|default:"" }}</textarea>
- <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.75rem; padding: 0.62rem 1rem; font-size: 0.88rem; font-weight: 600;">
- {% if enrollment.feedback %}Update Feedback{% else %}Submit Feedback{% endif %}
+ <div class="student-progress-block">
+ <div class="student-progress-header">
+ <span>Course Progress</span>
+ <span class="student-progress-pct">{{ enrollment.progress_percent|default:"0" }}%</span>
+ </div>
+ <div class="student-progress-track" role="progressbar" aria-valuenow="{{ enrollment.progress_percent|default:'0' }}" aria-valuemin="0" aria-valuemax="100" aria-label="{{ enrollment.course.title }} progress">
+ <div class="student-progress-fill {% if enrollment.learning_state == 'completed' or enrollment.status == 'completed' %}is-completed{% endif %}" style="width: {{ enrollment.progress_percent|default:'0' }}%;"></div>
+ </div>
+ </div>
+
+ <div class="student-course-actions">
+ {% if enrollment.learning_state == 'completed' or enrollment.status == 'completed' %}
+ {% if enrollment.certificate_available|default:True %}
+ <a href="{% url 'course_completion' enrollment.course.course_id %}" class="btn btn-success student-action-btn student-cert-btn">
+ View Certificate
+ </a>
+ {% endif %}
+ <a href="{% url 'course_detail' enrollment.course.course_id %}" class="btn btn-secondary student-action-btn">
+ Course Syllabus
+ </a>
+ {% elif enrollment.learning_state == 'not_started' %}
+ <a href="{% url 'course_detail' enrollment.course.course_id %}" class="btn btn-primary student-action-btn">
+ Start Learning
+ </a>
+ {% else %}
+ <a href="{% url 'course_detail' enrollment.course.course_id %}" class="btn btn-primary student-action-btn">
+ Continue Learning
+ </a>
+ {% endif %}
+ </div>
+
+ <div class="student-feedback-summary">
+ {% if enrollment.feedback %}
+ <div class="student-feedback-details">
+ <div class="student-feedback-row">
+ <span class="student-feedback-label">Your Rating:</span>
+ <span class="student-feedback-rating">{{ enrollment.feedback.rating|floatformat:1 }}</span>
+ </div>
+ <div class="student-feedback-comment-row">
+ <span class="student-feedback-label">Your Comment:</span>
+ <span class="student-feedback-comment-text">
+ {{ enrollment.feedback.comment|default:"No written comment provided."|truncatechars:110 }}
+ </span>
+ </div>
+ {% if enrollment.feedback.reply_text %}
+ <div class="student-feedback-reply">
+ <span class="student-feedback-reply-label">Faculty Response:</span>
+ <span>"{{ enrollment.feedback.reply_text|truncatechars:100 }}"</span>
+ </div>
+ {% endif %}
+ </div>
+ <button type="button"
+ class="btn btn-secondary btn-sm student-feedback-trigger"
+ data-feedback-trigger
+ data-mode="update"
+ data-course-title="{{ enrollment.course.title }}"
+ data-submit-url="{% url 'submit_feedback' enrollment.course.course_id %}"
+ data-rating="{{ enrollment.feedback.rating }}"
+ data-comment="{{ enrollment.feedback.comment|default:'' }}">
+ Update Feedback
  </button>
- </form>
+ {% else %}
+ <p class="student-feedback-empty">Share your rating and review after studying this course.</p>
+ <button type="button"
+ class="btn btn-outline btn-sm student-feedback-trigger"
+ data-feedback-trigger
+ data-mode="create"
+ data-course-title="{{ enrollment.course.title }}"
+ data-submit-url="{% url 'submit_feedback' enrollment.course.course_id %}"
+ data-rating=""
+ data-comment="">
+ Give Feedback
+ </button>
+ {% endif %}
  </div>
  </div>
  </div>
  {% endfor %}
+ </div>
+
+ <div id="studentFeedbackModal" class="student-feedback-modal" role="dialog" aria-modal="true" aria-labelledby="feedbackModalTitle" style="display: none;">
+ <div class="student-feedback-modal-card">
+ <div class="student-feedback-modal-header">
+ <div>
+ <h3 id="feedbackModalTitle" class="student-feedback-modal-title">Give Feedback</h3>
+ <p id="feedbackModalCourse" class="student-feedback-modal-subtitle"></p>
+ </div>
+ <button type="button" id="closeFeedbackModalBtn" class="student-feedback-modal-close" aria-label="Close feedback form">&times;</button>
+ </div>
+
+ <form method="post" id="studentFeedbackModalForm" action="">
+ {% csrf_token %}
+ <input type="hidden" name="next" value="{% url 'dashboard' %}?tab=courses">
+
+ <div style="margin-bottom: 1rem;">
+ <label for="modalFeedbackRating" class="student-modal-label">Your Rating</label>
+ <select name="rating" id="modalFeedbackRating" required class="student-modal-input">
+ <option value="">Select Rating</option>
+ <option value="1">1.0 - Poor</option>
+ <option value="2">2.0 - Fair</option>
+ <option value="3">3.0 - Good</option>
+ <option value="4">4.0 - Very Good</option>
+ <option value="5">5.0 - Excellent</option>
+ </select>
+ </div>
+
+ <div style="margin-bottom: 1.25rem;">
+ <label for="modalFeedbackComment" class="student-modal-label">Your Comment</label>
+ <textarea name="comment" id="modalFeedbackComment" rows="4" maxlength="2000" placeholder="Write your feedback about this course..." class="student-modal-input" style="resize: vertical; line-height: 1.5;"></textarea>
+ </div>
+
+ <div class="student-feedback-modal-actions">
+ <button type="button" id="cancelFeedbackModalBtn" class="btn btn-secondary" style="padding: 0.6rem 1.25rem;">
+ Cancel
+ </button>
+ <button type="submit" id="submitFeedbackModalBtn" class="btn btn-primary" style="padding: 0.6rem 1.35rem;">
+ Submit Feedback
+ </button>
+ </div>
+ </form>
+ </div>
  </div>
  {% else %}
  <div class="empty-state" style="margin: 1rem auto 0; max-width: 580px; padding: 3rem 2rem;">
@@ -1091,6 +1133,252 @@ document.addEventListener("DOMContentLoaded", function() {
  font-weight: 600;
  border: none;
  }
+
+ /* Scoped Student My Courses Grid, Progress Bar & Compact Feedback UI */
+ .student-my-courses-grid {
+ display: grid;
+ grid-template-columns: repeat(3, minmax(0, 1fr));
+ gap: 1.5rem;
+ }
+ @media (max-width: 1023px) {
+ .student-my-courses-grid {
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ }
+ }
+ @media (max-width: 640px) {
+ .student-my-courses-grid {
+ grid-template-columns: 1fr;
+ }
+ }
+ .student-course-card {
+ display: flex;
+ flex-direction: column;
+ height: 100%;
+ }
+ .student-course-card:hover {
+ transform: translateY(-2px) !important;
+ }
+ .student-course-body {
+ display: flex;
+ flex-direction: column;
+ flex: 1;
+ padding: 1.25rem;
+ }
+ .student-course-desc {
+ display: -webkit-box;
+ -webkit-line-clamp: 2;
+ -webkit-box-orient: vertical;
+ overflow: hidden;
+ font-size: 0.88rem;
+ color: var(--slate-600);
+ line-height: 1.5;
+ margin-bottom: 0.9rem;
+ min-height: 2.6em;
+ }
+ .student-course-meta-row {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 0.5rem;
+ flex-wrap: wrap;
+ padding: 0.7rem 0;
+ border-top: 1px solid var(--slate-100);
+ font-size: 0.85rem;
+ }
+ .student-progress-block {
+ padding: 0.7rem 0 0.85rem;
+ border-top: 1px solid var(--slate-100);
+ }
+ .student-progress-header {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ font-size: 0.8rem;
+ font-weight: 600;
+ color: var(--slate-600);
+ margin-bottom: 0.4rem;
+ }
+ .student-progress-pct {
+ color: var(--slate-900);
+ font-weight: 700;
+ }
+ .student-progress-track {
+ width: 100%;
+ height: 7px;
+ background: var(--slate-100);
+ border-radius: 9999px;
+ overflow: hidden;
+ }
+ .student-progress-fill {
+ height: 100%;
+ background: var(--primary);
+ border-radius: 9999px;
+ transition: width 0.25s ease;
+ }
+ .student-progress-fill.is-completed {
+ background: #10b981;
+ }
+ .student-course-actions {
+ display: flex;
+ align-items: center;
+ gap: 0.55rem;
+ flex-wrap: wrap;
+ padding-bottom: 0.95rem;
+ }
+ .student-action-btn {
+ flex: 1 1 auto;
+ min-height: 38px;
+ padding: 0.52rem 0.9rem;
+ font-size: 0.85rem;
+ font-weight: 600;
+ text-align: center;
+ text-decoration: none;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ white-space: nowrap;
+ }
+ .student-cert-btn {
+ background: linear-gradient(135deg, #10b981, #059669);
+ border: none;
+ color: #ffffff;
+ }
+ .student-feedback-summary {
+ margin-top: auto;
+ padding: 0.85rem 0.95rem;
+ background: #f8fafc;
+ border: 1px solid var(--slate-200);
+ border-radius: 10px;
+ display: flex;
+ flex-direction: column;
+ gap: 0.6rem;
+ }
+ .student-feedback-details {
+ display: flex;
+ flex-direction: column;
+ gap: 0.3rem;
+ font-size: 0.83rem;
+ }
+ .student-feedback-row {
+ display: flex;
+ align-items: center;
+ gap: 0.4rem;
+ }
+ .student-feedback-label {
+ font-weight: 600;
+ color: var(--slate-700);
+ }
+ .student-feedback-rating {
+ font-weight: 700;
+ color: #b45309;
+ }
+ .student-feedback-comment-row {
+ color: var(--slate-600);
+ line-height: 1.45;
+ }
+ .student-feedback-comment-text {
+ color: var(--slate-700);
+ }
+ .student-feedback-reply {
+ margin-top: 0.25rem;
+ padding-top: 0.35rem;
+ border-top: 1px dashed var(--slate-200);
+ font-size: 0.8rem;
+ color: #065f46;
+ line-height: 1.4;
+ }
+ .student-feedback-reply-label {
+ font-weight: 600;
+ }
+ .student-feedback-empty {
+ margin: 0;
+ font-size: 0.82rem;
+ color: var(--slate-500);
+ }
+ .student-feedback-trigger {
+ width: 100%;
+ padding: 0.45rem 0.85rem;
+ font-size: 0.82rem;
+ font-weight: 600;
+ }
+
+ /* Clean Shared Feedback Modal */
+ .student-feedback-modal {
+ position: fixed;
+ inset: 0;
+ z-index: 1100;
+ background: rgba(15, 23, 42, 0.45);
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ padding: 1rem;
+ }
+ .student-feedback-modal-card {
+ width: 100%;
+ max-width: 480px;
+ background: #ffffff;
+ border: 1px solid var(--slate-200);
+ border-radius: 14px;
+ padding: 1.5rem;
+ box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.22);
+ }
+ .student-feedback-modal-header {
+ display: flex;
+ justify-content: space-between;
+ align-items: flex-start;
+ gap: 1rem;
+ padding-bottom: 0.85rem;
+ margin-bottom: 1rem;
+ border-bottom: 1px solid var(--slate-100);
+ }
+ .student-feedback-modal-title {
+ margin: 0;
+ font-size: 1.12rem;
+ font-weight: 700;
+ color: var(--slate-900);
+ }
+ .student-feedback-modal-subtitle {
+ margin: 0.2rem 0 0 0;
+ font-size: 0.84rem;
+ color: var(--slate-500);
+ }
+ .student-feedback-modal-close {
+ background: transparent;
+ border: none;
+ font-size: 1.45rem;
+ line-height: 1;
+ color: var(--slate-500);
+ cursor: pointer;
+ padding: 0 0.25rem;
+ }
+ .student-feedback-modal-close:hover {
+ color: var(--slate-900);
+ }
+ .student-modal-label {
+ display: block;
+ margin-bottom: 0.35rem;
+ font-size: 0.84rem;
+ font-weight: 600;
+ color: var(--slate-700);
+ }
+ .student-modal-input {
+ width: 100%;
+ box-sizing: border-box;
+ padding: 0.62rem 0.75rem;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ background: #ffffff;
+ color: #0f172a;
+ font-size: 0.88rem;
+ font-family: inherit;
+ }
+ .student-feedback-modal-actions {
+ display: flex;
+ justify-content: flex-end;
+ gap: 0.65rem;
+ padding-top: 0.75rem;
+ border-top: 1px solid var(--slate-100);
+ }
  </style>
 
 <script>
@@ -1118,6 +1406,59 @@ document.addEventListener("DOMContentLoaded", function() {
  window.history.replaceState({}, '', url);
  }
  }
+
+ document.addEventListener('DOMContentLoaded', function() {
+ const modal = document.getElementById('studentFeedbackModal');
+ const modalForm = document.getElementById('studentFeedbackModalForm');
+ const modalTitle = document.getElementById('feedbackModalTitle');
+ const modalCourse = document.getElementById('feedbackModalCourse');
+ const ratingInput = document.getElementById('modalFeedbackRating');
+ const commentInput = document.getElementById('modalFeedbackComment');
+ const submitBtn = document.getElementById('submitFeedbackModalBtn');
+ const closeBtn = document.getElementById('closeFeedbackModalBtn');
+ const cancelBtn = document.getElementById('cancelFeedbackModalBtn');
+
+ if (!modal || !modalForm) return;
+
+ function closeFeedbackModal() {
+ modal.style.display = 'none';
+ }
+
+ document.querySelectorAll('[data-feedback-trigger]').forEach(function(btn) {
+ btn.addEventListener('click', function() {
+ const mode = btn.getAttribute('data-mode');
+ const courseTitle = btn.getAttribute('data-course-title') || '';
+ const submitUrl = btn.getAttribute('data-submit-url') || '';
+ const ratingVal = btn.getAttribute('data-rating') || '';
+ const commentVal = btn.getAttribute('data-comment') || '';
+
+ modalForm.setAttribute('action', submitUrl);
+ if (modalCourse) modalCourse.textContent = courseTitle;
+ if (ratingInput) ratingInput.value = ratingVal;
+ if (commentInput) commentInput.value = commentVal;
+
+ if (mode === 'update') {
+ if (modalTitle) modalTitle.textContent = 'Update Feedback';
+ if (submitBtn) submitBtn.textContent = 'Update Feedback';
+ } else {
+ if (modalTitle) modalTitle.textContent = 'Give Feedback';
+ if (submitBtn) submitBtn.textContent = 'Submit Feedback';
+ }
+
+ modal.style.display = 'flex';
+ if (ratingInput) ratingInput.focus();
+ });
+ });
+
+ if (closeBtn) closeBtn.addEventListener('click', closeFeedbackModal);
+ if (cancelBtn) cancelBtn.addEventListener('click', closeFeedbackModal);
+ modal.addEventListener('click', function(e) {
+ if (e.target === modal) closeFeedbackModal();
+ });
+ document.addEventListener('keydown', function(e) {
+ if (e.key === 'Escape' && modal.style.display === 'flex') closeFeedbackModal();
+ });
+ });
  </script>
  </div>
 </div>

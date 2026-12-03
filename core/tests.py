@@ -3373,6 +3373,132 @@ class FeedbackModelAndSubmissionViewTests(TestCase):
         self.assertRedirects(response, reverse("dashboard"))
         self.assertEqual(Feedback.objects.count(), 0)
 
+    def test_student_my_courses_card_states_and_actions(self):
+        # 1. Not Started course (active enrollment, active quiz with 0 attempts)
+        Quiz.objects.create(
+            course=self.course,
+            title="Python Basics Quiz",
+            is_active=True
+        )
+        Enrollment.objects.create(
+            student=self.student,
+            course=self.course,
+            status="active"
+        )
+
+        # 2. Active in-progress course (active enrollment with quiz attempt)
+        course_active = Course.objects.create(
+            title="Django Web Craft",
+            category="web_development",
+            price=Decimal("59.99"),
+            description="Build scalable web apps with Django.",
+            duration="10 Weeks",
+            instructor=self.instructor,
+            is_active=True
+        )
+        quiz_a1 = Quiz.objects.create(course=course_active, title="Models Quiz", is_active=True)
+        Quiz.objects.create(course=course_active, title="Views Quiz", is_active=True)
+        QuizAttempt.objects.create(
+            quiz=quiz_a1,
+            student=self.student,
+            score=Decimal("8.00"),
+            total_marks=Decimal("10.00"),
+            percentage=Decimal("80.00"),
+            passed=True
+        )
+        Enrollment.objects.create(
+            student=self.student,
+            course=course_active,
+            status="active"
+        )
+
+        # 3. Completed course (status="completed" -> 100%, View Certificate)
+        course_completed = Course.objects.create(
+            title="SQL Data Modeling",
+            category="data_science",
+            price=Decimal("39.99"),
+            description="Master relational schema design.",
+            duration="6 Weeks",
+            instructor=self.instructor,
+            is_active=True
+        )
+        Enrollment.objects.create(
+            student=self.student,
+            course=course_completed,
+            status="completed"
+        )
+
+        self.client.login(username="student_alice", password="alicepassword123")
+        response = self.client.get(reverse("dashboard") + "?tab=courses")
+        self.assertEqual(response.status_code, 200)
+
+        html = response.content.decode("utf-8")
+        self.assertIn("student-my-courses-grid", html)
+        self.assertIn("studentFeedbackModal", html)
+        self.assertIn("Not Started", html)
+        self.assertIn("Start Learning", html)
+        self.assertIn("0%", html)
+        self.assertIn("Continue Learning", html)
+        self.assertIn("Completed", html)
+        self.assertIn("100%", html)
+        self.assertIn("View Certificate", html)
+        self.assertIn(reverse("course_completion", args=[course_completed.course_id]), html)
+        self.assertIn("Give Feedback", html)
+        self.assertNotIn("Your Rating:", html)
+        self.assertNotIn("/ 5.0", html)
+
+    def test_student_my_courses_feedback_modal_submission_update_and_rating_format(self):
+        Enrollment.objects.create(
+            student=self.student,
+            course=self.course,
+            status="active"
+        )
+        self.client.login(username="student_alice", password="alicepassword123")
+
+        courses_url = reverse("dashboard") + "?tab=courses"
+        res_before = self.client.get(courses_url)
+        self.assertContains(res_before, "Give Feedback")
+        self.assertNotContains(res_before, "Your Rating:")
+
+        res_post = self.client.post(
+            reverse("submit_feedback", args=[self.course.course_id]),
+            {
+                "rating": "4",
+                "comment": "Very practical lessons.",
+                "next": courses_url,
+            },
+            follow=True
+        )
+        self.assertRedirects(res_post, courses_url)
+        html_after = res_post.content.decode("utf-8")
+        self.assertInHTML('<span class="student-feedback-label">Your Rating:</span>', html_after)
+        self.assertInHTML('<span class="student-feedback-rating">4.0</span>', html_after)
+        self.assertIn("Very practical lessons.", html_after)
+        self.assertIn("Update Feedback", html_after)
+        self.assertIn('data-mode="update"', html_after)
+        self.assertIn('data-rating="4"', html_after)
+        self.assertNotIn("4.0 / 5.0", html_after)
+        self.assertNotIn("/ 5.0", html_after)
+
+        # Updating existing feedback keeps single record and updates rating text
+        res_update = self.client.post(
+            reverse("submit_feedback", args=[self.course.course_id]),
+            {
+                "rating": "5",
+                "comment": "Updated: best Python course.",
+                "next": courses_url,
+            },
+            follow=True
+        )
+        self.assertEqual(res_update.status_code, 200)
+        self.assertEqual(Feedback.objects.count(), 1)
+        html_updated = res_update.content.decode("utf-8")
+        self.assertInHTML('<span class="student-feedback-label">Your Rating:</span>', html_updated)
+        self.assertInHTML('<span class="student-feedback-rating">5.0</span>', html_updated)
+        self.assertIn("Updated: best Python course.", html_updated)
+        self.assertIn('data-rating="5"', html_updated)
+        self.assertNotIn("5.0 / 5.0", html_updated)
+
 
 class CourseCompletionViewTests(TestCase):
     def setUp(self):
@@ -3600,7 +3726,8 @@ class CourseCompletionViewTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Verified Review Submitted")
-        self.assertContains(response, "5.0 / 5.0")
+        self.assertContains(response, "Rating: 5.0")
+        self.assertNotContains(response, "/ 5.0")
         self.assertContains(response, "The instructor Astha was crystal clear on algorithms.")
         self.assertContains(response, "Edit My Feedback")
 
@@ -3755,20 +3882,23 @@ class CourseCompletionViewTests(TestCase):
         for val in range(1, 6):
             self.assertContains(comp_res, f'data-value="{val}"')
             self.assertContains(comp_res, f">{val}</button>")
-        self.assertContains(comp_res, "Rating: 1.0 / 5.0")
+        self.assertContains(comp_res, "Rating: 1.0")
+        self.assertNotContains(comp_res, "1.0 / 5.0")
         self.assertNotContains(comp_res, "Star - Poor")
 
         detail_res = self.client.get(reverse("course_detail", args=[self.course.course_id]))
-        self.assertContains(detail_res, "Rating: 1.0 / 5.0")
+        self.assertContains(detail_res, "Rating: 1.0")
+        self.assertNotContains(detail_res, "1.0 / 5.0")
         self.assertContains(detail_res, "out of 5.0")
 
         profile_res = self.client.get(reverse("student_profile"))
-        self.assertContains(profile_res, "Rating: 1.0 / 5.0")
+        self.assertContains(profile_res, "Rating: 1.0")
+        self.assertNotContains(profile_res, "1.0 / 5.0")
 
         self.client.login(username="site_admin", password="adminpassword123")
         admin_fb_res = self.client.get(reverse("admin_feedbacks"))
-        self.assertContains(admin_fb_res, "1.0 / 5.0")
-        self.assertContains(admin_fb_res, "Rating: 1.0 / 5.0")
+        self.assertContains(admin_fb_res, "Rating: 1.0")
+        self.assertNotContains(admin_fb_res, "1.0 / 5.0")
 
         for route_name in ("help_center", "privacy_policy", "terms_of_service"):
             info_res = self.client.get(reverse(route_name))
@@ -3943,7 +4073,8 @@ class HomeViewTests(TestCase):
         self.assertContains(res, "Designed for Your Success")
         self.assertContains(res, 'id="testimonials"')
         self.assertContains(res, "What Our Students Say")
-        self.assertContains(res, "Rating: 5.0 / 5.0")
+        self.assertContains(res, "Rating: 5.0")
+        self.assertNotContains(res, "/ 5.0")
         self.assertContains(res, "Great!")
         self.assertContains(res, "S1 One")
         self.assertContains(res, "Top Rated Course")

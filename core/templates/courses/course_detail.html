@@ -40,7 +40,7 @@
 
  <div class="course-meta" style="margin-bottom: 2rem; border-top: none; padding-top: 0; display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center;">
  <div style="display: inline-flex; align-items: center; gap: 0.35rem; color: #b45309; font-weight: 700; font-size: 0.9rem;">
- <span>Rating: {{ course.average_rating }}</span>
+ <span>Rating: {{ course.average_rating|floatformat:1 }}</span>
  <span style="color: var(--slate-500); font-weight: 500; font-size: 0.84rem;">({{ feedbacks.count }} review{{ feedbacks.count|pluralize }})</span>
  </div>
  <div style="display: inline-flex; align-items: center; gap: 0.3rem;"><strong>Duration:</strong> {{ course.duration }}</div>
@@ -237,7 +237,7 @@
  </p>
  </div>
  <div style="display: flex; align-items: center; gap: 0.65rem;">
- <span style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900);">{{ course.average_rating }}</span>
+ <span style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900);">{{ course.average_rating|floatformat:1 }}</span>
  <div>
  <div style="color: var(--slate-600); font-size: 0.85rem; font-weight: 600;">
  out of 5.0
@@ -271,7 +271,7 @@
  </div>
  </div>
  <div style="display: flex; align-items: center; gap: 0.35rem; background: #fff; padding: 0.3rem 0.65rem; border-radius: 9999px; border: 1px solid #e2e8f0;">
- <span style="font-weight: 700; font-size: 0.82rem; color: var(--slate-700);">Rating: {{ fb.rating|floatformat:1 }} / 5.0</span>
+ <span style="font-weight: 700; font-size: 0.82rem; color: var(--slate-700);">Rating: {{ fb.rating|floatformat:1 }}</span>
  </div>
  </div>
  {% if fb.comment %}
@@ -375,7 +375,7 @@
 
  <ul class="feature-list">
  <li class="feature-item" style="display: flex; align-items: center; gap: 0.5rem;">
- <span><strong>Rating:</strong> {{ course.average_rating }} / 5.0 ({{ feedbacks.count }} review{{ feedbacks.count|pluralize }})</span>
+ <span><strong>Rating:</strong> {{ course.average_rating|floatformat:1 }} ({{ feedbacks.count }} review{{ feedbacks.count|pluralize }})</span>
  </li>
  <li class="feature-item" style="display: flex; align-items: center; gap: 0.5rem;">
  <span><strong>Duration:</strong> {{ course.duration }}</span>

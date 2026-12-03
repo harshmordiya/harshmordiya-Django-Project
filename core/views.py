@@ -281,8 +281,63 @@ def dashboard_view(request):
         )
         feedbacks = Feedback.objects.filter(student=student)
         feedback_map = {f.course_id: f for f in feedbacks}
+
+        course_ids = [e.course_id for e in enrollments]
+        active_quizzes_by_course = dict(
+            Quiz.objects.filter(course_id__in=course_ids, is_active=True)
+            .values("course_id")
+            .annotate(cnt=Count("quiz_id"))
+            .values_list("course_id", "cnt")
+        )
+        lessons_by_course = dict(
+            CourseContent.objects.filter(course_id__in=course_ids)
+            .values("course_id")
+            .annotate(cnt=Count("content_id"))
+            .values_list("course_id", "cnt")
+        )
+        attempted_by_course = {}
+        passed_by_course = {}
+        for row in (
+            QuizAttempt.objects.filter(student=student, quiz__course_id__in=course_ids)
+            .values("quiz__course_id")
+            .annotate(
+                attempted=Count("quiz_id", distinct=True),
+                passed=Count("quiz_id", filter=Q(passed=True), distinct=True),
+            )
+        ):
+            attempted_by_course[row["quiz__course_id"]] = row["attempted"]
+            passed_by_course[row["quiz__course_id"]] = row["passed"]
+
         for e in enrollments:
             e.feedback = feedback_map.get(e.course_id)
+            total_q = active_quizzes_by_course.get(e.course_id, 0)
+            total_l = lessons_by_course.get(e.course_id, 0)
+            attempted_q = attempted_by_course.get(e.course_id, 0)
+            passed_q = passed_by_course.get(e.course_id, 0)
+
+            if e.status == "completed":
+                e.progress_percent = 100
+                e.learning_state = "completed"
+                e.certificate_available = True
+            elif total_q > 0:
+                if attempted_q == 0:
+                    e.progress_percent = 0
+                    e.learning_state = "not_started"
+                elif passed_q > 0:
+                    e.progress_percent = min(95, max(25, int(round((passed_q / total_q) * 90))))
+                    e.learning_state = "active"
+                else:
+                    e.progress_percent = max(15, int(round((attempted_q / total_q) * 40)))
+                    e.learning_state = "active"
+                e.certificate_available = False
+            else:
+                if total_l > 0 or e.feedback is not None:
+                    e.progress_percent = 50 if e.feedback is not None else 25
+                    e.learning_state = "active"
+                else:
+                    e.progress_percent = 0
+                    e.learning_state = "not_started"
+                e.certificate_available = False
     else:
         enrollments = Enrollment.objects.none()
 
