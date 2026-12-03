@@ -1,0 +1,446 @@
+{% extends "admin_base.html" %}
+{% load static %}
+
+{% block title %}Admin Notifications - EduLearn Administrator Portal{% endblock %}
+
+{% block extra_css %}
+<style>
+.notif-preview-shell {
+ background: #f8fafc;
+ border: 1px solid #e2e8f0;
+ border-radius: 14px;
+ padding: 1.25rem;
+}
+.notif-preview-card {
+ background: #ffffff;
+ border: 1px solid #e2e8f0;
+ border-left: 4px solid #4f46e5;
+ border-radius: 12px;
+ padding: 1.25rem;
+ box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+.notif-template-chip {
+ background: #f8fafc;
+ border: 1px solid #cbd5e1;
+ color: #334155;
+ border-radius: 9999px;
+ padding: 0.3rem 0.8rem;
+ font-size: 0.78rem;
+ font-weight: 600;
+ cursor: pointer;
+ transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.notif-template-chip:hover {
+ background: #eef2ff;
+ border-color: #a5b4fc;
+ color: #4338ca;
+}
+</style>
+{% endblock %}
+
+{% block admin_content %}
+<div class="mb-4">
+
+ <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+ <div>
+ <span class="text-uppercase text-primary fw-bold small" style="letter-spacing: 0.08em; font-size: 0.72rem;">
+ Communications &amp; Announcements
+ </span>
+ <h1 class="h3 fw-bold text-dark mt-1 mb-1">
+ Admin Notifications Center
+ </h1>
+ <p class="text-muted small mb-0">
+ Compose broadcast announcements, target specific student or instructor groups, and manage sent platform alerts.
+ </p>
+ </div>
+ <div class="d-flex align-items-center gap-2 flex-wrap">
+ <a href="{% url 'notifications_list' %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3 py-2 fw-semibold">
+ View User Inbox
+ </a>
+ </div>
+ </div>
+
+ <div class="row g-3 mb-4">
+ <div class="col-sm-6 col-xl-3">
+ <div class="admin-stat-card">
+ <div class="admin-stat-top">
+ <span class="admin-stat-label">Total Sent</span>
+ </div>
+ <div class="admin-stat-value text-dark">{{ total_notifications }}</div>
+ <div class="admin-stat-footer">
+ <span class="text-muted small">All stored notifications</span>
+ </div>
+ </div>
+ </div>
+
+ <div class="col-sm-6 col-xl-3">
+ <div class="admin-stat-card">
+ <div class="admin-stat-top">
+ <span class="admin-stat-label">Platform Broadcasts</span>
+ </div>
+ <div class="admin-stat-value text-primary">{{ broadcast_count }}</div>
+ <div class="admin-stat-footer">
+ <span class="text-muted small">Visible to all users</span>
+ </div>
+ </div>
+ </div>
+
+ <div class="col-sm-6 col-xl-3">
+ <div class="admin-stat-card">
+ <div class="admin-stat-top">
+ <span class="admin-stat-label">Unread Alerts</span>
+ </div>
+ <div class="admin-stat-value" style="color: #d97706;">{{ unread_count }}</div>
+ <div class="admin-stat-footer">
+ <span class="text-muted small">Awaiting user review</span>
+ </div>
+ </div>
+ </div>
+
+ <div class="col-sm-6 col-xl-3">
+ <div class="admin-stat-card">
+ <div class="admin-stat-top">
+ <span class="admin-stat-label">Read Alerts</span>
+ </div>
+ <div class="admin-stat-value text-success">{{ read_count }}</div>
+ <div class="admin-stat-footer">
+ <span class="text-muted small">Acknowledged by recipients</span>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <div class="row g-4 mb-4">
+ <div class="col-lg-7">
+ <div class="admin-card p-4 h-100">
+ <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 mb-3 border-bottom">
+ <div>
+ <h2 class="h5 fw-bold text-dark mb-1">Create Notification</h2>
+ <p class="text-muted small mb-0">Publish an announcement to everyone, a user role, or an individual member.</p>
+ </div>
+ </div>
+
+ {% if form.non_field_errors %}
+ <div class="alert alert-danger py-2 px-3 rounded-3 small mb-3" role="alert">
+ {% for error in form.non_field_errors %}
+ <div>{{ error }}</div>
+ {% endfor %}
+ </div>
+ {% endif %}
+
+ <form method="post" action="{% url 'admin_notifications' %}" id="adminNotificationForm" novalidate>
+ {% csrf_token %}
+
+ <div class="row g-3">
+ <div class="col-md-6">
+ <label for="{{ form.audience.id_for_label }}" class="form-label small fw-bold text-dark">
+ Target Audience <span class="text-danger">*</span>
+ </label>
+ {{ form.audience }}
+ {% if form.audience.errors %}
+ <div class="text-danger small mt-1">{{ form.audience.errors.0 }}</div>
+ {% endif %}
+ </div>
+
+ <div class="col-md-6" id="specificUserGroup" style="display: {% if form.audience.value == 'specific' %}block{% else %}none{% endif %};">
+ <label for="{{ form.target_user.id_for_label }}" class="form-label small fw-bold text-dark">
+ Select Recipient User <span class="text-danger">*</span>
+ </label>
+ {{ form.target_user }}
+ {% if form.target_user.errors %}
+ <div class="text-danger small mt-1">{{ form.target_user.errors.0 }}</div>
+ {% endif %}
+ </div>
+
+ <div class="col-12">
+ <div class="d-flex justify-content-between align-items-center mb-1">
+ <label for="{{ form.title.id_for_label }}" class="form-label small fw-bold text-dark mb-0">
+ Notification Title <span class="text-danger">*</span>
+ </label>
+ <span class="text-muted small" id="titleCharCount">0 / 200</span>
+ </div>
+ {{ form.title }}
+ {% if form.title.errors %}
+ <div class="text-danger small mt-1">{{ form.title.errors.0 }}</div>
+ {% endif %}
+ </div>
+
+ <div class="col-12">
+ <div class="d-flex justify-content-between align-items-center mb-1">
+ <label for="{{ form.message.id_for_label }}" class="form-label small fw-bold text-dark mb-0">
+ Notification Message <span class="text-danger">*</span>
+ </label>
+ <span class="text-muted small" id="messageCharCount">0 characters</span>
+ </div>
+ {{ form.message }}
+ {% if form.message.errors %}
+ <div class="text-danger small mt-1">{{ form.message.errors.0 }}</div>
+ {% endif %}
+ </div>
+
+ <div class="col-12">
+ <label for="{{ form.link.id_for_label }}" class="form-label small fw-bold text-dark">
+ Action Destination URL <span class="text-muted fw-normal">(Optional)</span>
+ </label>
+ {{ form.link }}
+ <div class="form-text small text-muted">
+ Optional path or link (for example <code>/courses/</code> or <code>/dashboard/</code>) so recipients see a "View Details" button.
+ </div>
+ {% if form.link.errors %}
+ <div class="text-danger small mt-1">{{ form.link.errors.0 }}</div>
+ {% endif %}
+ </div>
+
+ <div class="col-12">
+ <div class="small text-muted fw-semibold mb-2">Quick Templates:</div>
+ <div class="d-flex flex-wrap gap-2">
+ <button type="button" class="notif-template-chip" data-title="New Courses Added to Catalog" data-message="Explore our latest industry-focused courses now live on EduLearn." data-link="/courses/">
+ New Course Launch
+ </button>
+ <button type="button" class="notif-template-chip" data-title="Scheduled Platform Maintenance" data-message="EduLearn will undergo brief scheduled maintenance tonight. All enrolled progress remains safe." data-link="">
+ Maintenance Notice
+ </button>
+ <button type="button" class="notif-template-chip" data-title="Complete Your Profile & Assessments" data-message="Visit your dashboard to resume active lessons, attempt quizzes, and earn your certificate." data-link="/dashboard/">
+ Learner Reminder
+ </button>
+ </div>
+ </div>
+
+ <div class="col-12 d-flex justify-content-end align-items-center gap-2 pt-3 mt-2 border-top">
+ <button type="reset" class="btn btn-outline-secondary rounded-pill px-4 py-2 fw-semibold" id="resetNotifBtn">
+ Clear Form
+ </button>
+ <button type="submit" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold shadow-sm">
+ Send Notification
+ </button>
+ </div>
+ </div>
+ </form>
+ </div>
+ </div>
+
+ <div class="col-lg-5">
+ <div class="admin-card p-4 h-100 d-flex flex-column">
+ <div class="pb-3 mb-3 border-bottom">
+ <h2 class="h5 fw-bold text-dark mb-1">Live Recipient Preview</h2>
+ <p class="text-muted small mb-0">Preview how this notification will appear in the user Activity Center.</p>
+ </div>
+
+ <div class="notif-preview-shell flex-grow-1 d-flex flex-column justify-content-between">
+ <div>
+ <div class="d-flex justify-content-between align-items-center mb-2 small text-muted">
+ <span>Audience: <strong class="text-dark" id="previewAudience">All Users (Platform Broadcast)</strong></span>
+ <span class="text-primary fw-semibold">Unread</span>
+ </div>
+
+ <div class="notif-preview-card">
+ <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+ <h3 class="h6 fw-bold text-dark mb-0" id="previewTitle">New Python &amp; Django Courses Now Live</h3>
+ <span class="text-muted small text-nowrap">Just now</span>
+ </div>
+ <p class="text-secondary small mb-3" id="previewMessage" style="line-height: 1.6; white-space: pre-line;">
+ Write a clear, helpful notification message for recipients...
+ </p>
+ <div class="d-flex justify-content-end gap-2" id="previewActionsRow">
+ <span class="btn btn-outline-primary btn-sm rounded-pill px-3 py-1 disabled" id="previewLinkBtn" style="display: none;">View Details</span>
+ <span class="btn btn-outline-secondary btn-sm rounded-pill px-3 py-1 disabled">Mark as Read</span>
+ </div>
+ </div>
+ </div>
+
+ <div class="mt-3 pt-3 border-top small text-muted">
+ Delivered immediately upon submission and counted in recipients' header notification indicator.
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <div class="admin-toolbar-box">
+ <form method="get" action="{% url 'admin_notifications' %}" class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+ <div class="input-group" style="flex: 1 1 260px; max-width: 400px;">
+ <input type="text" name="q" value="{{ q }}" class="form-control rounded-pill px-3 py-2" placeholder="Search title, message, or recipient..." aria-label="Search notifications">
+ </div>
+
+ <div class="d-flex align-items-center gap-2 flex-wrap">
+ <select name="scope" class="form-select form-select-sm rounded-pill border" style="min-width: 155px;" onchange="this.form.submit()" aria-label="Filter by scope">
+ <option value="all" {% if scope_filter == 'all' or not scope_filter %}selected{% endif %}>All Audiences</option>
+ <option value="broadcast" {% if scope_filter == 'broadcast' %}selected{% endif %}>Broadcasts Only</option>
+ <option value="targeted" {% if scope_filter == 'targeted' %}selected{% endif %}>User-Targeted Only</option>
+ </select>
+
+ <select name="status" class="form-select form-select-sm rounded-pill border" style="min-width: 140px;" onchange="this.form.submit()" aria-label="Filter by read status">
+ <option value="all" {% if status_filter == 'all' or not status_filter %}selected{% endif %}>All Statuses</option>
+ <option value="unread" {% if status_filter == 'unread' %}selected{% endif %}>Unread Only</option>
+ <option value="read" {% if status_filter == 'read' %}selected{% endif %}>Read Only</option>
+ </select>
+
+ <button type="submit" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold">Filter</button>
+ {% if q or scope_filter != 'all' or status_filter != 'all' %}
+ <a href="{% url 'admin_notifications' %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">Reset</a>
+ {% endif %}
+ </div>
+ </form>
+ </div>
+
+ <div class="admin-card">
+ <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
+ <div class="fw-bold text-dark d-flex align-items-center gap-2">
+ <span>Notification Dispatch Log</span>
+ <span class="text-muted small fw-normal">{{ notifications|length }} displaying</span>
+ </div>
+ <div class="text-muted small">
+ Sorted newest first
+ </div>
+ </div>
+
+ <div class="table-responsive">
+ <table class="table admin-table mb-0 align-middle">
+ <thead>
+ <tr>
+ <th style="width: 65px;">ID</th>
+ <th style="min-width: 240px;">Notification</th>
+ <th style="min-width: 160px;">Recipient</th>
+ <th style="width: 100px;">Status</th>
+ <th style="width: 150px;" class="text-nowrap">Timestamp</th>
+ <th class="text-end text-nowrap" style="width: 110px;">Action</th>
+ </tr>
+ </thead>
+ <tbody>
+ {% for n in notifications %}
+ <tr>
+ <td class="text-muted small fw-medium">#{{ n.notification_id }}</td>
+ <td>
+ <div class="fw-bold text-dark">{{ n.title }}</div>
+ <div class="text-muted small text-truncate" style="max-width: 360px;" title="{{ n.message }}">
+ {{ n.message }}
+ </div>
+ {% if n.link %}
+ <div class="small mt-1">
+ <span class="text-primary">{{ n.link }}</span>
+ </div>
+ {% endif %}
+ </td>
+ <td>
+ {% if n.user %}
+ <div class="fw-medium text-dark">{{ n.user.username }}</div>
+ {% if n.user.email %}
+ <div class="text-muted small">{{ n.user.email }}</div>
+ {% endif %}
+ {% else %}
+ <span class="fw-medium text-primary">All Users (Broadcast)</span>
+ {% endif %}
+ </td>
+ <td class="text-nowrap">
+ {% if n.is_read %}
+ <span class="text-success fw-medium">Read</span>
+ {% else %}
+ <span class="fw-medium" style="color: #d97706;">Unread</span>
+ {% endif %}
+ </td>
+ <td class="text-muted small text-nowrap">
+ {{ n.timestamp|date:"d M Y, H:i" }}
+ </td>
+ <td class="text-end text-nowrap">
+ <form method="post" action="{% url 'admin_notification_delete' n.notification_id %}" class="d-inline m-0" onsubmit="return confirm('Delete notification &quot;{{ n.title|escapejs }}&quot;?');">
+ {% csrf_token %}
+ <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3 py-1 fw-medium">
+ Delete
+ </button>
+ </form>
+ </td>
+ </tr>
+ {% empty %}
+ <tr>
+ <td colspan="6" class="text-center py-5 text-muted">
+ No notifications found matching your criteria.
+ </td>
+ </tr>
+ {% endfor %}
+ </tbody>
+ </table>
+ </div>
+ </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+ const audienceEl = document.getElementById("id_notif_audience");
+ const targetGroupEl = document.getElementById("specificUserGroup");
+ const targetUserEl = document.getElementById("id_notif_target_user");
+ const titleEl = document.getElementById("id_notif_title");
+ const messageEl = document.getElementById("id_notif_message");
+ const linkEl = document.getElementById("id_notif_link");
+
+ const previewAudience = document.getElementById("previewAudience");
+ const previewTitle = document.getElementById("previewTitle");
+ const previewMessage = document.getElementById("previewMessage");
+ const previewLinkBtn = document.getElementById("previewLinkBtn");
+ const titleCharCount = document.getElementById("titleCharCount");
+ const messageCharCount = document.getElementById("messageCharCount");
+ const resetBtn = document.getElementById("resetNotifBtn");
+
+ function syncComposerUI() {
+ if (audienceEl && targetGroupEl) {
+ const isSpecific = audienceEl.value === "specific";
+ targetGroupEl.style.display = isSpecific ? "block" : "none";
+ if (targetUserEl) {
+ targetUserEl.required = isSpecific;
+ }
+ if (previewAudience) {
+ if (isSpecific && targetUserEl && targetUserEl.value) {
+ const selectedOpt = targetUserEl.options[targetUserEl.selectedIndex];
+ previewAudience.textContent = selectedOpt ? selectedOpt.text : "Specific User";
+ } else {
+ const audOpt = audienceEl.options[audienceEl.selectedIndex];
+ previewAudience.textContent = audOpt ? audOpt.text : "All Users";
+ }
+ }
+ }
+
+ if (titleEl) {
+ const tVal = titleEl.value.trim();
+ if (titleCharCount) titleCharCount.textContent = titleEl.value.length + " / 200";
+ if (previewTitle) previewTitle.textContent = tVal || "New Python & Django Courses Now Live";
+ }
+
+ if (messageEl) {
+ const mVal = messageEl.value.trim();
+ if (messageCharCount) messageCharCount.textContent = messageEl.value.length + " characters";
+ if (previewMessage) previewMessage.textContent = mVal || "Write a clear, helpful notification message for recipients...";
+ }
+
+ if (linkEl && previewLinkBtn) {
+ previewLinkBtn.style.display = linkEl.value.trim() ? "inline-block" : "none";
+ }
+ }
+
+ [audienceEl, targetUserEl, titleEl, messageEl, linkEl].forEach(function(el) {
+ if (el) {
+ el.addEventListener("input", syncComposerUI);
+ el.addEventListener("change", syncComposerUI);
+ }
+ });
+
+ document.querySelectorAll(".notif-template-chip").forEach(function(chip) {
+ chip.addEventListener("click", function() {
+ if (titleEl) titleEl.value = chip.getAttribute("data-title") || "";
+ if (messageEl) messageEl.value = chip.getAttribute("data-message") || "";
+ if (linkEl) linkEl.value = chip.getAttribute("data-link") || "";
+ syncComposerUI();
+ });
+ });
+
+ if (resetBtn) {
+ resetBtn.addEventListener("click", function() {
+ setTimeout(syncComposerUI, 10);
+ });
+ }
+
+ syncComposerUI();
+});
+</script>
+{% endblock %}

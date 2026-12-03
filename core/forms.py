@@ -990,3 +990,89 @@ class FeedbackForm(forms.ModelForm):
             return val
         except (ValueError, TypeError):
             raise forms.ValidationError("Please provide a valid rating number.")
+
+
+class AdminNotificationForm(forms.Form):
+    """Admin form to compose broadcast, role-targeted, or single-user notifications."""
+
+    AUDIENCE_CHOICES = [
+        ("all", "All Users (Platform Broadcast)"),
+        ("students", "All Active Students"),
+        ("instructors", "All Active Instructors"),
+        ("specific", "Specific User"),
+    ]
+
+    audience = forms.ChoiceField(
+        choices=AUDIENCE_CHOICES,
+        initial="all",
+        widget=forms.Select(attrs={
+            "class": "form-select",
+            "id": "id_notif_audience",
+        }),
+    )
+
+    target_user = forms.ModelChoiceField(
+        queryset=User.objects.filter(is_active=True).order_by("username"),
+        required=False,
+        empty_label="Select a specific user...",
+        widget=forms.Select(attrs={
+            "class": "form-select",
+            "id": "id_notif_target_user",
+        }),
+    )
+
+    title = forms.CharField(
+        max_length=200,
+        widget=forms.TextInput(attrs={
+            "class": "form-control",
+            "id": "id_notif_title",
+            "placeholder": "e.g. New Python & Django Courses Now Live",
+            "maxlength": "200",
+        }),
+    )
+
+    message = forms.CharField(
+        widget=forms.Textarea(attrs={
+            "class": "form-control",
+            "id": "id_notif_message",
+            "rows": 4,
+            "placeholder": "Write a clear, helpful notification message for recipients...",
+        }),
+    )
+
+    link = forms.CharField(
+        max_length=255,
+        required=False,
+        widget=forms.TextInput(attrs={
+            "class": "form-control",
+            "id": "id_notif_link",
+            "placeholder": "/courses/ or https://... (optional)",
+            "maxlength": "255",
+        }),
+    )
+
+    def clean_title(self):
+        title = self.cleaned_data.get("title", "").strip()
+        if not title:
+            raise forms.ValidationError("Notification title is required.")
+        return title
+
+    def clean_message(self):
+        message = self.cleaned_data.get("message", "").strip()
+        if not message:
+            raise forms.ValidationError("Notification message is required.")
+        return message
+
+    def clean_link(self):
+        link = self.cleaned_data.get("link", "").strip()
+        if link and not (link.startswith("/") or link.startswith("http://") or link.startswith("https://")):
+            raise forms.ValidationError("Destination link must start with /, http://, or https://.")
+        return link
+
+    def clean(self):
+        cleaned_data = super().clean()
+        audience = cleaned_data.get("audience")
+        target_user = cleaned_data.get("target_user")
+        if audience == "specific" and not target_user:
+            self.add_error("target_user", "Please select a recipient user when targeting a specific user.")
+        return cleaned_data

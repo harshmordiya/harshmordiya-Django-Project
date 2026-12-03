@@ -4040,3 +4040,85 @@ class NotificationTests(TestCase):
         self.assertTrue(
             Notification.objects.filter(user=self.u1, title__icontains="New Reply").exists()
         )
+
+    def test_admin_notifications_composer_audience_validation_and_delete(self):
+        # Non-admin student cannot access admin notifications composer
+        self.client.login(username="notif_student", password="pw123456")
+        denied = self.client.get(reverse("admin_notifications"))
+        self.assertEqual(denied.status_code, 302)
+        self.assertRedirects(denied, reverse("dashboard"))
+
+        # Admin can view composer with live preview UI
+        self.client.login(username="notif_admin", password="pw123456")
+        get_res = self.client.get(reverse("admin_notifications"))
+        self.assertEqual(get_res.status_code, 200)
+        self.assertContains(get_res, "Admin Notifications Center")
+        self.assertContains(get_res, "Live Recipient Preview")
+        self.assertContains(get_res, 'id="adminNotificationForm"')
+
+        # Validation: specific audience requires target_user; invalid link rejected
+        bad_res = self.client.post(
+            reverse("admin_notifications"),
+            {
+                "audience": "specific",
+                "target_user": "",
+                "title": "Hello",
+                "message": "Body text",
+                "link": "javascript:alert(1)",
+            },
+        )
+        self.assertEqual(bad_res.status_code, 200)
+        self.assertContains(bad_res, "Please select a recipient user")
+        self.assertContains(bad_res, "Destination link must start with")
+
+        # Broadcast notification with destination link
+        broadcast_res = self.client.post(
+            reverse("admin_notifications"),
+            {
+                "audience": "all",
+                "title": "Spring Catalog Launch",
+                "message": "Check out our latest courses.",
+                "link": "/courses/",
+            },
+            follow=True,
+        )
+        self.assertEqual(broadcast_res.status_code, 200)
+        self.assertTrue(
+            Notification.objects.filter(user__isnull=True, title="Spring Catalog Launch", link="/courses/").exists()
+        )
+
+        # Student-group notification targets all active students (u1 & u2)
+        students_res = self.client.post(
+            reverse("admin_notifications"),
+            {
+                "audience": "students",
+                "title": "Quiz Week",
+                "message": "Complete your weekly assessments.",
+                "link": "/dashboard/",
+            },
+            follow=True,
+        )
+        self.assertEqual(students_res.status_code, 200)
+        self.assertEqual(Notification.objects.filter(title="Quiz Week").count(), 2)
+
+        # Specific user notification & admin delete
+        spec_res = self.client.post(
+            reverse("admin_notifications"),
+            {
+                "audience": "specific",
+                "target_user": self.u1.id,
+                "title": "Personal Note",
+                "message": "Just for you.",
+                "link": "",
+            },
+            follow=True,
+        )
+        self.assertEqual(spec_res.status_code, 200)
+        created_notif = Notification.objects.get(user=self.u1, title="Personal Note")
+
+        del_res = self.client.post(
+            reverse("admin_notification_delete", args=[created_notif.notification_id]),
+            follow=True,
+        )
+        self.assertEqual(del_res.status_code, 200)
+        self.assertFalse(Notification.objects.filter(notification_id=created_notif.notification_id).exists())

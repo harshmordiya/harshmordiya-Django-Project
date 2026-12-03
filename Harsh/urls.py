@@ -115,6 +115,8 @@ urlpatterns = [
     path("admin-dashboard/feedbacks/", views.admin_feedbacks_view, name="admin_feedbacks"),
     path("admin-dashboard/feedbacks/<int:feedback_id>/delete/", views.admin_feedback_delete_view, name="admin_feedback_delete"),
     path("admin-dashboard/feedbacks/<int:feedback_id>/reply/", views.feedback_reply_view, name="admin_feedback_reply"),
+    path("admin-dashboard/notifications/", views.admin_notifications_view, name="admin_notifications"),
+    path("admin-dashboard/notifications/<int:notification_id>/delete/", views.admin_notification_delete_view, name="admin_notification_delete"),
     path("feedbacks/<int:feedback_id>/reply/", views.feedback_reply_view, name="feedback_reply"),
 
     # Information & Support Pages

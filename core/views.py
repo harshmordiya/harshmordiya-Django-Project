@@ -22,7 +22,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.urls import reverse
 from .models import Quiz
 
-from .forms import RegistrationForm, CourseForm, CourseContentForm, StudentProfileForm, StudentPasswordChangeForm, InstructorProfileForm, ContactInstructorForm, InstructorReplyForm, QuizForm, QuestionForm, FeedbackForm
+from .forms import RegistrationForm, CourseForm, CourseContentForm, StudentProfileForm, StudentPasswordChangeForm, InstructorProfileForm, ContactInstructorForm, InstructorReplyForm, QuizForm, QuestionForm, FeedbackForm, AdminNotificationForm
 from .models import Cart, Course, CourseContent, PasswordResetOTP, Student, UserProfile, Payment, Enrollment, Instructor, InstructorMessage, Quiz, Question, QuizAttempt, Feedback, Notification
 from .email_utils import (
     send_payment_confirmation_email,
@@ -3541,3 +3541,102 @@ def notifications_mark_all_read_view(request):
         ).update(is_read=True)
         messages.success(request, "All notifications marked as read.")
     return redirect("notifications_list")
+
+
+@admin_required
+def admin_notifications_view(request):
+    if request.method == "POST":
+        form = AdminNotificationForm(request.POST)
+        if form.is_valid():
+            audience = form.cleaned_data["audience"]
+            title = form.cleaned_data["title"]
+            message = form.cleaned_data["message"]
+            link = form.cleaned_data.get("link", "")
+            target_user = form.cleaned_data.get("target_user")
+
+            if audience == "all":
+                Notification.objects.create(
+                    user=None,
+                    title=title,
+                    message=message,
+                    link=link,
+                )
+                messages.success(request, "Platform broadcast notification sent to all users.")
+            elif audience == "specific":
+                Notification.objects.create(
+                    user=target_user,
+                    title=title,
+                    message=message,
+                    link=link,
+                )
+                messages.success(request, f"Notification sent to {target_user.username}.")
+            else:
+                target_role = "student" if audience == "students" else "instructor"
+                recipient_ids = list(
+                    UserProfile.objects.filter(
+                        role=target_role,
+                        user__is_active=True,
+                    ).values_list("user_id", flat=True).distinct()
+                )
+                if not recipient_ids:
+                    messages.warning(request, f"No active {target_role} accounts were found to notify.")
+                    return redirect("admin_notifications")
+                Notification.objects.bulk_create([
+                    Notification(user_id=uid, title=title, message=message, link=link)
+                    for uid in recipient_ids
+                ])
+                label = "student" if target_role == "student" else "instructor"
+                suffix = "" if len(recipient_ids) == 1 else "s"
+                messages.success(request, f"Notification sent to {len(recipient_ids)} active {label}{suffix}.")
+            return redirect("admin_notifications")
+        else:
+            messages.error(request, "Please review the notification form errors below.")
+    else:
+        form = AdminNotificationForm()
+
+    q = request.GET.get("q", "").strip()
+    scope_filter = request.GET.get("scope", "all").strip()
+    status_filter = request.GET.get("status", "all").strip()
+
+    notifs_qs = Notification.objects.select_related("user").order_by("-timestamp", "-notification_id")
+    if q:
+        notifs_qs = notifs_qs.filter(
+            Q(title__icontains=q) |
+            Q(message__icontains=q) |
+            Q(user__username__icontains=q) |
+            Q(user__email__icontains=q)
+        )
+    if scope_filter == "broadcast":
+        notifs_qs = notifs_qs.filter(user__isnull=True)
+    elif scope_filter == "targeted":
+        notifs_qs = notifs_qs.filter(user__isnull=False)
+
+    if status_filter == "unread":
+        notifs_qs = notifs_qs.filter(is_read=False)
+    elif status_filter == "read":
+        notifs_qs = notifs_qs.filter(is_read=True)
+
+    all_notifs = Notification.objects.all()
+    context = {
+        "form": form,
+        "notifications": notifs_qs[:100],
+        "total_notifications": all_notifs.count(),
+        "broadcast_count": all_notifs.filter(user__isnull=True).count(),
+        "unread_count": all_notifs.filter(is_read=False).count(),
+        "read_count": all_notifs.filter(is_read=True).count(),
+        "q": q,
+        "scope_filter": scope_filter,
+        "status_filter": status_filter,
+        "active_tab": "notifications",
+    }
+    return render(request, "admin_notifications.html", context)
+
+
+@admin_required
+def admin_notification_delete_view(request, notification_id):
+    if request.method == "POST":
+        notif = get_object_or_404(Notification, notification_id=notification_id)
+        title = notif.title
+        notif.delete()
+        messages.success(request, f'Notification "{title}" deleted.')
+    return redirect("admin_notifications")
