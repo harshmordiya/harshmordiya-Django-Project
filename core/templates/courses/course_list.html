@@ -70,7 +70,7 @@
  <div class="course-grid">
  {% for course in courses %}
  <div class="course-card">
- <div class="course-card-top bg-{{ course.category|default:'other' }}">
+ <div class="course-card-top bg-{{ course.category|default:'other' }}" style="background-image: url('{% static course.cover_image_static %}');">
  <span class="badge-category">{{ course.get_category_display }}</span>
  <span class="course-duration-badge" style="display: inline-flex; align-items: center; gap: 0.3rem;">
  <span>{{ course.duration }}</span>

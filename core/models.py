@@ -393,6 +393,30 @@ class Course(models.Model):
     def feedback_count(self):
         return self.feedbacks.count()
 
+    @property
+    def cover_image_static(self):
+        """Return static cover image path matched by course topic keywords or category."""
+        text = f"{self.title or ''} {self.description or ''}".lower()
+        topic_map = (
+            (("django", "backend", "server", "api", "rest"), "core/images/courses/django.jpg"),
+            (("marketing", "seo", "campaign", "social media"), "core/images/courses/marketing.jpg"),
+            (("graphic design", "illustrator", "photoshop", "typography"), "core/images/courses/graphic_design.jpg"),
+            (("communication", "speaking", "presentation"), "core/images/courses/other.jpg"),
+        )
+        for keywords, image_path in topic_map:
+            if any(kw in text for kw in keywords):
+                return image_path
+
+        category_map = {
+            "programming": "core/images/courses/programming.jpg",
+            "web_development": "core/images/courses/web_development.jpg",
+            "data_science": "core/images/courses/data_science.jpg",
+            "design": "core/images/courses/design.jpg",
+            "business": "core/images/courses/business.jpg",
+            "other": "core/images/courses/other.jpg",
+        }
+        return category_map.get(self.category, "core/images/courses/other.jpg")
+
 
 class Enrollment(models.Model):
     enrollment_id = models.AutoField(primary_key=True)

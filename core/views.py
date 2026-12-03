@@ -1019,7 +1019,10 @@ def course_list_view(request):
     )
 
 def course_detail_view(request, course_id):
-    course = get_object_or_404(Course, course_id=course_id)
+    course = Course.objects.filter(course_id=course_id).first()
+    if not course:
+        messages.warning(request, "The requested course could not be found.")
+        return redirect("course_list")
 
     is_course_manager = False
     is_enrolled = False
@@ -1040,8 +1043,9 @@ def course_detail_view(request, course_id):
         if student:
             is_enrolled = Enrollment.objects.filter(student=student, course=course, status__in=["active", "completed"]).exists()
 
-    if not course.is_active and not is_course_manager:
-        raise Http404("Course not found or currently unavailable.")
+    if not course.is_active and not is_course_manager and not is_enrolled:
+        messages.warning(request, "This course is currently inactive or unavailable.")
+        return redirect("course_list")
 
     contents = course.contents.all().order_by("order", "content_id")
     course_quizzes = course.quizzes.filter(is_active=True).order_by("created_at")

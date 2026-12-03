@@ -409,7 +409,7 @@ document.addEventListener("DOMContentLoaded", function() {
  <div class="course-grid">
  {% for course in authored_courses %}
  <div class="course-card">
- <div class="course-card-top bg-{{ course.category }}">
+ <div class="course-card-top bg-{{ course.category }}" style="background-image: url('{% static course.cover_image_static %}');">
  <span class="badge-category">{{ course.get_category_display }}</span>
  {% if course.is_active %}
  <span class="badge-status status-active">Active</span>
@@ -500,7 +500,7 @@ document.addEventListener("DOMContentLoaded", function() {
  <div class="course-grid">
  {% for enrollment in enrollments %}
  <div class="course-card">
- <div class="course-card-top bg-{{ enrollment.course.category }}">
+ <div class="course-card-top bg-{{ enrollment.course.category }}" style="background-image: url('{% static enrollment.course.cover_image_static %}');">
  <span class="badge-category">{{ enrollment.course.get_category_display }}</span>
  <span class="badge-status status-{{ enrollment.status }}">
  {% if enrollment.status == 'active' %}
@@ -696,7 +696,7 @@ document.addEventListener("DOMContentLoaded", function() {
  <div class="course-grid">
  {% for enrollment in enrollments %}
  <div class="course-card">
- <div class="course-card-top bg-{{ enrollment.course.category }}">
+ <div class="course-card-top bg-{{ enrollment.course.category }}" style="background-image: url('{% static enrollment.course.cover_image_static %}');">
  <span class="badge-category">{{ enrollment.course.get_category_display }}</span>
  <span class="badge-status status-{{ enrollment.status }}">
  {{ enrollment.get_status_display }}
@@ -791,7 +791,7 @@ document.addEventListener("DOMContentLoaded", function() {
  <div class="course-grid student-my-courses-grid">
  {% for enrollment in enrollments %}
  <div class="course-card student-course-card">
- <div class="course-card-top bg-{{ enrollment.course.category }}" style="height: 114px;">
+ <div class="course-card-top bg-{{ enrollment.course.category }}" style="height: 132px; background-image: url('{% static enrollment.course.cover_image_static %}');">
  <span class="badge-category">{{ enrollment.course.get_category_display }}</span>
  <span class="badge-status status-{{ enrollment.learning_state|default:enrollment.status }}">
  {% if enrollment.learning_state == 'completed' or enrollment.status == 'completed' %}

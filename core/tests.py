@@ -4337,3 +4337,178 @@ class NotificationTests(TestCase):
         self.assertTrue(inst_notif.is_read)
         self.assertNotContains(mark_all_res, "Mark All Read")
 
+
+class CourseCoverImagesTests(TestCase):
+    def setUp(self):
+        self.client = Client()
+        self.instructor = Instructor.objects.create(
+            first_name="Astha",
+            last_name="Patel",
+            email="astha.cover@edulearn.test",
+            specialization="Full Stack",
+        )
+        self.courses = [
+            Course.objects.create(
+                title="Data Science & Analytics",
+                category="data_science",
+                price=Decimal("15000.00"),
+                description="Statistics and machine learning fundamentals.",
+                duration="8 week",
+                instructor=self.instructor,
+                is_active=True,
+            ),
+            Course.objects.create(
+                title="Modern Web Development - HTML, CSS & JavaScript",
+                category="web_development",
+                price=Decimal("2000.00"),
+                description="Build responsive frontend websites.",
+                duration="6 week",
+                instructor=self.instructor,
+                is_active=True,
+            ),
+            Course.objects.create(
+                title="Python Django Masterclass",
+                category="web_development",
+                price=Decimal("2500.00"),
+                description="Learn Django from beginner to advanced.",
+                duration="8 week",
+                instructor=self.instructor,
+                is_active=True,
+            ),
+            Course.objects.create(
+                title="Digital Marketing Fundamentals",
+                category="business",
+                price=Decimal("1200.00"),
+                description="SEO, campaigns, and online growth.",
+                duration="4 week",
+                instructor=self.instructor,
+                is_active=True,
+            ),
+            Course.objects.create(
+                title="Leadership Excellence in the Modern Workplace",
+                category="business",
+                price=Decimal("1800.00"),
+                description="Manage stress calmly and lead teams.",
+                duration="48 hours",
+                instructor=self.instructor,
+                is_active=True,
+            ),
+            Course.objects.create(
+                title="Object-Oriented Programming with Python",
+                category="programming",
+                price=Decimal("1400.00"),
+                description="Core Python OOP principles.",
+                duration="5 week",
+                instructor=self.instructor,
+                is_active=True,
+            ),
+            Course.objects.create(
+                title="UI/UX Design for Beginners",
+                category="design",
+                price=Decimal("1600.00"),
+                description="Learn wireframing, Figma, and responsive design.",
+                duration="12 week",
+                instructor=self.instructor,
+                is_active=True,
+            ),
+            Course.objects.create(
+                title="How to",
+                category="design",
+                price=Decimal("999.00"),
+                description="How to use graphic design to sell things and communicate.",
+                duration="15 week",
+                instructor=self.instructor,
+                is_active=True,
+            ),
+            Course.objects.create(
+                title="Communication Skills",
+                category="other",
+                price=Decimal("799.00"),
+                description="Give and receive information clearly and purposefully.",
+                duration="4 week",
+                instructor=self.instructor,
+                is_active=True,
+            ),
+        ]
+
+    def test_course_cover_image_paths_exist_and_render_on_catalog_home_and_dashboard(self):
+        from django.contrib.staticfiles import finders
+
+        expected = {
+            "Data Science & Analytics": "core/images/courses/data_science.jpg",
+            "Modern Web Development - HTML, CSS & JavaScript": "core/images/courses/web_development.jpg",
+            "Python Django Masterclass": "core/images/courses/django.jpg",
+            "Digital Marketing Fundamentals": "core/images/courses/marketing.jpg",
+            "Leadership Excellence in the Modern Workplace": "core/images/courses/business.jpg",
+            "Object-Oriented Programming with Python": "core/images/courses/programming.jpg",
+            "UI/UX Design for Beginners": "core/images/courses/design.jpg",
+            "How to": "core/images/courses/graphic_design.jpg",
+            "Communication Skills": "core/images/courses/other.jpg",
+        }
+        for course in self.courses:
+            rel_path = course.cover_image_static
+            self.assertEqual(rel_path, expected[course.title])
+            self.assertIsNotNone(finders.find(rel_path), f"Missing static file: {rel_path}")
+
+        # Explore Courses preserves metadata & renders topic-relevant cover images across pages
+        page1_res = self.client.get(reverse("course_list"))
+        page2_res = self.client.get(reverse("course_list") + "?page=2")
+        self.assertEqual(page1_res.status_code, 200)
+        self.assertEqual(page2_res.status_code, 200)
+        list_html = page1_res.content.decode("utf-8") + page2_res.content.decode("utf-8")
+        for rel_path in expected.values():
+            self.assertIn(rel_path, list_html)
+        self.assertIn("Students:", list_html)
+        self.assertIn("Quizzes:", list_html)
+        self.assertIn("View Details", list_html)
+
+        # Home page renders cover images cleanly
+        home_res = self.client.get(reverse("home"))
+        self.assertEqual(home_res.status_code, 200)
+        self.assertIn("/static/core/images/courses/", home_res.content.decode("utf-8"))
+
+        # Student dashboard My Courses renders cover image for enrolled course
+        stu_user = User.objects.create_user(username="cover_stu", email="cover@edulearn.test", password="pw123456")
+        UserProfile.objects.create(user=stu_user, role="student")
+        stu = Student.objects.create(first_name="Cover", last_name="Learner", email="cover@edulearn.test")
+        Enrollment.objects.create(student=stu, course=self.courses[1], status="active")
+
+        self.client.login(username="cover_stu", password="pw123456")
+        dash_res = self.client.get(reverse("dashboard"))
+        self.assertEqual(dash_res.status_code, 200)
+        self.assertContains(dash_res, "core/images/courses/web_development.jpg")
+
+    def test_inactive_and_missing_course_detail_handling(self):
+        inactive_course = Course.objects.create(
+            title="Adobe Photoshop for Beginners",
+            category="design",
+            price=Decimal("1190.99"),
+            description="Photo editing and graphics.",
+            duration="2 lectures",
+            instructor=self.instructor,
+            is_active=False,
+        )
+
+        # Anonymous / unenrolled user visiting inactive course redirects cleanly to catalog (no 404)
+        anon_res = self.client.get(reverse("course_detail", args=[inactive_course.course_id]), follow=True)
+        self.assertRedirects(anon_res, reverse("course_list"))
+        self.assertContains(anon_res, "currently inactive or unavailable")
+
+        # Non-existent course ID redirects cleanly to catalog (no 404)
+        missing_res = self.client.get(reverse("course_detail", args=[99999]), follow=True)
+        self.assertRedirects(missing_res, reverse("course_list"))
+        self.assertContains(missing_res, "could not be found")
+
+        # Enrolled student can still view an inactive course they enrolled in
+        stu_user = User.objects.create_user(username="ronak_stu", email="ronak@edulearn.test", password="pw123456")
+        UserProfile.objects.create(user=stu_user, role="student")
+        stu = Student.objects.create(first_name="Ronak", last_name="Patel", email="ronak@edulearn.test")
+        Enrollment.objects.create(student=stu, course=inactive_course, status="active")
+
+        self.client.login(username="ronak_stu", password="pw123456")
+        enrolled_res = self.client.get(reverse("course_detail", args=[inactive_course.course_id]))
+        self.assertEqual(enrolled_res.status_code, 200)
+        self.assertContains(enrolled_res, "Adobe Photoshop for Beginners")
+
+
+

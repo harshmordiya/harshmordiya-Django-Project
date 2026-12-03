@@ -282,18 +282,14 @@
  </nav>
 
  <div class="d-flex align-items-center gap-2">
- <a href="{% url 'course_detail' course.course_id %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3" target="_blank" title="View Public Course Page">
- Public Preview
- </a>
+ 
  <a href="{% url 'instructor_course_quizzes' course.course_id %}" class="btn btn-outline-primary btn-sm rounded-pill px-3" title="Manage Quizzes & Questions">
  Quizzes
  </a>
  <a href="{% url 'course_edit' course.course_id %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3" title="Edit Course Details">
  Edit Course
  </a>
- <a href="{% url 'course_content_add' course.course_id %}" class="btn btn-edu-primary btn-sm rounded-pill px-3" title="Add New Lesson">
- Add New Lesson
- </a>
+ 
  </div>
  </div>
 
