@@ -4511,4 +4511,38 @@ class CourseCoverImagesTests(TestCase):
         self.assertContains(enrolled_res, "Adobe Photoshop for Beginners")
 
 
+class ResetPasswordToggleTests(TestCase):
+    def setUp(self):
+        self.client = Client()
+        self.user = User.objects.create_user(
+            username="reset_user",
+            email="reset@edulearn.test",
+            password="oldpassword123",
+        )
+
+    def test_reset_password_renders_show_hide_toggles_and_updates_password(self):
+        session = self.client.session
+        session["reset_email"] = "reset@edulearn.test"
+        session["otp_verified"] = True
+        session.save()
+
+        res = self.client.get(reverse("reset_password"))
+        self.assertEqual(res.status_code, 200)
+        self.assertContains(res, "password-input-wrapper")
+        self.assertContains(res, 'data-toggle-password="password"')
+        self.assertContains(res, 'data-toggle-password="confirm_password"')
+        self.assertContains(res, 'id="toggleNewPassword"')
+        self.assertContains(res, 'id="toggleConfirmPassword"')
+        self.assertContains(res, "icon-eye-off")
+
+        post_res = self.client.post(
+            reverse("reset_password"),
+            {"password": "newsecurepassword", "confirm_password": "newsecurepassword"},
+        )
+        self.assertEqual(post_res.status_code, 302)
+        self.user.refresh_from_db()
+        self.assertTrue(self.user.check_password("newsecurepassword"))
+
+
+
 
