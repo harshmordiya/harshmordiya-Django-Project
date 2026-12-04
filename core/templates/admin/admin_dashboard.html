@@ -63,12 +63,20 @@
 }
 
 .kpi-value {
- font-size: 1.95rem;
+ font-size: clamp(1.35rem, 1.75vw, 1.85rem);
  font-weight: 800;
  font-family: var(--font-heading);
  color: #0f172a;
- line-height: 1.1;
- margin-bottom: 0.75rem;
+ line-height: 1.15;
+ margin-bottom: 0.35rem;
+ word-break: break-word;
+}
+
+.kpi-subtext {
+ font-size: 0.78rem;
+ color: #64748b;
+ font-weight: 500;
+ margin-bottom: 0.7rem;
 }
 
 .kpi-footer {
@@ -494,6 +502,7 @@ document.addEventListener("DOMContentLoaded", function() {
  <span class="kpi-label">Total Students</span>
  </div>
  <div class="kpi-value">{{ total_students }}</div>
+ <div class="kpi-subtext">Registered learners</div>
  </div>
  <div class="kpi-footer">
  <a href="{% url 'admin_students' %}" class="text-primary text-decoration-none fw-semibold">
@@ -508,6 +517,7 @@ document.addEventListener("DOMContentLoaded", function() {
  <span class="kpi-label">Total Faculty</span>
  </div>
  <div class="kpi-value">{{ total_instructors }}</div>
+ <div class="kpi-subtext">Active teaching staff</div>
  </div>
  <div class="kpi-footer">
  <a href="{% url 'admin_instructors' %}" class="text-info-emphasis text-decoration-none fw-semibold">
@@ -522,6 +532,7 @@ document.addEventListener("DOMContentLoaded", function() {
  <span class="kpi-label">Active Courses</span>
  </div>
  <div class="kpi-value text-success">{{ active_courses }}</div>
+ <div class="kpi-subtext">{{ total_courses }} total &middot; {{ inactive_courses }} draft</div>
  </div>
  <div class="kpi-footer">
  <a href="{% url 'admin_courses' %}?status=active" class="text-success text-decoration-none fw-semibold">
@@ -536,6 +547,7 @@ document.addEventListener("DOMContentLoaded", function() {
  <span class="kpi-label">Enrollments</span>
  </div>
  <div class="kpi-value">{{ total_enrollments }}</div>
+ <div class="kpi-subtext">{{ active_enrollments }} active &middot; {{ completed_enrollments }} completed</div>
  </div>
  <div class="kpi-footer">
  <a href="{% url 'admin_enrollments' %}" class="text-warning-emphasis text-decoration-none fw-semibold">
@@ -550,6 +562,7 @@ document.addEventListener("DOMContentLoaded", function() {
  <span class="kpi-label">Realized Revenue</span>
  </div>
  <div class="kpi-value text-success">₹{{ total_revenue|floatformat:2 }}</div>
+ <div class="kpi-subtext">{{ paid_payments_count }} verified payment{{ paid_payments_count|pluralize }}</div>
  </div>
  <div class="kpi-footer">
  <a href="{% url 'admin_payments' %}" class="text-success text-decoration-none fw-semibold">
@@ -855,6 +868,88 @@ document.addEventListener("DOMContentLoaded", function() {
  {% endfor %}
  </tbody>
  </table>
+ </div>
+ </div>
+
+ <div class="admin-two-col-grid mb-4">
+ <div class="admin-card h-100">
+ <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
+ <div class="fw-bold text-dark">Recent Students</div>
+ <a href="{% url 'admin_students' %}" class="btn btn-outline-primary btn-sm rounded-pill px-3 py-1" style="font-size: 0.78rem;">
+ View All ({{ total_students }})
+ </a>
+ </div>
+ <div class="table-responsive">
+ <table class="table admin-table mb-0 align-middle">
+ <thead>
+ <tr>
+ <th style="min-width: 150px;">Student</th>
+ <th style="width: 110px;" class="text-nowrap">Enrollments</th>
+ <th class="text-end text-nowrap" style="width: 100px;">Joined</th>
+ </tr>
+ </thead>
+ <tbody>
+ {% for stu in recent_students %}
+ <tr>
+ <td>
+ <div class="fw-semibold text-dark">{{ stu.full_name }}</div>
+ <div class="text-muted small">{{ stu.email }}</div>
+ </td>
+ <td class="text-nowrap">
+ <span class="overview-enrolled-text">{{ stu.enrolled_count }} course{{ stu.enrolled_count|pluralize }}</span>
+ </td>
+ <td class="text-end text-muted small text-nowrap">
+ {% if stu.enrollment_date %}{{ stu.enrollment_date|date:"d M, Y" }}{% else %}&mdash;{% endif %}
+ </td>
+ </tr>
+ {% empty %}
+ <tr>
+ <td colspan="3" class="text-center text-muted py-4">No registered students yet.</td>
+ </tr>
+ {% endfor %}
+ </tbody>
+ </table>
+ </div>
+ </div>
+
+ <div class="admin-card h-100">
+ <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
+ <div class="fw-bold text-dark">Faculty Instructors</div>
+ <a href="{% url 'admin_instructors' %}" class="btn btn-outline-primary btn-sm rounded-pill px-3 py-1" style="font-size: 0.78rem;">
+ View All ({{ total_instructors }})
+ </a>
+ </div>
+ <div class="table-responsive">
+ <table class="table admin-table mb-0 align-middle">
+ <thead>
+ <tr>
+ <th style="min-width: 150px;">Instructor</th>
+ <th style="width: 110px;" class="text-nowrap">Courses</th>
+ <th class="text-end text-nowrap" style="width: 100px;">Students</th>
+ </tr>
+ </thead>
+ <tbody>
+ {% for inst in recent_instructors %}
+ <tr>
+ <td>
+ <div class="fw-semibold text-dark">{{ inst.full_name }}</div>
+ <div class="overview-category-text">{{ inst.specialization|default:"General" }}</div>
+ </td>
+ <td class="text-nowrap">
+ <span class="overview-enrolled-text">{{ inst.courses_count }} course{{ inst.courses_count|pluralize }}</span>
+ </td>
+ <td class="text-end text-muted small text-nowrap">
+ {{ inst.students_count }} learner{{ inst.students_count|pluralize }}
+ </td>
+ </tr>
+ {% empty %}
+ <tr>
+ <td colspan="3" class="text-center text-muted py-4">No instructors added yet.</td>
+ </tr>
+ {% endfor %}
+ </tbody>
+ </table>
+ </div>
  </div>
  </div>
 

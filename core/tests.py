@@ -312,7 +312,12 @@ class AdminAuthenticationAndDashboardTests(TestCase):
         self.assertEqual(response.context["total_courses"], 1)
         self.assertEqual(response.context["total_enrollments"], 1)
         self.assertEqual(response.context["total_revenue"], Decimal("999.00"))
+        self.assertIn("recent_instructors", response.context)
         self.assertContains(response, "EduLearn Operations Hub")
+        self.assertContains(response, "Recent Students")
+        self.assertContains(response, "Faculty Instructors")
+        self.assertContains(response, "Course Catalog Overview")
+        self.assertContains(response, "Lessons")
         self.assertContains(response, "Advanced Algorithms")
 
     def test_admin_management_subpages_accessible(self):

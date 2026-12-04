@@ -2275,12 +2275,35 @@ def admin_dashboard_view(request):
     )
     recent_courses = (
         Course.objects.select_related("instructor")
-        .annotate(enrolled_count=Count("enrollments"))
+        .annotate(
+            enrolled_count=Count(
+                "enrollments",
+                filter=Q(enrollments__status__in=["active", "completed"]),
+                distinct=True,
+            )
+        )
         .order_by("-created_at")[:6]
     )
     recent_students = (
-        Student.objects.annotate(enrolled_count=Count("enrollments"))
+        Student.objects.annotate(
+            enrolled_count=Count(
+                "enrollments",
+                filter=Q(enrollments__status__in=["active", "completed"]),
+                distinct=True,
+            )
+        )
         .order_by("-student_id")[:6]
+    )
+    recent_instructors = (
+        Instructor.objects.annotate(
+            courses_count=Count("course", distinct=True),
+            students_count=Count(
+                "course__enrollments",
+                filter=Q(course__enrollments__status__in=["active", "completed"]),
+                distinct=True,
+            ),
+        )
+        .order_by("-instructor_id")[:6]
     )
 
     recent_student_messages = (
@@ -2350,6 +2373,7 @@ def admin_dashboard_view(request):
         "recent_payments": recent_payments,
         "recent_courses": recent_courses,
         "recent_students": recent_students,
+        "recent_instructors": recent_instructors,
         "active_tab": "dashboard",
         "chart_monthly_labels": json.dumps(chart_monthly_labels),
         "chart_monthly_enrollments": json.dumps(chart_monthly_enrollments),
